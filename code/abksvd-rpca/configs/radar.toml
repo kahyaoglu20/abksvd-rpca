@@ -1,0 +1,16 @@
+# Range–Doppler radar: log-power maps, CA-CFAR detection (set by the radar modality).
+
+[source]
+kind = "synthetic.radar"
+[source.params]
+range_bins = 160
+doppler_bins = 96
+fps = 10.0
+targets = 4
+
+[detect]
+pfa = 1e-4
+
+[track]
+n_init = 3
+max_coast_s = 1.5

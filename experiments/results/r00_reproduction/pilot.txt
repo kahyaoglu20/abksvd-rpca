@@ -1,0 +1,2 @@
+feedback on (default)    stopped-target recall 0.946 (+/-0.049)  MOTA 0.783  IDF1 0.819
+feedback off             stopped-target recall 0.793 (+/-0.107)  MOTA 0.667  IDF1 0.717

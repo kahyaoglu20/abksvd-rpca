@@ -1,0 +1,27 @@
+# A live camera with a real detector. Export the model first:
+#   yolo export model=yolo11n.pt format=onnx
+# Then:  abksvd run --config configs/camera-onnx.toml --gui
+
+[source]
+kind = "video"
+[source.params]
+uri = "0"                       # device index, file, rtsp://…, or a GStreamer pipeline
+width = 640
+height = 480
+
+[background]
+stabilize = true                # handheld or pole-mounted cameras vibrate
+
+[ai]
+enabled = true
+mode = "async"                  # the camera loop never waits for the network
+[ai.model]
+kind = "onnx"
+[ai.model.params]
+path = "models/yolo11n.onnx"
+decoder = "yolo"
+input_size = 640
+score_threshold = 0.35
+[ai.scheduler]
+keyframe_s = 2.0
+max_rois = 3

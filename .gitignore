@@ -1,0 +1,27 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+*.pyc
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+paper/**/*.aux
+paper/**/*.log
+paper/**/*.out
+paper/**/*.bbl
+paper/**/*.blg
+paper/**/*.spl
+
+# the data archive unpacks into data/; only its README is part of the repository
+data/*
+!data/README.md
+# LaTeX build by-products
+paper/**/*.fdb_latexmk
+paper/**/*.fls
+paper/**/*.synctex.gz
+paper/**/*.toc

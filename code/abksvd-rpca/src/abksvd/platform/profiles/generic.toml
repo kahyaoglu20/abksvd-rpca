@@ -1,0 +1,10 @@
+name = "generic"
+description = "Any desktop, laptop or server CPU. Thermal readings where the OS exposes them."
+verified = true
+match = []
+threads = 0
+max_pixels = 40000
+onnx_providers = ["CUDAExecutionProvider", "OpenVINOExecutionProvider", "CoreMLExecutionProvider", "CPUExecutionProvider"]
+thermal_zones = ["/sys/class/thermal/thermal_zone*/temp"]
+throttle_c = 90.0
+resume_c = 80.0

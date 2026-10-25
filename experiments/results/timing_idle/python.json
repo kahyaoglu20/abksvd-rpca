@@ -1,0 +1,21 @@
+{
+ "V0": {
+  "mean": 8.25878171778646,
+  "median": 8.012850001250627,
+  "p95": 10.040794999804348,
+  "frames": 8150
+ },
+ "V2": {
+  "mean": 27.44588419629341,
+  "median": 7.825900000170805,
+  "p95": 231.92273000313432,
+  "frames": 8150
+ },
+ "environment": {
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "python": "3.13.3",
+  "numpy": "2.2.5",
+  "threads": 1
+ }
+}

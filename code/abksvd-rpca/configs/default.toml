@@ -1,0 +1,68 @@
+# ABKSVD — annotated default configuration.
+# Every key is optional; values shown are the built-in defaults unless noted.
+# Override anything from the command line:  --set detect.pfa=1e-5
+
+realtime = true                 # pace recorded/synthetic sources at their native rate
+# max_frames = 1000
+# record = "run.jsonl"          # per-frame tracks, detections, timings as JSON lines
+
+[source]
+kind = "synthetic.camera"       # abksvd plugins  → all sources
+[source.params]
+scenario = "crossing"           # crossing | stop-and-go | clutter | low-light | jitter | lights
+width = 320
+height = 240
+fps = 30.0
+
+# modality = "camera"           # default: the source's own
+
+[background]
+# max_pixels = 20000            # work-grid budget; default from the device profile
+rank_max = 6
+forgetting = 0.97               # memory ≈ 1 / (1 − f) frames
+kappa = 2.5                     # cleaning threshold in noise σ
+bootstrap_frames = 16
+bootstrap_stride = 5            # bootstrap spans 16 × 5 frames
+reanchor_every = 0              # frames between PCP re-anchors (0: off)
+release_frames = 90             # unprotected outliers older than this are learned
+stabilize = false               # vibration compensation (phase correlation + Lucas–Kanade)
+protect_still_s = 15.0
+
+[detect]                        # overrides on top of the modality's defaults
+pfa = 1e-4                      # false alarms per pixel under the noise model
+# method = "threshold"          # or "cfar"
+# polarity = "both"             # positive | negative | both
+min_area = 1
+
+[track]
+n_init = 3
+max_coast_s = 1.0
+high_score = 0.5
+low_score = 0.1
+
+[ai]
+enabled = false
+mode = "sync"                   # async: never block the sensor loop
+# [ai.model]
+# kind = "onnx"
+# [ai.model.params]
+# path = "models/yolo11n.onnx"
+# decoder = "yolo"
+[ai.scheduler]
+reverify_s = 4.0
+keyframe_s = 3.0                # full-view sweep period at level 0 (0: off)
+max_rois = 4
+budget_frac = 0.5
+
+[governor]
+target_fps = 0                  # 0: the source's rate
+# throttle_c / resume_c come from the device profile
+
+[device]
+profile = "auto"                # auto | generic | raspberry-pi-5 | jetson-orin | rockchip-rk3588 | path.toml
+simulate_thermal = false
+
+[gui]
+host = "127.0.0.1"
+port = 8765
+# token = "change-me"           # required when host is not loopback (generated if absent)

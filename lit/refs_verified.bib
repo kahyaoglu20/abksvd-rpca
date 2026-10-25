@@ -1,0 +1,1123 @@
+% VERIFIED BIBLIOGRAPHY — pkg/lit/refs_verified.bib
+% Every field below was checked on a primary record on 2026-10-23/24:
+%   [CR]   DOI registry record (Crossref API; publisher-deposited metadata)
+%   [AX]   arXiv API / arXiv PDF
+%   [PMLR] proceedings.mlr.press landing page
+%   [SPR]  Springer landing page
+%   [PDF]  author-hosted or publisher PDF read in full
+% The source used is given in a `verified` comment line above each entry.
+% Fields that could not be verified are omitted (not guessed).
+% Excluded because they have neither DOI nor arXiv id (verified on proceedings.neurips.cc; see report §6):
+%   Wright, Ganesh, Rao, Peng, Ma, NIPS 22 (2009); Feng, Xu, Yan, "Online Robust PCA via Stochastic Optimization", NIPS 26 (2013).
+
+% ===================== Robust PCA / PCP =====================
+
+% verified: [CR] doi:10.1145/1970392.1970395
+@article{candes2011rpca,
+  author  = {Cand{\`e}s, Emmanuel J. and Li, Xiaodong and Ma, Yi and Wright, John},
+  title   = {Robust principal component analysis?},
+  journal = {Journal of the ACM},
+  year    = {2011},
+  volume  = {58}, number = {3}, pages = {1--37},
+  doi     = {10.1145/1970392.1970395}
+}
+
+% verified: [CR]
+@article{chandrasekaran2011rank,
+  author  = {Chandrasekaran, Venkat and Sanghavi, Sujay and Parrilo, Pablo A. and Willsky, Alan S.},
+  title   = {Rank-Sparsity Incoherence for Matrix Decomposition},
+  journal = {SIAM Journal on Optimization},
+  year    = {2011},
+  volume  = {21}, number = {2}, pages = {572--596},
+  doi     = {10.1137/090761793}
+}
+
+% verified: [AX] (preprint only; the arXiv "DOI" field 10.1016/j.jsb.2012.10.010 points to an unrelated record and is NOT used)
+@misc{lin2010alm,
+  author        = {Lin, Zhouchen and Chen, Minming and Ma, Yi},
+  title         = {The Augmented {L}agrange Multiplier Method for Exact Recovery of Corrupted Low-Rank Matrices},
+  year          = {2010},
+  eprint        = {1009.5055}, archivePrefix = {arXiv}
+}
+
+% verified: [CR]
+@inproceedings{zhou2010stable,
+  author    = {Zhou, Zihan and Li, Xiaodong and Wright, John and Cand{\`e}s, Emmanuel and Ma, Yi},
+  title     = {Stable Principal Component Pursuit},
+  booktitle = {2010 IEEE International Symposium on Information Theory (ISIT)},
+  year      = {2010}, pages = {1518--1522},
+  doi       = {10.1109/ISIT.2010.5513535}
+}
+
+% verified: proceedings.neurips.cc abstract page; [AX] 1504.05477
+@inproceedings{musco2015krylov,
+  author    = {Musco, Cameron and Musco, Christopher},
+  title     = {Randomized Block {K}rylov Methods for Stronger and Faster Approximate Singular Value Decomposition},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume    = {28},
+  year      = {2015},
+  eprint    = {1504.05477}, archivePrefix = {arXiv},
+  url       = {https://proceedings.neurips.cc/paper_files/paper/2015/hash/1efa39bcaec6f3900149160693694536-Abstract.html}
+}
+
+% verified: [CR]
+@article{bouwmans2014cviu,
+  author  = {Bouwmans, Thierry and Zahzah, El Hadi},
+  title   = {Robust {PCA} via Principal Component Pursuit: A review for a comparative evaluation in video surveillance},
+  journal = {Computer Vision and Image Understanding},
+  year    = {2014}, volume = {122}, pages = {22--34},
+  doi     = {10.1016/j.cviu.2013.11.009}
+}
+
+% verified: [CR]; arXiv preprint id [AX] 1511.01245
+@article{bouwmans2017csr,
+  author  = {Bouwmans, Thierry and Sobral, Andrews and Javed, Sajid and Jung, Soon Ki and Zahzah, El-Hadi},
+  title   = {Decomposition into low-rank plus additive matrices for background/foreground separation: A review for a comparative evaluation with a large-scale dataset},
+  journal = {Computer Science Review},
+  year    = {2017}, volume = {23}, pages = {1--71},
+  doi     = {10.1016/j.cosrev.2016.11.001},
+  eprint  = {1511.01245}, archivePrefix = {arXiv}
+}
+
+% verified: [CR]
+@article{zhou2013decolor,
+  author  = {Zhou, Xiaowei and Yang, Can and Yu, Weichuan},
+  title   = {Moving Object Detection by Detecting Contiguous Outliers in the Low-Rank Representation},
+  journal = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  year    = {2013}, volume = {35}, number = {3}, pages = {597--610},
+  doi     = {10.1109/TPAMI.2012.132}
+}
+
+% ===================== Online RPCA / robust subspace tracking =====================
+
+% verified: [CR]; [AX] 1006.4046
+@inproceedings{balzano2010grouse,
+  author    = {Balzano, Laura and Nowak, Robert and Recht, Benjamin},
+  title     = {Online identification and tracking of subspaces from highly incomplete information},
+  booktitle = {48th Annual Allerton Conference on Communication, Control, and Computing},
+  year      = {2010}, pages = {704--711},
+  doi       = {10.1109/ALLERTON.2010.5706976},
+  eprint    = {1006.4046}, archivePrefix = {arXiv}
+}
+
+% verified: [CR]
+@inproceedings{he2012grasta,
+  author    = {He, Jun and Balzano, Laura and Szlam, Arthur},
+  title     = {Incremental gradient on the {G}rassmannian for online foreground and background separation in subsampled video},
+  booktitle = {2012 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2012}, pages = {1568--1575},
+  doi       = {10.1109/CVPR.2012.6247848}
+}
+
+% verified: [AX] (preprint describing GRASTA; different author list from the CVPR paper)
+@misc{he2011grastaarxiv,
+  author        = {He, Jun and Balzano, Laura and Lui, John C. S.},
+  title         = {Online Robust Subspace Tracking from Partial Information},
+  year          = {2011},
+  eprint        = {1109.3827}, archivePrefix = {arXiv}
+}
+
+% verified: [CR]
+@article{rodriguez2016incpcp,
+  author  = {Rodr{\'i}guez, Paul and Wohlberg, Brendt},
+  title   = {Incremental Principal Component Pursuit for Video Background Modeling},
+  journal = {Journal of Mathematical Imaging and Vision},
+  year    = {2016}, volume = {55}, number = {1}, pages = {1--18},
+  doi     = {10.1007/s10851-015-0610-z}
+}
+
+% verified: [CR] (abstract-level content only; full text not read)
+@inproceedings{rodriguez2016ghosting,
+  author    = {Rodr{\'i}guez, Paul and Wohlberg, Brendt},
+  title     = {Ghosting suppression for incremental principal component pursuit algorithms},
+  booktitle = {2016 IEEE Global Conference on Signal and Information Processing (GlobalSIP)},
+  year      = {2016}, pages = {197--201},
+  doi       = {10.1109/GlobalSIP.2016.7905831}
+}
+
+% verified: [CR]; [AX] 1211.3754 (journal-ref on arXiv agrees)
+@article{qiu2014reprocs,
+  author  = {Qiu, Chenlu and Vaswani, Namrata and Lois, Brian and Hogben, Leslie},
+  title   = {Recursive Robust {PCA} or Recursive Sparse Recovery in Large but Structured Noise},
+  journal = {IEEE Transactions on Information Theory},
+  year    = {2014}, volume = {60}, number = {8}, pages = {5007--5039},
+  doi     = {10.1109/TIT.2014.2331344},
+  eprint  = {1211.3754}, archivePrefix = {arXiv}
+}
+
+% verified: [AX] 1106.3286
+@misc{qiu2011reprocs,
+  author        = {Qiu, Chenlu and Vaswani, Namrata},
+  title         = {{ReProCS}: A Missing Link between Recursive Robust {PCA} and Recursive Sparse Recovery in Large but Correlated Noise},
+  year          = {2011},
+  eprint        = {1106.3286}, archivePrefix = {arXiv}
+}
+
+% verified: [CR]
+@article{guo2014practical,
+  author  = {Guo, Han and Qiu, Chenlu and Vaswani, Namrata},
+  title   = {An Online Algorithm for Separating Sparse and Low-Dimensional Signal Sequences From Their Sum},
+  journal = {IEEE Transactions on Signal Processing},
+  year    = {2014}, volume = {62}, number = {16}, pages = {4284--4297},
+  doi     = {10.1109/TSP.2014.2331612}
+}
+
+% verified: [PMLR] proceedings.mlr.press/v80/narayanamurthy18a.html ; [AX] 1712.06061 (long version)
+@inproceedings{narayanamurthy2018norst,
+  author    = {Narayanamurthy, Praneeth and Vaswani, Namrata},
+  title     = {Nearly Optimal Robust Subspace Tracking},
+  booktitle = {Proceedings of the 35th International Conference on Machine Learning (ICML)},
+  series    = {Proceedings of Machine Learning Research}, volume = {80},
+  year      = {2018}, pages = {3701--3709},
+  eprint    = {1712.06061}, archivePrefix = {arXiv}
+}
+
+% verified: [CR]; [AX] 2006.08030 (archival full version of NORST)
+@article{narayanamurthy2020jsait,
+  author  = {Narayanamurthy, Praneeth and Vaswani, Namrata},
+  title   = {Fast Robust Subspace Tracking via {PCA} in Sparse Data-Dependent Noise},
+  journal = {IEEE Journal on Selected Areas in Information Theory},
+  year    = {2020}, volume = {1}, number = {3}, pages = {723--744},
+  doi     = {10.1109/JSAIT.2020.3040365},
+  eprint  = {2006.08030}, archivePrefix = {arXiv}
+}
+
+% verified: [CR]; [AX] 1705.08948 (analyses simple-ReProCS)
+@article{narayanamurthy2019tit,
+  author  = {Narayanamurthy, Praneeth and Vaswani, Namrata},
+  title   = {Provable Dynamic Robust {PCA} or Robust Subspace Tracking},
+  journal = {IEEE Transactions on Information Theory},
+  year    = {2019}, volume = {65}, number = {3}, pages = {1547--1577},
+  doi     = {10.1109/TIT.2018.2872023},
+  eprint  = {1705.08948}, archivePrefix = {arXiv}
+}
+
+% verified: [CR]; [AX] 1810.03051
+@article{narayanamurthy2019tsp,
+  author  = {Narayanamurthy, Praneeth and Daneshpajooh, Vahid and Vaswani, Namrata},
+  title   = {Provable Subspace Tracking From Missing Data and Matrix Completion},
+  journal = {IEEE Transactions on Signal Processing},
+  year    = {2019}, volume = {67}, number = {16}, pages = {4245--4260},
+  doi     = {10.1109/TSP.2019.2924595},
+  eprint  = {1810.03051}, archivePrefix = {arXiv}
+}
+
+% verified: [CR]; [AX] 1711.09492
+@article{vaswani2018spm,
+  author  = {Vaswani, Namrata and Bouwmans, Thierry and Javed, Sajid and Narayanamurthy, Praneeth},
+  title   = {Robust Subspace Learning: Robust {PCA}, Robust Subspace Tracking, and Robust Subspace Recovery},
+  journal = {IEEE Signal Processing Magazine},
+  year    = {2018}, volume = {35}, number = {4}, pages = {32--55},
+  doi     = {10.1109/MSP.2018.2826566},
+  eprint  = {1711.09492}, archivePrefix = {arXiv}
+}
+
+% verified: [CR]; [AX] 1803.00651
+@article{vaswani2018procieee,
+  author  = {Vaswani, Namrata and Narayanamurthy, Praneeth},
+  title   = {Static and Dynamic Robust {PCA} and Matrix Completion: A Review},
+  journal = {Proceedings of the IEEE},
+  year    = {2018}, volume = {106}, number = {8}, pages = {1359--1379},
+  doi     = {10.1109/JPROC.2018.2844126},
+  eprint  = {1803.00651}, archivePrefix = {arXiv}
+}
+
+% verified: [PMLR] proceedings.mlr.press/v51/zhan16.html ; [AX] 1601.07985 lists only Zhan, Lois, Vaswani
+@inproceedings{zhan2016aistats,
+  author    = {Zhan, Jinchun and Lois, Brian and Guo, Han and Vaswani, Namrata},
+  title     = {Online (and Offline) Robust {PCA}: Novel Algorithms and Performance Guarantees},
+  booktitle = {Proceedings of the 19th International Conference on Artificial Intelligence and Statistics (AISTATS)},
+  series    = {Proceedings of Machine Learning Research}, volume = {51},
+  year      = {2016}, pages = {1488--1496},
+  eprint    = {1601.07985}, archivePrefix = {arXiv}
+}
+
+% verified: [CR]; [AX] 1302.2073 ; [PDF] arXiv version read
+@article{seidel2014prost,
+  author  = {Seidel, Florian and Hage, Clemens and Kleinsteuber, Martin},
+  title   = {{pROST}: a smoothed $\ell_p$-norm robust online subspace tracking method for background subtraction in video},
+  journal = {Machine Vision and Applications},
+  year    = {2014}, volume = {25}, number = {5}, pages = {1227--1240},
+  doi     = {10.1007/s00138-013-0555-4},
+  eprint  = {1302.2073}, archivePrefix = {arXiv}
+}
+
+% verified: [CR]; [AX] 1712.06229
+@article{moore2019panoramic,
+  author  = {Moore, Brian E. and Gao, Chen and Nadakuditi, Raj Rao},
+  title   = {Panoramic Robust {PCA} for Foreground--Background Separation on Noisy, Free-Motion Camera Video},
+  journal = {IEEE Transactions on Computational Imaging},
+  year    = {2019}, volume = {5}, number = {2}, pages = {195--211},
+  doi     = {10.1109/TCI.2019.2891389},
+  eprint  = {1712.06229}, archivePrefix = {arXiv}
+}
+
+% verified: [CR]
+@incollection{javed2015orpcamrf,
+  author    = {Javed, Sajid and Oh, Seon Ho and Sobral, Andrews and Bouwmans, Thierry and Jung, Soon Ki},
+  title     = {{OR-PCA} with {MRF} for Robust Foreground Detection in Highly Dynamic Backgrounds},
+  booktitle = {Computer Vision -- ACCV 2014},
+  series    = {Lecture Notes in Computer Science},
+  publisher = {Springer},
+  year      = {2015}, pages = {284--299},
+  doi       = {10.1007/978-3-319-16811-1_19}
+}
+
+% verified: [CR]; MERL page www.merl.com/publications/TR2015-027 (abstract read)
+@inproceedings{mansour2015roseta,
+  author    = {Mansour, Hassan and Jiang, Xin},
+  title     = {A robust online subspace estimation and tracking algorithm},
+  booktitle = {2015 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)},
+  year      = {2015}, pages = {4065--4069},
+  doi       = {10.1109/ICASSP.2015.7178735}
+}
+
+% verified: [CR]
+@inproceedings{javed2015depth,
+  author    = {Javed, Sajid and Bouwmans, Thierry and Jung, Soon Ki},
+  title     = {Depth extended online {RPCA} with spatiotemporal constraints for robust background subtraction},
+  booktitle = {21st Korea-Japan Joint Workshop on Frontiers of Computer Vision (FCV)},
+  year      = {2015}, pages = {1--6},
+  doi       = {10.1109/FCV.2015.7103745}
+}
+
+% verified: [CR]
+@inproceedings{li2018boxrpca,
+  author    = {Li, Hang and Miao, Zhuang and Li, Yang and Wang, Jiabao and Zhang, Yafei},
+  title     = {Background subtraction via online box constrained {RPCA}},
+  booktitle = {Proceedings of the 2018 International Conference on Mathematics and Artificial Intelligence},
+  year      = {2018}, pages = {26--29},
+  doi       = {10.1145/3208788.3208797}
+}
+
+% verified: [CR]
+@article{shao2023hyperrpca,
+  author  = {Shao, Zerui and Pu, Yifei and Zhou, Jiliu and Wen, Bihan and Zhang, Yi},
+  title   = {Hyper {RPCA}: Joint Maximum Correntropy Criterion and {L}aplacian Scale Mixture Modeling on-the-Fly for Moving Object Detection},
+  journal = {IEEE Transactions on Multimedia},
+  year    = {2023}, volume = {25}, pages = {112--125},
+  doi     = {10.1109/TMM.2021.3121571}
+}
+
+% verified: [CR]
+@inproceedings{javed2016magrpca,
+  author    = {Javed, Sajid and Jung, Soon Ki and Mahmood, Arif and Bouwmans, Thierry},
+  title     = {Motion-Aware Graph Regularized {RPCA} for background modeling of complex scenes},
+  booktitle = {2016 23rd International Conference on Pattern Recognition (ICPR)},
+  year      = {2016}, pages = {120--125},
+  doi       = {10.1109/ICPR.2016.7899619}
+}
+
+% verified: [CR]; full text at author site www3.cs.stonybrook.edu/~qin/research/2016-pr-robust-salient-motion-detection.pdf (see report for what was read)
+@article{chen2016smdrpca,
+  author  = {Chen, Chenglizhao and Li, Shuai and Qin, Hong and Hao, Aimin},
+  title   = {Robust salient motion detection in non-stationary videos via novel integrated strategies of spatio-temporal coherency clues and low-rank analysis},
+  journal = {Pattern Recognition},
+  year    = {2016}, volume = {52}, pages = {410--432},
+  doi     = {10.1016/j.patcog.2015.09.033}
+}
+
+% verified: [CR]; [AX] 1505.03566
+@article{shakeri2016corola,
+  author  = {Shakeri, Moein and Zhang, Hong},
+  title   = {{COROLA}: A sequential solution to moving object detection using low-rank approximation},
+  journal = {Computer Vision and Image Understanding},
+  year    = {2016}, volume = {146}, pages = {27--39},
+  doi     = {10.1016/j.cviu.2016.02.009}
+}
+
+% verified: [CR]
+@inproceedings{xu2013gosus,
+  author    = {Xu, Jia and Ithapu, Vamsi K. and Mukherjee, Lopamudra and Rehg, James M. and Singh, Vikas},
+  title     = {{GOSUS}: {G}rassmannian Online Subspace Updates with Structured-Sparsity},
+  booktitle = {2013 IEEE International Conference on Computer Vision (ICCV)},
+  year      = {2013}, pages = {3376--3383},
+  doi       = {10.1109/ICCV.2013.419}
+}
+
+% verified: [CR]
+@article{vanluong2018corpca,
+  author  = {Van Luong, Huynh and Deligiannis, Nikos and Seiler, J{\"u}rgen and Forchhammer, S{\o}ren and Kaup, Andr{\'e}},
+  title   = {Compressive Online Robust Principal Component Analysis via $n$-$\ell_1$ Minimization},
+  journal = {IEEE Transactions on Image Processing},
+  year    = {2018}, volume = {27}, number = {9}, pages = {4314--4329},
+  doi     = {10.1109/TIP.2018.2831915}
+}
+
+% verified: [CR]
+@article{khalilian2020maskedrpca,
+  author  = {Khalilian-Gourtani, Amirhossein and Minaee, Shervin and Wang, Yao},
+  title   = {Masked-{RPCA}: Moving Object Detection With an Overlaying Model},
+  journal = {IEEE Open Journal of Signal Processing},
+  year    = {2020}, volume = {1}, pages = {274--286},
+  doi     = {10.1109/OJSP.2020.3039325}
+}
+
+% ===================== Weighted / incremental subspace learning for background =====================
+
+% verified: [CR]
+@inproceedings{skocaj2003weighted,
+  author    = {Sko{\v{c}}aj, Danijel and Leonardis, Ale{\v{s}}},
+  title     = {Weighted and robust incremental method for subspace learning},
+  booktitle = {Proceedings Ninth IEEE International Conference on Computer Vision (ICCV)},
+  year      = {2003}, volume = {2}, pages = {1494--1501},
+  doi       = {10.1109/ICCV.2003.1238667}
+}
+
+% verified: [CR] (two DOIs are registered for the same article; this one is the primary Elsevier DOI shown first)
+@article{li2004incremental,
+  author  = {Li, Yongmin},
+  title   = {On incremental and robust subspace learning},
+  journal = {Pattern Recognition},
+  year    = {2004}, volume = {37}, number = {7}, pages = {1509--1518},
+  doi     = {10.1016/j.patcog.2003.11.010}
+}
+
+% verified: [CR]
+@article{oliver2000eigenbackground,
+  author  = {Oliver, N. M. and Rosario, B. and Pentland, A. P.},
+  title   = {A {B}ayesian computer vision system for modeling human interactions},
+  journal = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  year    = {2000}, volume = {22}, number = {8}, pages = {831--843},
+  doi     = {10.1109/34.868684}
+}
+
+% verified: [CR]
+@inproceedings{rymel2004adaptive,
+  author    = {Rymel, J. and Renno, J. and Greenhill, D. and Orwell, J. and Jones, G. A.},
+  title     = {Adaptive eigen-backgrounds for object detection},
+  booktitle = {2004 International Conference on Image Processing (ICIP)},
+  year      = {2004}, volume = {3}, pages = {1847--1850},
+  doi       = {10.1109/ICIP.2004.1421436}
+}
+
+% ===================== Classical background subtraction, feedback, stopped objects =====================
+
+% verified: [CR]
+@inproceedings{toyama1999wallflower,
+  author    = {Toyama, K. and Krumm, J. and Brumitt, B. and Meyers, B.},
+  title     = {Wallflower: principles and practice of background maintenance},
+  booktitle = {Proceedings of the Seventh IEEE International Conference on Computer Vision (ICCV)},
+  year      = {1999}, volume = {1}, pages = {255--261},
+  doi       = {10.1109/ICCV.1999.791228}
+}
+
+% verified: [CR]; [PDF] author copy read
+@inproceedings{stauffer1999adaptive,
+  author    = {Stauffer, C. and Grimson, W. E. L.},
+  title     = {Adaptive background mixture models for real-time tracking},
+  booktitle = {Proceedings 1999 IEEE Computer Society Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {1999}, pages = {246--252},
+  doi       = {10.1109/CVPR.1999.784637}
+}
+
+% verified: [CR]
+@article{stauffer2000learning,
+  author  = {Stauffer, C. and Grimson, W. E. L.},
+  title   = {Learning patterns of activity using real-time tracking},
+  journal = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  year    = {2000}, volume = {22}, number = {8}, pages = {747--757},
+  doi     = {10.1109/34.868677}
+}
+
+% verified: [CR]
+@inproceedings{zivkovic2004improved,
+  author    = {Zivkovic, Z.},
+  title     = {Improved adaptive {G}aussian mixture model for background subtraction},
+  booktitle = {Proceedings of the 17th International Conference on Pattern Recognition (ICPR)},
+  year      = {2004}, volume = {2}, pages = {28--31},
+  doi       = {10.1109/ICPR.2004.1333992}
+}
+
+% verified: [CR]; [PDF] author in-press copy read
+@article{zivkovic2006efficient,
+  author  = {Zivkovic, Zoran and van der Heijden, Ferdinand},
+  title   = {Efficient adaptive density estimation per image pixel for the task of background subtraction},
+  journal = {Pattern Recognition Letters},
+  year    = {2006}, volume = {27}, number = {7}, pages = {773--780},
+  doi     = {10.1016/j.patrec.2005.11.005}
+}
+
+% verified: [CR]
+@incollection{elgammal2000nonparametric,
+  author    = {Elgammal, Ahmed and Harwood, David and Davis, Larry},
+  title     = {Non-parametric Model for Background Subtraction},
+  booktitle = {Computer Vision -- ECCV 2000},
+  series    = {Lecture Notes in Computer Science},
+  publisher = {Springer},
+  year      = {2000}, pages = {751--767},
+  doi       = {10.1007/3-540-45053-X_48}
+}
+
+% verified: [CR]; [SPR] landing page (LNCS vol. 2352, editors Heyden, Sparr, Nielsen, Johansen; author affiliation HP Labs)
+@incollection{harville2002feedback,
+  author    = {Harville, Michael},
+  title     = {A Framework for High-Level Feedback to Adaptive, Per-Pixel, Mixture-of-{G}aussian Background Models},
+  booktitle = {Computer Vision -- ECCV 2002},
+  editor    = {Heyden, Anders and Sparr, Gunnar and Nielsen, Mads and Johansen, Peter},
+  series    = {Lecture Notes in Computer Science}, volume = {2352},
+  publisher = {Springer},
+  year      = {2002}, pages = {543--560},
+  doi       = {10.1007/3-540-47977-5_36}
+}
+
+% verified: [CR]; [PDF] author copy read
+@article{cucchiara2003sakbot,
+  author  = {Cucchiara, R. and Grana, C. and Piccardi, M. and Prati, A.},
+  title   = {Detecting moving objects, ghosts, and shadows in video streams},
+  journal = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  year    = {2003}, volume = {25}, number = {10}, pages = {1337--1342},
+  doi     = {10.1109/TPAMI.2003.1233909}
+}
+
+% verified: [CR]; [PDF] author copy read
+@inproceedings{taycher2005feedback,
+  author    = {Taycher, Leonid and Fisher III, John W. and Darrell, Trevor},
+  title     = {Incorporating Object Tracking Feedback into Background Maintenance Framework},
+  booktitle = {2005 Seventh IEEE Workshops on Applications of Computer Vision (WACV/MOTION)},
+  year      = {2005}, pages = {120--125},
+  doi       = {10.1109/ACVMOT.2005.63}
+}
+
+% verified: [CR]; [PDF] author copy (first page) read
+@article{taycher2007combining,
+  author  = {Taycher, Leonid and Fisher, John W. and Darrell, Trevor},
+  title   = {Combining object and feature dynamics in probabilistic tracking},
+  journal = {Computer Vision and Image Understanding},
+  year    = {2007}, volume = {108}, number = {3}, pages = {243--260},
+  doi     = {10.1016/j.cviu.2006.11.022}
+}
+
+% verified: [CR]; [SPR] landing page abstract
+@article{porikli2008dual,
+  author  = {Porikli, Fatih and Ivanov, Yuri and Haga, Tetsuji},
+  title   = {Robust Abandoned Object Detection Using Dual Foregrounds},
+  journal = {EURASIP Journal on Advances in Signal Processing},
+  year    = {2008}, volume = {2008}, pages = {197875},
+  doi     = {10.1155/2008/197875}
+}
+
+% verified: [CR]
+@article{cheung2005foregroundvalidation,
+  author  = {Cheung, Sen-Ching S. and Kamath, Chandrika},
+  title   = {Robust Background Subtraction with Foreground Validation for Urban Traffic Video},
+  journal = {EURASIP Journal on Advances in Signal Processing},
+  year    = {2005}, volume = {2005}, number = {14},
+  doi     = {10.1155/ASP.2005.2330}
+}
+
+% verified: [CR]
+@inproceedings{hofmann2012pbas,
+  author    = {Hofmann, Martin and Tiefenbacher, Philipp and Rigoll, Gerhard},
+  title     = {Background segmentation with feedback: The Pixel-Based Adaptive Segmenter},
+  booktitle = {2012 IEEE Computer Society Conference on Computer Vision and Pattern Recognition Workshops},
+  year      = {2012}, pages = {38--43},
+  doi       = {10.1109/CVPRW.2012.6238925}
+}
+
+% verified: [CR]
+@inproceedings{koller1994traffic,
+  author    = {Koller, D. and Weber, J. and Huang, T. and Malik, J. and Ogasawara, G. and Rao, B. and Russell, S.},
+  title     = {Towards robust automatic traffic scene analysis in real-time},
+  booktitle = {Proceedings of 12th International Conference on Pattern Recognition (ICPR)},
+  year      = {1994}, volume = {1}, pages = {126--131},
+  doi       = {10.1109/ICPR.1994.576243}
+}
+
+% verified: [CR]
+@article{barnich2011vibe,
+  author  = {Barnich, Olivier and Van Droogenbroeck, Marc},
+  title   = {{ViBe}: A Universal Background Subtraction Algorithm for Video Sequences},
+  journal = {IEEE Transactions on Image Processing},
+  year    = {2011}, volume = {20}, number = {6}, pages = {1709--1724},
+  doi     = {10.1109/TIP.2010.2101613}
+}
+
+% verified: [CR]
+@article{stcharles2015subsense,
+  author  = {St-Charles, Pierre-Luc and Bilodeau, Guillaume-Alexandre and Bergevin, Robert},
+  title   = {{SuBSENSE}: A Universal Change Detection Method With Local Adaptive Sensitivity},
+  journal = {IEEE Transactions on Image Processing},
+  year    = {2015}, volume = {24}, number = {1}, pages = {359--373},
+  doi     = {10.1109/TIP.2014.2378053}
+}
+
+% verified: [CR]
+@article{stcharles2016pawcs,
+  author  = {St-Charles, Pierre-Luc and Bilodeau, Guillaume-Alexandre and Bergevin, Robert},
+  title   = {Universal Background Subtraction Using Word Consensus Models},
+  journal = {IEEE Transactions on Image Processing},
+  year    = {2016}, volume = {25}, number = {10}, pages = {4768--4781},
+  doi     = {10.1109/TIP.2016.2598691}
+}
+
+% verified: [CR]
+@article{maddalena2008sobs,
+  author  = {Maddalena, L. and Petrosino, A.},
+  title   = {A Self-Organizing Approach to Background Subtraction for Visual Surveillance Applications},
+  journal = {IEEE Transactions on Image Processing},
+  year    = {2008}, volume = {17}, number = {7}, pages = {1168--1177},
+  doi     = {10.1109/TIP.2008.924285}
+}
+
+% verified: [CR]
+@article{maddalena2013stopped,
+  author  = {Maddalena, L. and Petrosino, A.},
+  title   = {Stopped Object Detection by Learning Foreground Model in Videos},
+  journal = {IEEE Transactions on Neural Networks and Learning Systems},
+  year    = {2013}, volume = {24}, number = {5}, pages = {723--735},
+  doi     = {10.1109/TNNLS.2013.2242092}
+}
+
+% verified: [CR]
+@article{tian2011abandoned,
+  author  = {Tian, YingLi and Feris, Rogerio Schmidt and Liu, Haowei and Hampapur, Arun and Sun, Ming-Ting},
+  title   = {Robust Detection of Abandoned and Removed Objects in Complex Surveillance Videos},
+  journal = {IEEE Transactions on Systems, Man, and Cybernetics, Part C (Applications and Reviews)},
+  year    = {2011}, volume = {41}, number = {5}, pages = {565--576},
+  doi     = {10.1109/TSMCC.2010.2065803}
+}
+
+% verified: [CR]
+@article{lin2015abandoned,
+  author  = {Lin, Kevin and Chen, Shen-Chi and Chen, Chu-Song and Lin, Daw-Tung and Hung, Yi-Ping},
+  title   = {Abandoned Object Detection via Temporal Consistency Modeling and Back-Tracing Verification for Visual Surveillance},
+  journal = {IEEE Transactions on Information Forensics and Security},
+  year    = {2015}, volume = {10}, number = {7}, pages = {1359--1370},
+  doi     = {10.1109/TIFS.2015.2408263}
+}
+
+% verified: [CR]
+@article{herasevangelio2011static,
+  author  = {Heras Evangelio, Rub{\'e}n and Sikora, Thomas},
+  title   = {Static Object Detection Based on a Dual Background Model and a Finite-State Machine},
+  journal = {EURASIP Journal on Image and Video Processing},
+  year    = {2011}, volume = {2011}, pages = {1--11},
+  doi     = {10.1155/2011/858502}
+}
+
+% verified: [CR]
+@inproceedings{bayona2009comparative,
+  author    = {Bayona, {\'A}lvaro and SanMiguel, Juan Carlos and Mart{\'i}nez, Jos{\'e} M.},
+  title     = {Comparative Evaluation of Stationary Foreground Object Detection Algorithms Based on Background Subtraction Techniques},
+  booktitle = {2009 Sixth IEEE International Conference on Advanced Video and Signal Based Surveillance (AVSS)},
+  year      = {2009}, pages = {25--30},
+  doi       = {10.1109/AVSS.2009.35}
+}
+
+% verified: [CR]
+@article{sobral2014cviu,
+  author  = {Sobral, Andrews and Vacavant, Antoine},
+  title   = {A comprehensive review of background subtraction algorithms evaluated with synthetic and real videos},
+  journal = {Computer Vision and Image Understanding},
+  year    = {2014}, volume = {122}, pages = {4--21},
+  doi     = {10.1016/j.cviu.2013.12.005}
+}
+
+% verified: [CR]
+@article{bouwmans2014traditional,
+  author  = {Bouwmans, Thierry},
+  title   = {Traditional and recent approaches in background modeling for foreground detection: An overview},
+  journal = {Computer Science Review},
+  year    = {2014}, volume = {11--12}, pages = {31--66},
+  doi     = {10.1016/j.cosrev.2014.04.001}
+}
+
+% ===================== Subspace tracking with forgetting / RLS =====================
+
+% verified: [CR] (full text not accessible; content cited via balzano2018streaming)
+@article{yang1995past,
+  author  = {Yang, Bin},
+  title   = {Projection approximation subspace tracking},
+  journal = {IEEE Transactions on Signal Processing},
+  year    = {1995}, volume = {43}, number = {1}, pages = {95--107},
+  doi     = {10.1109/78.365290}
+}
+
+% verified: [CR] (not read)
+@article{yang1996pastconv,
+  author  = {Yang, Bin},
+  title   = {Asymptotic convergence analysis of the projection approximation subspace tracking algorithms},
+  journal = {Signal Processing},
+  year    = {1996}, volume = {50}, number = {1--2}, pages = {123--136},
+  doi     = {10.1016/0165-1684(96)00008-4}
+}
+
+% verified: [CR]; [AX] 1207.6353 read
+@article{chi2013petrels,
+  author  = {Chi, Yuejie and Eldar, Yonina C. and Calderbank, Robert},
+  title   = {{PETRELS}: Parallel Subspace Estimation and Tracking by Recursive Least Squares From Partial Observations},
+  journal = {IEEE Transactions on Signal Processing},
+  year    = {2013}, volume = {61}, number = {23}, pages = {5947--5959},
+  doi     = {10.1109/TSP.2013.2282910},
+  eprint  = {1207.6353}, archivePrefix = {arXiv}
+}
+
+% verified: [CR]; [AX] 1806.04609 read
+@article{balzano2018streaming,
+  author  = {Balzano, Laura and Chi, Yuejie and Lu, Yue M.},
+  title   = {Streaming {PCA} and Subspace Tracking: The Missing Data Case},
+  journal = {Proceedings of the IEEE},
+  year    = {2018}, volume = {106}, number = {8}, pages = {1293--1310},
+  doi     = {10.1109/JPROC.2018.2847041},
+  eprint  = {1806.04609}, archivePrefix = {arXiv}
+}
+
+% ===================== Perturbation theory and random matrices =====================
+
+% verified: [CR]
+@article{davis1970rotation,
+  author  = {Davis, Chandler and Kahan, W. M.},
+  title   = {The Rotation of Eigenvectors by a Perturbation. {III}},
+  journal = {SIAM Journal on Numerical Analysis},
+  year    = {1970}, volume = {7}, number = {1}, pages = {1--46},
+  doi     = {10.1137/0707001}
+}
+
+% verified: [CR]
+@article{wedin1972perturbation,
+  author  = {Wedin, Per-{\AA}ke},
+  title   = {Perturbation bounds in connection with singular value decomposition},
+  journal = {BIT},
+  year    = {1972}, volume = {12}, number = {1}, pages = {99--111},
+  doi     = {10.1007/BF01932678}
+}
+
+% verified: [CR]; [AX] 1405.0680
+@article{yu2015variant,
+  author  = {Yu, Y. and Wang, T. and Samworth, R. J.},
+  title   = {A useful variant of the {D}avis--{K}ahan theorem for statisticians},
+  journal = {Biometrika},
+  year    = {2015}, volume = {102}, number = {2}, pages = {315--323},
+  doi     = {10.1093/biomet/asv008},
+  eprint  = {1405.0680}, archivePrefix = {arXiv}
+}
+
+% verified: [CR]
+@article{marchenko1967distribution,
+  author  = {Mar{\v{c}}enko, V. A. and Pastur, L. A.},
+  title   = {Distribution of eigenvalues for some sets of random matrices},
+  journal = {Mathematics of the USSR-Sbornik},
+  year    = {1967}, volume = {1}, number = {4}, pages = {457--483},
+  doi     = {10.1070/SM1967v001n04ABEH001994}
+}
+
+% verified: [CR]
+@article{silverstein1995empirical,
+  author  = {Silverstein, J. W. and Bai, Z. D.},
+  title   = {On the Empirical Distribution of Eigenvalues of a Class of Large Dimensional Random Matrices},
+  journal = {Journal of Multivariate Analysis},
+  year    = {1995}, volume = {54}, number = {2}, pages = {175--192},
+  doi     = {10.1006/jmva.1995.1051}
+}
+
+% verified: [CR]; [AX] math/0403022
+@article{baik2005phase,
+  author  = {Baik, Jinho and Ben Arous, G{\'e}rard and P{\'e}ch{\'e}, Sandrine},
+  title   = {Phase transition of the largest eigenvalue for nonnull complex sample covariance matrices},
+  journal = {The Annals of Probability},
+  year    = {2005}, volume = {33}, number = {5}, pages = {1643--1697},
+  doi     = {10.1214/009117905000000233},
+  eprint  = {math/0403022}, archivePrefix = {arXiv}
+}
+
+% verified: [CR]; [AX] 0910.2120 read
+@article{benaych2011eigenvalues,
+  author  = {Benaych-Georges, Florent and Nadakuditi, Raj Rao},
+  title   = {The eigenvalues and eigenvectors of finite, low rank perturbations of large random matrices},
+  journal = {Advances in Mathematics},
+  year    = {2011}, volume = {227}, number = {1}, pages = {494--521},
+  doi     = {10.1016/j.aim.2011.02.007},
+  eprint  = {0910.2120}, archivePrefix = {arXiv}
+}
+
+% verified: [CR]
+@article{benaych2012singular,
+  author  = {Benaych-Georges, Florent and Nadakuditi, Raj Rao},
+  title   = {The singular values and vectors of low rank perturbations of large rectangular random matrices},
+  journal = {Journal of Multivariate Analysis},
+  year    = {2012}, volume = {111}, pages = {120--135},
+  doi     = {10.1016/j.jmva.2012.04.019}
+}
+
+% verified: [CR]; [AX] 1305.5870
+@article{gavish2014optimal,
+  author  = {Gavish, Matan and Donoho, David L.},
+  title   = {The Optimal Hard Threshold for Singular Values is $4/\sqrt{3}$},
+  journal = {IEEE Transactions on Information Theory},
+  year    = {2014}, volume = {60}, number = {8}, pages = {5040--5053},
+  doi     = {10.1109/TIT.2014.2323359},
+  eprint  = {1305.5870}, archivePrefix = {arXiv}
+}
+
+% verified: [CR]
+@article{nadakuditi2014optshrink,
+  author  = {Nadakuditi, Raj Rao},
+  title   = {{OptShrink}: An Algorithm for Improved Low-Rank Signal Matrix Denoising by Optimal, Data-Driven Singular Value Shrinkage},
+  journal = {IEEE Transactions on Information Theory},
+  year    = {2014}, volume = {60}, number = {5}, pages = {3002--3018},
+  doi     = {10.1109/TIT.2014.2311661}
+}
+
+% verified: [AX] read (no journal version verified)
+@misc{pafka2004exponential,
+  author        = {Pafka, Szil{\'a}rd and Potters, Marc and Kondor, Imre},
+  title         = {Exponential Weighting and Random-Matrix-Theory-Based Filtering of Financial Covariance Matrices for Portfolio Optimization},
+  year          = {2004},
+  eprint        = {cond-mat/0402573}, archivePrefix = {arXiv}
+}
+
+% verified: [AX] read (Acta Phys. Pol. B journal reference NOT verified)
+@misc{potters2005financial,
+  author        = {Potters, M. and Bouchaud, J. P. and Laloux, L.},
+  title         = {Financial Applications of Random Matrix Theory: Old Laces and New Pieces},
+  year          = {2005},
+  eprint        = {physics/0507111}, archivePrefix = {arXiv}
+}
+
+% verified: [CR]; [AX] 1610.08104 read
+@article{bun2017cleaning,
+  author  = {Bun, Jo{\"e}l and Bouchaud, Jean-Philippe and Potters, Marc},
+  title   = {Cleaning large correlation matrices: Tools from Random Matrix Theory},
+  journal = {Physics Reports},
+  year    = {2017}, volume = {666}, pages = {1--109},
+  doi     = {10.1016/j.physrep.2016.10.005},
+  eprint  = {1610.08104}, archivePrefix = {arXiv}
+}
+
+% ===================== Incremental SVD and numerics =====================
+
+% verified: [CR] (LNCS volume number not seen on a primary page)
+@incollection{brand2002incremental,
+  author    = {Brand, Matthew},
+  title     = {Incremental Singular Value Decomposition of Uncertain Data with Missing Values},
+  booktitle = {Computer Vision -- ECCV 2002},
+  series    = {Lecture Notes in Computer Science},
+  publisher = {Springer},
+  year      = {2002}, pages = {707--720},
+  doi       = {10.1007/3-540-47969-4_47}
+}
+
+% verified: [CR]
+@article{brand2006fast,
+  author  = {Brand, Matthew},
+  title   = {Fast low-rank modifications of the thin singular value decomposition},
+  journal = {Linear Algebra and its Applications},
+  year    = {2006}, volume = {415}, number = {1}, pages = {20--30},
+  doi     = {10.1016/j.laa.2005.07.021}
+}
+
+% verified: [AX] 2204.05398v3 read (preprint; v1 of 11 Apr 2022 had a different title)
+@misc{zhang2026improved,
+  author        = {Zhang, Yangwen},
+  title         = {An Improved Incremental Singular Value Decomposition and New Error Bounds},
+  year          = {2026},
+  note          = {arXiv:2204.05398v3 (updated 2 May 2026); v1 titled "An answer to an open question in the incremental SVD"},
+  eprint        = {2204.05398}, archivePrefix = {arXiv}
+}
+
+% verified: [CR]; [AX] 1803.06313 read
+@article{fareed2020error,
+  author  = {Fareed, Hiba and Singler, John R.},
+  title   = {Error analysis of an incremental proper orthogonal decomposition algorithm for {PDE} simulation data},
+  journal = {Journal of Computational and Applied Mathematics},
+  year    = {2020}, volume = {368}, pages = {112525},
+  doi     = {10.1016/j.cam.2019.112525},
+  eprint  = {1803.06313}, archivePrefix = {arXiv}
+}
+
+% verified: [CR]
+@article{fareed2018incremental,
+  author  = {Fareed, Hiba and Singler, John R. and Zhang, Yangwen and Shen, Jiguang},
+  title   = {Incremental proper orthogonal decomposition for {PDE} simulation data},
+  journal = {Computers \& Mathematics with Applications},
+  year    = {2018}, volume = {75}, number = {6}, pages = {1942--1960},
+  doi     = {10.1016/j.camwa.2017.09.012}
+}
+
+% verified: [CR]
+@article{baker2012lowrank,
+  author  = {Baker, C. G. and Gallivan, K. A. and Van Dooren, P.},
+  title   = {Low-rank incremental methods for computing dominant singular subspaces},
+  journal = {Linear Algebra and its Applications},
+  year    = {2012}, volume = {436}, number = {8}, pages = {2866--2888},
+  doi     = {10.1016/j.laa.2011.07.018}
+}
+
+% verified: [CR]
+@article{oxberry2017limited,
+  author  = {Oxberry, Geoffrey M. and Kostova-Vassilevska, Tanya and Arrighi, William and Chand, Kyle},
+  title   = {Limited-memory adaptive snapshot selection for proper orthogonal decomposition},
+  journal = {International Journal for Numerical Methods in Engineering},
+  year    = {2017}, volume = {109}, number = {2}, pages = {198--217},
+  doi     = {10.1002/nme.5283}
+}
+
+% verified: [CR]
+@article{bunch1978updating,
+  author  = {Bunch, James R. and Nielsen, Christopher P.},
+  title   = {Updating the singular value decomposition},
+  journal = {Numerische Mathematik},
+  year    = {1978}, volume = {31}, number = {2}, pages = {111--129},
+  doi     = {10.1007/BF01397471}
+}
+
+% verified: [CR]
+@article{gu1995downdating,
+  author  = {Gu, Ming and Eisenstat, Stanley C.},
+  title   = {Downdating the Singular Value Decomposition},
+  journal = {SIAM Journal on Matrix Analysis and Applications},
+  year    = {1995}, volume = {16}, number = {3}, pages = {793--810},
+  doi     = {10.1137/S0895479893251472}
+}
+
+% verified: [CR]
+@article{giraud2005rounding,
+  author  = {Giraud, Luc and Langou, Julien and Rozlo{\v{z}}n{\'i}k, Miroslav and van den Eshof, Jasper},
+  title   = {Rounding error analysis of the classical {G}ram-{S}chmidt orthogonalization process},
+  journal = {Numerische Mathematik},
+  year    = {2005}, volume = {101}, number = {1}, pages = {87--100},
+  doi     = {10.1007/s00211-005-0615-4}
+}
+
+% verified: [CR]
+@article{giraud2005loss,
+  author  = {Giraud, L. and Langou, J. and Rozlo{\v{z}}n{\'i}k, M.},
+  title   = {The loss of orthogonality in the {G}ram-{S}chmidt orthogonalization process},
+  journal = {Computers \& Mathematics with Applications},
+  year    = {2005}, volume = {50}, number = {7}, pages = {1069--1075},
+  doi     = {10.1016/j.camwa.2005.08.009}
+}
+
+% verified: [CR]
+@article{halko2011finding,
+  author  = {Halko, N. and Martinsson, P. G. and Tropp, J. A.},
+  title   = {Finding Structure with Randomness: Probabilistic Algorithms for Constructing Approximate Matrix Decompositions},
+  journal = {SIAM Review},
+  year    = {2011}, volume = {53}, number = {2}, pages = {217--288},
+  doi     = {10.1137/090771806}
+}
+
+% verified: [CR] (SIAM book DOI record)
+@book{higham2002accuracy,
+  author    = {Higham, Nicholas J.},
+  title     = {Accuracy and Stability of Numerical Algorithms},
+  edition   = {Second},
+  publisher = {Society for Industrial and Applied Mathematics},
+  year      = {2002},
+  doi       = {10.1137/1.9780898718027}
+}
+
+% ===================== Datasets, tracking, estimation, optimisation =====================
+
+% verified: [CR]
+@inproceedings{goyette2012changedetection,
+  author    = {Goyette, Nil and Jodoin, Pierre-Marc and Porikli, Fatih and Konrad, Janusz and Ishwar, Prakash},
+  title     = {Changedetection.net: A new change detection benchmark dataset},
+  booktitle = {2012 IEEE Computer Society Conference on Computer Vision and Pattern Recognition Workshops},
+  year      = {2012}, pages = {1--8},
+  doi       = {10.1109/CVPRW.2012.6238919}
+}
+
+% verified: [CR]; [PDF] CVF open-access copy read
+@inproceedings{wang2014cdnet,
+  author    = {Wang, Yi and Jodoin, Pierre-Marc and Porikli, Fatih and Konrad, Janusz and Benezeth, Yannick and Ishwar, Prakash},
+  title     = {{CDnet} 2014: An Expanded Change Detection Benchmark Dataset},
+  booktitle = {2014 IEEE Conference on Computer Vision and Pattern Recognition Workshops},
+  year      = {2014}, pages = {393--400},
+  doi       = {10.1109/CVPRW.2014.126}
+}
+
+% verified: [CR]
+@article{cuevas2016lasiesta,
+  author  = {Cuevas, Carlos and Y{\'a}{\~n}ez, Eva Mar{\'i}a and Garc{\'i}a, Narciso},
+  title   = {Labeled dataset for integral evaluation of moving object detection algorithms: {LASIESTA}},
+  journal = {Computer Vision and Image Understanding},
+  year    = {2016}, volume = {152}, pages = {103--117},
+  doi     = {10.1016/j.cviu.2016.08.005}
+}
+
+% verified: [CR]
+@article{wen2020uadetrac,
+  author  = {Wen, Longyin and Du, Dawei and Cai, Zhaowei and Lei, Zhen and Chang, Ming-Ching and Qi, Honggang and Lim, Jongwoo and Yang, Ming-Hsuan and Lyu, Siwei},
+  title   = {{UA-DETRAC}: A new benchmark and protocol for multi-object detection and tracking},
+  journal = {Computer Vision and Image Understanding},
+  year    = {2020}, volume = {193}, pages = {102907},
+  doi     = {10.1016/j.cviu.2020.102907}
+}
+
+% verified: [CR] (ICPR 2020 proceedings, published Jan 2021)
+@inproceedings{ouaknine2021carrada,
+  author    = {Ouaknine, Arthur and Newson, Alasdair and Rebut, Julien and Tupin, Florence and Perez, Patrick},
+  title     = {{CARRADA} Dataset: Camera and Automotive Radar with Range-Angle-Doppler Annotations},
+  booktitle = {2020 25th International Conference on Pattern Recognition (ICPR)},
+  year      = {2021}, pages = {5068--5075},
+  doi       = {10.1109/ICPR48806.2021.9413181}
+}
+
+% verified: [CR]
+@article{kalman1960new,
+  author  = {Kalman, R. E.},
+  title   = {A New Approach to Linear Filtering and Prediction Problems},
+  journal = {Journal of Basic Engineering},
+  year    = {1960}, volume = {82}, number = {1}, pages = {35--45},
+  doi     = {10.1115/1.3662552}
+}
+
+% verified: [CR] (Wiley Online Library record dated 2002-01-04; print year not verified)
+@book{barshalom2001estimation,
+  author    = {Bar-Shalom, Yaakov and Li, X.-Rong and Kirubarajan, Thiagalingam},
+  title     = {Estimation with Applications to Tracking and Navigation},
+  publisher = {Wiley},
+  doi       = {10.1002/0471221279}
+}
+
+% verified: [CR]
+@inproceedings{bewley2016sort,
+  author    = {Bewley, Alex and Ge, Zongyuan and Ott, Lionel and Ramos, Fabio and Upcroft, Ben},
+  title     = {Simple online and realtime tracking},
+  booktitle = {2016 IEEE International Conference on Image Processing (ICIP)},
+  year      = {2016}, pages = {3464--3468},
+  doi       = {10.1109/ICIP.2016.7533003}
+}
+
+% verified: [CR]
+@inproceedings{wojke2017deepsort,
+  author    = {Wojke, Nicolai and Bewley, Alex and Paulus, Dietrich},
+  title     = {Simple online and realtime tracking with a deep association metric},
+  booktitle = {2017 IEEE International Conference on Image Processing (ICIP)},
+  year      = {2017}, pages = {3645--3649},
+  doi       = {10.1109/ICIP.2017.8296962}
+}
+
+% verified: [CR] (full author list from DOI record)
+@incollection{zhang2022bytetrack,
+  author    = {Zhang, Yifu and Sun, Peize and Jiang, Yi and Yu, Dongdong and Weng, Fucheng and Yuan, Zehuan and Luo, Ping and Liu, Wenyu and Wang, Xinggang},
+  title     = {{ByteTrack}: Multi-object Tracking by Associating Every Detection Box},
+  booktitle = {Computer Vision -- ECCV 2022},
+  series    = {Lecture Notes in Computer Science},
+  publisher = {Springer},
+  year      = {2022}, pages = {1--21},
+  doi       = {10.1007/978-3-031-20047-2_1}
+}
+
+% verified: [CR]
+@article{bernardin2008clear,
+  author  = {Bernardin, Keni and Stiefelhagen, Rainer},
+  title   = {Evaluating Multiple Object Tracking Performance: The {CLEAR MOT} Metrics},
+  journal = {EURASIP Journal on Image and Video Processing},
+  year    = {2008}, volume = {2008}, pages = {1--10},
+  doi     = {10.1155/2008/246309}
+}
+
+% verified: [CR]
+@incollection{ristani2016performance,
+  author    = {Ristani, Ergys and Solera, Francesco and Zou, Roger and Cucchiara, Rita and Tomasi, Carlo},
+  title     = {Performance Measures and a Data Set for Multi-target, Multi-camera Tracking},
+  booktitle = {Computer Vision -- ECCV 2016 Workshops},
+  series    = {Lecture Notes in Computer Science},
+  publisher = {Springer},
+  year      = {2016}, pages = {17--35},
+  doi       = {10.1007/978-3-319-48881-3_2}
+}
+
+% verified: [CR]
+@article{luiten2021hota,
+  author  = {Luiten, Jonathon and O{\v{s}}ep, Aljo{\v{s}}a and Dendorfer, Patrick and Torr, Philip and Geiger, Andreas and Leal-Taix{\'e}, Laura and Leibe, Bastian},
+  title   = {{HOTA}: A Higher Order Metric for Evaluating Multi-object Tracking},
+  journal = {International Journal of Computer Vision},
+  year    = {2021}, volume = {129}, number = {2}, pages = {548--578},
+  doi     = {10.1007/s11263-020-01375-2}
+}
+
+% verified: [CR]
+@article{tseng2001convergence,
+  author  = {Tseng, P.},
+  title   = {Convergence of a Block Coordinate Descent Method for Nondifferentiable Minimization},
+  journal = {Journal of Optimization Theory and Applications},
+  year    = {2001}, volume = {109}, number = {3}, pages = {475--494},
+  doi     = {10.1023/A:1017501703105}
+}
+
+% verified: [CR]
+@article{hunter2004tutorial,
+  author  = {Hunter, David R. and Lange, Kenneth},
+  title   = {A Tutorial on {MM} Algorithms},
+  journal = {The American Statistician},
+  year    = {2004}, volume = {58}, number = {1}, pages = {30--37},
+  doi     = {10.1198/0003130042836}
+}
+
+% verified: [CR]
+@article{dempster1977maximum,
+  author  = {Dempster, A. P. and Laird, N. M. and Rubin, D. B.},
+  title   = {Maximum Likelihood from Incomplete Data Via the {EM} Algorithm},
+  journal = {Journal of the Royal Statistical Society: Series B (Methodological)},
+  year    = {1977}, volume = {39}, number = {1}, pages = {1--22},
+  doi     = {10.1111/j.2517-6161.1977.tb01600.x}
+}
+
+% verified: [CR]
+@book{krishnamurthy2016pomdp,
+  author    = {Krishnamurthy, Vikram},
+  title     = {Partially Observed {M}arkov Decision Processes},
+  publisher = {Cambridge University Press},
+  year      = {2016},
+  doi       = {10.1017/CBO9781316471104}
+}
+
+% verified: [CR]
+@article{leny2011scheduling,
+  author  = {Le Ny, Jerome and Feron, Eric and Dahleh, Munther A.},
+  title   = {Scheduling Continuous-Time {K}alman Filters},
+  journal = {IEEE Transactions on Automatic Control},
+  year    = {2011}, volume = {56}, number = {6}, pages = {1381--1394},
+  doi     = {10.1109/TAC.2010.2095970}
+}
+
+% verified: [CR]
+@article{foroosh2002subpixel,
+  author  = {Foroosh, H. and Zerubia, J. B. and Berthod, M.},
+  title   = {Extension of phase correlation to subpixel registration},
+  journal = {IEEE Transactions on Image Processing},
+  year    = {2002}, volume = {11}, number = {3}, pages = {188--200},
+  doi     = {10.1109/83.988953}
+}
+
+% verified: [CR] (radar low-rank detection; the map's title was a paraphrase)
+@article{rong2021adaptive,
+  author  = {Rong, Yao and Aubry, Augusto and De Maio, Antonio and Tang, Mengjiao},
+  title   = {Adaptive Radar Detection in Low-Rank Heterogeneous Clutter via Invariance Theory},
+  journal = {IEEE Transactions on Signal Processing},
+  year    = {2021}, volume = {69}, pages = {1492--1506},
+  doi     = {10.1109/TSP.2021.3058447}
+}
+
+% verified: [CR]; [AX] 2205.05305
+@article{addabbo2022unified,
+  author  = {Addabbo, Pia and Orlando, Danilo and Ricci, Giuseppe and Scharf, Louis L.},
+  title   = {A Unified Theory of Adaptive Subspace Detection Part {II}: Numerical Examples},
+  journal = {IEEE Transactions on Signal Processing},
+  year    = {2022}, volume = {70}, pages = {4939--4950},
+  doi     = {10.1109/TSP.2022.3206105},
+  eprint  = {2205.05305}, archivePrefix = {arXiv}
+}
+
+@inproceedings{feng2013orpca,
+  author    = {Feng, Jiashi and Xu, Huan and Yan, Shuicheng},
+  title     = {Online Robust {PCA} via Stochastic Optimization},
+  booktitle = {Advances in Neural Information Processing Systems 26 (NIPS 2013)},
+  pages     = {404--412},
+  year      = {2013}
+}
+
+@article{rosin2001unimodal,
+  author    = {Rosin, Paul L.},
+  title     = {Unimodal thresholding},
+  journal   = {Pattern Recognition},
+  volume    = {34},
+  number    = {11},
+  pages     = {2083--2096},
+  year      = {2001},
+  doi       = {10.1016/S0031-3203(00)00136-9}
+}

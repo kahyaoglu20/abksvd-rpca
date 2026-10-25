@@ -1,0 +1,29 @@
+E1: 4320 runs (2880 headline with contrast >= 10, 1440 at contrast 5)
+not absorbed within the horizon: 0 headline runs; of these, predicted beyond the horizon or never: 0
+absorbed although Proposition 1 (as proposed) predicts never: 1200 of 2880 absorbed headline runs
+
+prediction errors on absorbed headline runs (median with bootstrap 95% CI):
+  two-mechanism law          n=2880  |err| median   2.0 frames, within 3: 0.68, within 10: 0.85; relative median 0.130 [0.114, 0.143]
+  leverage only              n=2880  |err| median  13.0 frames, within 3: 0.26, within 10: 0.44; relative median 1.556 [1.115, 1.845]
+  crossing only              n=1601  |err| median   1.0 frames, within 3: 0.79, within 10: 0.91; relative median 0.188 [0.143, 0.222]
+  Proposition 1 (proposed)   n=1680  |err| median   2.0 frames, within 3: 0.57, within 10: 0.84; relative median 0.370 [0.333, 0.471]
+
+two-mechanism law by operator / forgetting factor / activity (headline):
+  op=soft        n=1440  |err| median   3.0  within 3: 0.55  relative median 0.150 [0.143, 0.167]
+  op=release     n=1440  |err| median   1.0  within 3: 0.82  relative median 0.083 [0.067, 0.100]
+  f=0.9          n= 720  |err| median   1.0  within 3: 0.72  relative median 0.102 [0.100, 0.136]
+  f=0.95         n= 720  |err| median   2.0  within 3: 0.63  relative median 0.154 [0.125, 0.188]
+  f=0.97         n= 720  |err| median   1.0  within 3: 0.69  relative median 0.118 [0.091, 0.143]
+  f=0.99         n= 720  |err| median   2.0  within 3: 0.68  relative median 0.142 [0.100, 0.167]
+  activity=0.5   n= 960  |err| median   2.0  within 3: 0.67  relative median 0.112 [0.100, 0.136]
+  activity=1.0   n= 960  |err| median   2.0  within 3: 0.69  relative median 0.125 [0.101, 0.143]
+  activity=2.0   n= 960  |err| median   2.0  within 3: 0.68  relative median 0.150 [0.118, 0.172]
+
+crossing time, predicted - measured (runs where both exist, n=1357): median +0.0, IQR [-1.0, +0.0]
+measured mechanism (crossing observed by absorption time): {'leverage': 1354, 'crossing': 1526}
+
+contrast 5 (near threshold): n=1440, |err| median 2.0, within 3: 0.61 — absorption times there are sensitive to the noise estimate
+
+leverage-dominated runs (no crossing by absorption), n=1354:
+  soft    n= 809  predicted/measured median 1.087 [1.075, 1.102], IQR [1.02, 1.23]
+  release n= 545  predicted/measured median 1.053 [1.000, 1.067], IQR [0.95, 1.33]

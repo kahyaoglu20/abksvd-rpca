@@ -1,0 +1,21 @@
+w4_feedback_off: pooled over 6 videos
+  age/since     0-1     s   recall 0.558 (n=  4492764)   ghost FPR 0.0684 (n= 10085785)
+  age/since     1-3     s   recall 0.214 (n=  1364364)   ghost FPR 0.0150 (n= 18691254)
+  age/since     3-10    s   recall 0.042 (n=  1681065)   ghost FPR 0.0032 (n= 42137205)
+  age/since    10-30    s   recall 0.022 (n=  2135299)   ghost FPR 0.0028 (n= 27250817)
+  age/since    30-100   s   recall 0.049 (n=  1531909)   ghost FPR 0.0008 (n=  9089215)
+  age/since   100-inf   s   recall nan (n=        0)   ghost FPR nan (n=        0)
+w4_feedback_on: pooled over 6 videos
+  age/since     0-1     s   recall 0.632 (n=  4492764)   ghost FPR 0.0740 (n= 10085785)
+  age/since     1-3     s   recall 0.391 (n=  1364364)   ghost FPR 0.0359 (n= 18691254)
+  age/since     3-10    s   recall 0.251 (n=  1681065)   ghost FPR 0.0162 (n= 42137205)
+  age/since    10-30    s   recall 0.097 (n=  2135299)   ghost FPR 0.0169 (n= 27250817)
+  age/since    30-100   s   recall 0.082 (n=  1531909)   ghost FPR 0.0034 (n=  9089215)
+  age/since   100-inf   s   recall nan (n=        0)   ghost FPR nan (n=        0)
+w4b_feedback_on_anchor: pooled over 6 videos
+  age/since     0-1     s   recall 0.657 (n=  4492764)   ghost FPR 0.0786 (n= 10085785)
+  age/since     1-3     s   recall 0.372 (n=  1364364)   ghost FPR 0.0300 (n= 18691254)
+  age/since     3-10    s   recall 0.158 (n=  1681065)   ghost FPR 0.0158 (n= 42137205)
+  age/since    10-30    s   recall 0.046 (n=  2135299)   ghost FPR 0.0212 (n= 27250817)
+  age/since    30-100   s   recall 0.073 (n=  1531909)   ghost FPR 0.0009 (n=  9089215)
+  age/since   100-inf   s   recall nan (n=        0)   ghost FPR nan (n=        0)

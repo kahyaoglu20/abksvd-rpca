@@ -1,0 +1,26 @@
+{
+ "abandonedBox": {
+  "longest_unverified_still_s": 1.97,
+  "frames": 4500
+ },
+ "parking": {
+  "longest_unverified_still_s": 1.03,
+  "frames": 2500
+ },
+ "sofa": {
+  "longest_unverified_still_s": 1.4,
+  "frames": 2750
+ },
+ "streetLight": {
+  "longest_unverified_still_s": 2.37,
+  "frames": 3200
+ },
+ "tramstop": {
+  "longest_unverified_still_s": 3.6,
+  "frames": 3200
+ },
+ "winterDriveway": {
+  "longest_unverified_still_s": 1.4,
+  "frames": 2500
+ }
+}

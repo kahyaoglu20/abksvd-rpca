@@ -1,0 +1,5 @@
+office: 493 protected-track samples
+abandonedBox: 2819 protected-track samples
+parking: 585 protected-track samples
+sofa: 649 protected-track samples
+tramstop: 2540 protected-track samples

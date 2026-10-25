@@ -1,0 +1,36 @@
+# configs/paper.toml + a semantic verifier (step J4, policy variants V1-V3).
+# The front-end keys below MUST equal configs/paper.toml (tests/test_platform_config.py checks it).
+# The model file is not in the repository: pass its location at run time, e.g.
+#   --set ai.model.params.path="data/models/yolov10s/model.onnx"
+# (onnx-community/yolov10s @ 7485ebdc9f6c, SHA-256 e2df1b4f…0ad0b8, AGPL-3.0, COCO 80 classes).
+
+realtime = false
+
+[device]
+profile = "generic"
+
+[background]
+max_pixels = 80000
+stabilize = false
+
+[detect]
+pfa = 1e-2
+median = 5
+
+[ai]
+enabled = true
+mode = "sync"               # deterministic: results of a look are used in the same frame
+
+[ai.model]
+kind = "onnx"
+
+[ai.model.params]
+path = "set-at-run-time"
+decoder = "yolo-nms"        # end-to-end NMS output (1, 300, 6)
+input_size = 640
+score_threshold = 0.3
+threads = 1
+nominal_ms = 150.0
+
+[ai.scheduler]
+learn_costs = false         # schedule from the nominal cost, independent of machine load

@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "abksvd"
+version = "1.0.0"
+description = "Edge-grade hybrid perception: robust low-rank background separation, statistical detection, tracking and budgeted vision-AI on constrained hardware."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Ömer Kahyaoğlu", email = "kahyaoglu20@itu.edu.tr" }]
+keywords = ["robust-pca", "background-subtraction", "tracking", "edge-ai", "cfar", "onnx"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+]
+# The core runs on NumPy alone. Everything else is an accelerator or an adapter.
+dependencies = ["numpy>=1.23"]
+
+[project.optional-dependencies]
+fast = ["scipy>=1.9"]                       # C-speed labelling and Hungarian assignment
+onnx = ["onnxruntime>=1.16"]                # vision models (CPU, CUDA, TensorRT, OpenVINO, CoreML EPs)
+video = ["opencv-python-headless>=4.8"]     # video files, USB/CSI/RTSP cameras
+images = ["pillow>=9"]                      # PNG/JPEG image folders
+dev = ["pytest>=7"]
+all = ["scipy>=1.9", "onnxruntime>=1.16", "opencv-python-headless>=4.8", "pillow>=9", "pytest>=7"]
+
+[project.scripts]
+abksvd = "abksvd.cli:main"
+
+# Third-party packages extend the system by declaring entry points in the
+# groups "abksvd.sources", "abksvd.modalities" and "abksvd.models";
+# see docs/extending.md.
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+abksvd = ["gui/static/*", "platform/profiles/*.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

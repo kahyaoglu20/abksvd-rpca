@@ -1,0 +1,12 @@
+# Lidar: point clouds binned into a 200x200 bird's-eye grid (0.25 m cells, +-25 m).
+# Top-level keys must come before the first [table].
+modality_params = { extent_m = 25.0, cell_m = 0.25 }
+
+[source]
+kind = "synthetic.lidar"
+[source.params]
+fps = 10.0
+
+[track]
+n_init = 3
+max_coast_s = 1.5

@@ -1,0 +1,11 @@
+AMD64 | Windows 11 | Python 3.13.3 | NumPy 2.2.5 | BLAS threads 1
+scenario         grid  ms/frame    p95    fps  pix-F   MOTA   IDF1  IDSW  FP/fr
+-------------------------------------------------------------------------------
+crossing     160x120       3.50   4.10    285  0.857  0.938  0.968     2   0.25
+stop-and-go  160x120       3.30   3.91    303  0.817  0.772  0.816     6   1.04
+clutter      160x120       3.24   3.87    309  0.857  0.906  0.892     1   0.21
+low-light    160x120       3.04   3.68    329  0.728  0.684  0.787     3   0.98
+jitter       160x120       6.84   9.83    146  0.677  0.628  0.724    11   0.89
+lights       160x120       3.29   4.23    304  0.815  0.887  0.821     4   0.47
+
+mean stage time (ms): ai 0.00, condition 0.34, detect 0.88, separate 2.34, track 0.31

@@ -1,0 +1,72 @@
+25/900 (646 s)
+50/900 (1109 s)
+75/900 (1464 s)
+100/900 (1889 s)
+125/900 (2196 s)
+150/900 (2528 s)
+175/900 (2904 s)
+200/900 (3545 s)
+225/900 (4000 s)
+250/900 (4284 s)
+275/900 (4817 s)
+300/900 (5196 s)
+325/900 (5410 s)
+350/900 (5525 s)
+375/900 (5611 s)
+400/900 (5699 s)
+425/900 (5815 s)
+450/900 (5879 s)
+475/900 (5954 s)
+500/900 (6047 s)
+525/900 (6127 s)
+550/900 (6221 s)
+575/900 (6293 s)
+600/900 (6348 s)
+625/900 (6416 s)
+650/900 (6513 s)
+675/900 (6604 s)
+700/900 (6668 s)
+725/900 (6725 s)
+750/900 (6797 s)
+775/900 (6862 s)
+800/900 (6955 s)
+825/900 (7118 s)
+850/900 (7178 s)
+875/900 (7207 s)
+900/900 (7231 s)
+mp80000_pfa0.001_med5_stab1        dev F 0.6144  baseli 0.747 dynami 0.513 camera 0.644 shadow 0.591 therma 0.577  37.7 ms
+mp80000_pfa0.01_med5_stab0         dev F 0.6137  baseli 0.687 dynami 0.573 camera 0.640 shadow 0.559 therma 0.610  13.1 ms
+mp80000_pfa0.01_med5_stab1         dev F 0.6112  baseli 0.679 dynami 0.554 camera 0.679 shadow 0.563 therma 0.581  38.5 ms
+mp20000_pfa0.01_med5_stab0         dev F 0.5989  baseli 0.623 dynami 0.575 camera 0.656 shadow 0.568 therma 0.573  6.8 ms
+mp20000_pfa0.01_med5_stab1         dev F 0.5946  baseli 0.617 dynami 0.565 camera 0.677 shadow 0.580 therma 0.534  31.8 ms
+mp80000_pfa0.001_med5_stab0        dev F 0.5890  baseli 0.694 dynami 0.513 camera 0.572 shadow 0.589 therma 0.578  12.6 ms
+mp80000_pfa0.01_med3_stab1         dev F 0.5846  baseli 0.674 dynami 0.475 camera 0.676 shadow 0.548 therma 0.550  41.7 ms
+mp80000_pfa0.0001_med3_stab1       dev F 0.5840  baseli 0.714 dynami 0.459 camera 0.602 shadow 0.582 therma 0.563  39.8 ms
+mp20000_pfa0.0001_med5_stab1       dev F 0.5826  baseli 0.691 dynami 0.502 camera 0.609 shadow 0.573 therma 0.538  30.0 ms
+mp80000_pfa0.001_med3_stab1        dev F 0.5815  baseli 0.681 dynami 0.447 camera 0.650 shadow 0.548 therma 0.581  39.6 ms
+mp80000_pfa0.0001_med5_stab1       dev F 0.5801  baseli 0.696 dynami 0.484 camera 0.601 shadow 0.570 therma 0.550  38.8 ms
+mp20000_pfa0.001_med5_stab0        dev F 0.5795  baseli 0.662 dynami 0.513 camera 0.591 shadow 0.578 therma 0.554  6.5 ms
+mp20000_pfa0.001_med3_stab0        dev F 0.5775  baseli 0.664 dynami 0.496 camera 0.606 shadow 0.565 therma 0.556  7.1 ms
+mp80000_pfa0.001_med3_stab0        dev F 0.5750  baseli 0.697 dynami 0.472 camera 0.590 shadow 0.553 therma 0.563  14.1 ms
+mp80000_pfa0.01_med3_stab0         dev F 0.5739  baseli 0.642 dynami 0.479 camera 0.627 shadow 0.549 therma 0.573  15.9 ms
+mp20000_pfa0.001_med5_stab1        dev F 0.5705  baseli 0.609 dynami 0.520 camera 0.620 shadow 0.576 therma 0.527  30.5 ms
+mp20000_pfa0.0001_med3_stab1       dev F 0.5703  baseli 0.685 dynami 0.488 camera 0.608 shadow 0.555 therma 0.516  30.1 ms
+mp20000_pfa0.0001_med5_stab0       dev F 0.5702  baseli 0.709 dynami 0.503 camera 0.530 shadow 0.580 therma 0.529  6.3 ms
+mp80000_pfa0.0001_med3_stab0       dev F 0.5684  baseli 0.714 dynami 0.451 camera 0.528 shadow 0.594 therma 0.556  13.3 ms
+mp20000_pfa0.0001_med3_stab0       dev F 0.5665  baseli 0.687 dynami 0.493 camera 0.574 shadow 0.553 therma 0.526  6.8 ms
+mp20000_pfa0.01_med3_stab0         dev F 0.5609  baseli 0.570 dynami 0.477 camera 0.661 shadow 0.543 therma 0.553  7.8 ms
+mp80000_pfa0.0001_med5_stab0       dev F 0.5601  baseli 0.671 dynami 0.482 camera 0.513 shadow 0.595 therma 0.539  12.4 ms
+mp20000_pfa0.001_med3_stab1        dev F 0.5561  baseli 0.569 dynami 0.510 camera 0.615 shadow 0.535 therma 0.552  30.7 ms
+mp20000_pfa0.01_med3_stab1         dev F 0.5495  baseli 0.534 dynami 0.496 camera 0.661 shadow 0.508 therma 0.547  31.6 ms
+mp80000_pfa0.0001_med0_stab1       dev F 0.5383  baseli 0.691 dynami 0.341 camera 0.602 shadow 0.518 therma 0.541  43.0 ms
+mp80000_pfa0.001_med0_stab0        dev F 0.5296  baseli 0.658 dynami 0.338 camera 0.550 shadow 0.541 therma 0.560  17.7 ms
+mp20000_pfa0.0001_med0_stab0       dev F 0.5274  baseli 0.641 dynami 0.364 camera 0.566 shadow 0.537 therma 0.529  8.5 ms
+mp80000_pfa0.0001_med0_stab0       dev F 0.5258  baseli 0.701 dynami 0.324 camera 0.530 shadow 0.532 therma 0.542  15.9 ms
+mp20000_pfa0.0001_med0_stab1       dev F 0.5164  baseli 0.595 dynami 0.379 camera 0.600 shadow 0.501 therma 0.507  31.5 ms
+mp80000_pfa0.001_med0_stab1        dev F 0.5156  baseli 0.566 dynami 0.301 camera 0.621 shadow 0.518 therma 0.572  45.6 ms
+mp20000_pfa0.001_med0_stab0        dev F 0.4942  baseli 0.564 dynami 0.334 camera 0.585 shadow 0.498 therma 0.490  9.1 ms
+mp20000_pfa0.001_med0_stab1        dev F 0.4896  baseli 0.556 dynami 0.315 camera 0.596 shadow 0.458 therma 0.524  34.1 ms
+mp80000_pfa0.01_med0_stab0         dev F 0.4730  baseli 0.549 dynami 0.256 camera 0.577 shadow 0.465 therma 0.518  21.0 ms
+mp20000_pfa0.01_med0_stab0         dev F 0.4629  baseli 0.491 dynami 0.264 camera 0.584 shadow 0.491 therma 0.483  11.1 ms
+mp80000_pfa0.01_med0_stab1         dev F 0.4604  baseli 0.508 dynami 0.246 camera 0.556 shadow 0.465 therma 0.527  49.5 ms
+mp20000_pfa0.01_med0_stab1         dev F 0.4369  baseli 0.426 dynami 0.264 camera 0.595 shadow 0.459 therma 0.440  37.0 ms

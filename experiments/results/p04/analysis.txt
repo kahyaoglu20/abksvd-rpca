@@ -1,0 +1,15 @@
+protected samples 7086; ground-truth classes: real objects 588, model errors 444 (rest: outside ROI, mixed or too small)
+  object frame outline/sigma median  2.82 IQR [0.82, 7.55]  model outline/sigma median  2.37  illumination flag 0.02
+  error  frame outline/sigma median  1.45 IQR [0.52, 3.30]  model outline/sigma median  1.30  illumination flag 0.26
+verifier 'object if frame outline/sigma > theta': theta, alpha (objects rejected), beta (errors confirmed)
+    1  alpha 0.28  beta 0.59
+    2  alpha 0.43  beta 0.38
+    3  alpha 0.51  beta 0.27
+    4  alpha 0.59  beta 0.22
+    6  alpha 0.70  beta 0.15
+    8  alpha 0.76  beta 0.12
+  abandonedBox   objects   86  errors   91
+  office         objects  201  errors   42
+  parking        objects   54  errors    4
+  sofa           objects  195  errors  152
+  tramstop       objects   52  errors  155

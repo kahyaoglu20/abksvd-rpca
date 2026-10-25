@@ -1,0 +1,13 @@
+name = "jetson-orin"
+description = "NVIDIA Jetson Orin Nano / NX / AGX. Models on TensorRT or CUDA; math on the Cortex-A78AE cores."
+verified = false
+match = ["NVIDIA Jetson Orin", "Jetson AGX Orin", "Orin Nano", "Orin NX"]
+threads = 4
+max_pixels = 30000
+onnx_providers = ["TensorrtExecutionProvider", "CUDAExecutionProvider", "CPUExecutionProvider"]
+thermal_zones = ["/sys/devices/virtual/thermal/thermal_zone*/temp"]
+# INA3221 rails (mW). Path differs between JetPack releases; adjust if empty.
+power_rails = ["/sys/bus/i2c/drivers/ina3221/*/hwmon/hwmon*/power*_input"]
+power_scale = 1e-6
+throttle_c = 85.0
+resume_c = 75.0

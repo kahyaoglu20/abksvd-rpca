@@ -1,0 +1,62 @@
+{
+ "abandonedBox": {
+  "old_fg": 443228,
+  "covered": 82677,
+  "rejected": 12086,
+  "lockin_fp": 64806,
+  "fp_total": 85487,
+  "coverage": 0.187,
+  "rejected_share": 0.027,
+  "lockin_share_of_fp": 0.758
+ },
+ "parking": {
+  "old_fg": 118937,
+  "covered": 118937,
+  "rejected": 0,
+  "lockin_fp": 138468,
+  "fp_total": 139074,
+  "coverage": 1.0,
+  "rejected_share": 0.0,
+  "lockin_share_of_fp": 0.996
+ },
+ "sofa": {
+  "old_fg": 3293675,
+  "covered": 2995931,
+  "rejected": 385679,
+  "lockin_fp": 1944639,
+  "fp_total": 2220598,
+  "coverage": 0.91,
+  "rejected_share": 0.117,
+  "lockin_share_of_fp": 0.876
+ },
+ "streetLight": {
+  "old_fg": 575555,
+  "covered": 561838,
+  "rejected": 38226,
+  "lockin_fp": 22583,
+  "fp_total": 34401,
+  "coverage": 0.976,
+  "rejected_share": 0.066,
+  "lockin_share_of_fp": 0.656
+ },
+ "tramstop": {
+  "old_fg": 870959,
+  "covered": 491293,
+  "rejected": 98102,
+  "lockin_fp": 393289,
+  "fp_total": 447861,
+  "coverage": 0.564,
+  "rejected_share": 0.113,
+  "lockin_share_of_fp": 0.878
+ },
+ "winterDriveway": {
+  "old_fg": 45919,
+  "covered": 45919,
+  "rejected": 2797,
+  "lockin_fp": 779531,
+  "fp_total": 968853,
+  "coverage": 1.0,
+  "rejected_share": 0.061,
+  "lockin_share_of_fp": 0.805
+ }
+}

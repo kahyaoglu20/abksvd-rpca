@@ -1,0 +1,6 @@
+real         abandonedBox    coverage 0.397  lock-in share of FP 0.777
+real         parking         coverage 0.984  lock-in share of FP 0.952
+real         sofa            coverage 0.217  lock-in share of FP 0.690
+real         streetLight     coverage 0.076  lock-in share of FP 0.870
+real         tramstop        coverage 0.195  lock-in share of FP 0.791
+real         winterDriveway  coverage 0.295  lock-in share of FP 0.788

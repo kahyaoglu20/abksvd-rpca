@@ -1,0 +1,23 @@
+per-category mean F (development categories, development mean, IOM):
+  V0: baseline 0.687 dynamicB 0.573 cameraJi 0.640 shadow 0.559 thermal 0.610 | dev mean 0.6137 | IOM 0.4453
+  V4: baseline 0.653 dynamicB 0.541 cameraJi 0.658 shadow 0.571 thermal 0.599 | dev mean 0.6042 | IOM 0.5771
+  V1: baseline 0.782 dynamicB 0.570 cameraJi 0.641 shadow 0.692 thermal 0.593 | dev mean 0.6555 | IOM 0.5879
+  V2: baseline 0.748 dynamicB 0.564 cameraJi 0.656 shadow 0.681 thermal 0.606 | dev mean 0.6510 | IOM 0.6136
+  V3: baseline 0.748 dynamicB 0.564 cameraJi 0.656 shadow 0.681 thermal 0.606 | dev mean 0.6510 | IOM 0.6136
+
+admissibility vs V0 on the development split (one-sided Wilcoxon, variant worse?):
+  V4: median paired diff -0.0123, mean -0.0096, p = 0.5000 -> admissible
+  V1: median paired diff +0.0230, mean +0.0432, p = 0.9742 -> admissible
+  V2: median paired diff +0.0398, mean +0.0388, p = 0.9863 -> admissible
+  V3: median paired diff +0.0398, mean +0.0388, p = 0.9863 -> admissible
+
+leave-one-video-out on IOM among ['V0', 'V4', 'V1', 'V2', 'V3']:
+  held out abandonedBox    -> chosen V2 (mean on others 0.640), held-out F 0.479
+  held out parking         -> chosen V2 (mean on others 0.598), held-out F 0.691
+  held out sofa            -> chosen V2 (mean on others 0.584), held-out F 0.761
+  held out streetLight     -> chosen V2 (mean on others 0.545), held-out F 0.956
+  held out tramstop        -> chosen V2 (mean on others 0.671), held-out F 0.326
+  held out winterDriveway  -> chosen V2 (mean on others 0.643), held-out F 0.468
+LOVO IOM F (reported): 0.6136   [V0 on IOM: 0.4453]
+
+per-video IOM F: abandonedBox: 0.493/0.601/0.483/0.479/0.479  parking: 0.496/0.589/0.665/0.691/0.691  sofa: 0.553/0.750/0.676/0.761/0.761  streetLight: 0.527/0.952/0.952/0.956/0.956  tramstop: 0.264/0.191/0.309/0.326/0.326  winterDriveway: 0.340/0.380/0.443/0.468/0.468   (order V0/V4/V1/V2/V3)

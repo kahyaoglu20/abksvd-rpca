@@ -1,0 +1,50 @@
+{
+ "abandonedBox": {
+  "old_fg": 443228,
+  "covered": 117599,
+  "protected": 32603005,
+  "false_protected": 2689546,
+  "lockin_fp": 137386,
+  "fp_total": 161322
+ },
+ "parking": {
+  "old_fg": 118937,
+  "covered": 118937,
+  "protected": 9903681,
+  "false_protected": 2388576,
+  "lockin_fp": 716602,
+  "fp_total": 716615
+ },
+ "sofa": {
+  "old_fg": 3293675,
+  "covered": 829808,
+  "protected": 17469066,
+  "false_protected": 13311243,
+  "lockin_fp": 1339490,
+  "fp_total": 1946200
+ },
+ "streetLight": {
+  "old_fg": 575555,
+  "covered": 45672,
+  "protected": 24064065,
+  "false_protected": 1012143,
+  "lockin_fp": 54038,
+  "fp_total": 86075
+ },
+ "tramstop": {
+  "old_fg": 870959,
+  "covered": 147416,
+  "protected": 47735305,
+  "false_protected": 3848099,
+  "lockin_fp": 1357501,
+  "fp_total": 1502555
+ },
+ "winterDriveway": {
+  "old_fg": 45919,
+  "covered": 14641,
+  "protected": 4590714,
+  "false_protected": 3567728,
+  "lockin_fp": 719546,
+  "fp_total": 833622
+ }
+}

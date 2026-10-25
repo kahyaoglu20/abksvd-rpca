@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software, data or analysis, please cite it as below."
+title: "Absorption and Lock-In in Tracker-Guided Streaming Subspace Background Models"
+abstract: >-
+  Code, experiments, data records and manuscripts for an analysis of absorption in forgetting
+  subspace background models (a two-mechanism law: leverage ramp and rank crossing) and of the
+  closed loop that tracker feedback creates (masked fits, lock-in persistence, the optimal
+  protection horizon, a budgeted semantic verifier), evaluated on CDnet 2014.
+type: software
+authors:
+  - family-names: "Kahyaoğlu"
+    given-names: "Ömer"
+    email: "kahyaoglu20@itu.edu.tr"
+    affiliation: "Mathematical Engineering Department, Faculty of Science and Letters, İstanbul Teknik Üniversitesi"
+repository-code: "https://github.com/kahyaoglu20/abksvd-rpca"
+version: "1.0.0"
+date-released: "2026-10-24"
+license: Apache-2.0
+keywords:
+  - background subtraction
+  - robust subspace tracking
+  - recursive least squares
+  - tracking feedback
+  - closed-loop estimation
+  - CDnet 2014

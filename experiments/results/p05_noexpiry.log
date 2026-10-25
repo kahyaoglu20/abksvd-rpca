@@ -1,0 +1,6 @@
+noexpiry     abandonedBox    coverage 0.265  lock-in share of FP 0.852
+noexpiry     parking         coverage 1.000  lock-in share of FP 1.000
+noexpiry     sofa            coverage 0.252  lock-in share of FP 0.688
+noexpiry     streetLight     coverage 0.079  lock-in share of FP 0.628
+noexpiry     tramstop        coverage 0.169  lock-in share of FP 0.903
+noexpiry     winterDriveway  coverage 0.319  lock-in share of FP 0.863

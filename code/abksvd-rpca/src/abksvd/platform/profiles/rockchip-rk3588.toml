@@ -1,0 +1,10 @@
+name = "rockchip-rk3588"
+description = "Rockchip RK3588 boards (Orange Pi 5, Rock 5B …). Big cores for math; NPU via an ONNX/RKNN plugin."
+verified = false
+match = ["RK3588", "rk3588"]
+threads = 4
+max_pixels = 20000
+onnx_providers = ["CPUExecutionProvider"]
+thermal_zones = ["/sys/class/thermal/thermal_zone*/temp"]
+throttle_c = 80.0
+resume_c = 70.0

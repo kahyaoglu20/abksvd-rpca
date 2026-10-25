@@ -1,0 +1,9 @@
+coverage = stopped-object pixels (fg age >= 3 s) inside protection; lock-in = protection-caused FP / all FP; false prot. = protected static pixels per frame-pixel of protection
+video                                 real                  noexpiry               nomotionreq                      both                    oracle
+abandonedBox       cov 0.40 lock 0.78 fp 0.09   cov 0.27 lock 0.85 fp 0.08   cov 0.49 lock 0.90 fp 0.06   cov 1.00 lock 0.97 fp 0.08   cov 1.00 lock 0.20 fp 0.20
+parking            cov 0.98 lock 0.95 fp 0.16   cov 1.00 lock 1.00 fp 0.24   cov 0.97 lock 0.94 fp 0.08   cov 1.00 lock 1.00 fp 0.10   cov 1.00 lock 0.45 fp 0.25
+sofa               cov 0.22 lock 0.69 fp 0.74   cov 0.25 lock 0.69 fp 0.76   cov 0.68 lock 0.98 fp 0.77   cov 0.99 lock 0.98 fp 0.71   cov 1.00 lock 0.83 fp 0.64
+streetLight        cov 0.08 lock 0.87 fp 0.07   cov 0.08 lock 0.63 fp 0.04   cov 0.99 lock 0.91 fp 0.07   cov 1.00 lock 0.87 fp 0.07   cov 1.00 lock 0.13 fp 0.31
+tramstop           cov 0.20 lock 0.79 fp 0.08   cov 0.17 lock 0.90 fp 0.08   cov 0.39 lock 0.92 fp 0.06   cov 0.45 lock 1.00 fp 0.07   cov 1.00 lock 0.41 fp 0.13
+winterDriveway     cov 0.30 lock 0.79 fp 0.85   cov 0.32 lock 0.86 fp 0.78   cov 1.00 lock 0.96 fp 0.79   cov 0.99 lock 1.00 fp 0.90   cov 1.00 lock 0.22 fp 0.45
+pooled             cov 0.23 lock 0.75 fp 0.21   cov 0.24 lock 0.82 fp 0.20   cov 0.66 lock 0.96 fp 0.19   cov 0.90 lock 0.99 fp 0.23   cov 1.00 lock 0.65 fp 0.54

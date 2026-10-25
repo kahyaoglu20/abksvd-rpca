@@ -1,0 +1,19 @@
+# Front-end frozen by step J2 (paper/steps/J02_frontend_tuning.md) on 2026-10-24.
+# Selected on the CDnet 2014 development split only (baseline, dynamicBackground,
+# cameraJitter, shadow, thermal; 25 videos), by the rule declared before the grid ran:
+# best development F; configurations within 0.005 broken by ms/frame.
+# Development F 0.6137 (reference default 0.526). Nothing here was chosen on IOM or the
+# 2014-only categories. Protection-policy settings are J4's subject and stay at defaults.
+
+realtime = false
+
+[device]
+profile = "generic"
+
+[background]
+max_pixels = 80000          # full resolution up to 320x240; factor 2 at 360x240, 3 at 720x576
+stabilize = false
+
+[detect]
+pfa = 1e-2                  # per-pixel false-alarm rate (kappa = 2.58)
+median = 5                  # 5x5 majority vote on the work-grid mask

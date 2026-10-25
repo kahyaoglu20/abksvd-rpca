@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ABKSVD Console</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="7" class="brand-frame"/><path d="M9 21 L14 11 L18 17 L23 9" class="brand-trace"/><circle cx="23" cy="9" r="2.4" class="brand-dot"/></svg>
+      <div><strong>ABKSVD</strong><span>operator console</span></div>
+    </div>
+    <div class="source" id="source-name" title="Active source">—</div>
+    <div class="status">
+      <span class="pill" id="run-state"><i></i><b>Connecting</b></span>
+      <span class="metric"><b id="m-fps">—</b><small>fps</small></span>
+      <span class="metric"><b id="m-ms">—</b><small>ms / frame</small></span>
+      <span class="pill level" id="m-level" title="Service level chosen by the governor">L—</span>
+      <span class="metric" id="m-temp-wrap" title="Board temperature"><b id="m-temp">—</b><small>°C</small></span>
+    </div>
+    <nav class="actions" aria-label="Run controls">
+      <button class="icon" id="btn-pause" title="Pause / resume (space)"><svg viewBox="0 0 24 24"><path id="pause-glyph" d="M8 5v14M16 5v14"/></svg></button>
+      <button class="icon" id="btn-step" title="Step one frame (.)"><svg viewBox="0 0 24 24"><path d="M6 5l9 7-9 7zM18 5v14"/></svg></button>
+      <button class="icon" id="btn-reset" title="Re-learn the background"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5"/></svg></button>
+      <button class="icon" id="btn-settings" title="Settings (s)"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <div class="primary">
+      <section class="card view">
+        <div class="view-head">
+          <div class="tabs" role="tablist" id="layer-tabs">
+            <button role="tab" data-layer="scene" aria-selected="true">Scene</button>
+            <button role="tab" data-layer="background">Background</button>
+            <button role="tab" data-layer="evidence">Evidence</button>
+            <button role="tab" data-layer="foreground">Foreground</button>
+          </div>
+          <div class="toggles" id="overlay-toggles">
+            <label><input type="checkbox" data-overlay="tracks" checked><span>Tracks</span></label>
+            <label><input type="checkbox" data-overlay="detections" checked><span>Detections</span></label>
+            <label><input type="checkbox" data-overlay="rois" checked><span>Model looks</span></label>
+            <label><input type="checkbox" data-overlay="trails" checked><span>Trails</span></label>
+          </div>
+        </div>
+        <div class="stage" id="stage">
+          <canvas id="canvas"></canvas>
+          <div class="banner" id="banner" hidden></div>
+          <div class="corner" id="corner"></div>
+        </div>
+        <div class="legend">
+          <span><i class="sw motion"></i>Motion evidence</span>
+          <span><i class="sw model"></i>Model detection</span>
+          <span><i class="sw fused"></i>Fused</span>
+          <span><i class="sw track"></i>Confirmed track</span>
+          <span><i class="sw coast"></i>Coasting</span>
+          <span><i class="sw roi"></i>Model look (ROI / sweep)</span>
+          <span class="legend-note" id="layer-note"></span>
+        </div>
+      </section>
+
+      <div class="lower">
+        <section class="card">
+          <header class="card-head"><h2>Tracks</h2><span class="count" id="track-count">0</span></header>
+          <div class="table-wrap">
+            <table class="tracks">
+              <thead><tr><th>ID</th><th>State</th><th>Class</th><th class="num">Score</th><th>Model</th><th class="num">Speed <span class="unit">px/s</span></th><th class="num">Age</th></tr></thead>
+              <tbody id="track-rows"><tr class="empty"><td colspan="7">No tracks yet</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="card">
+          <header class="card-head"><h2>Events</h2><span class="count" id="event-count">0</span></header>
+          <ol class="events" id="events"><li class="empty">Waiting for the first frame…</li></ol>
+        </section>
+      </div>
+    </div>
+
+    <aside class="secondary">
+      <section class="card">
+        <header class="card-head"><h2>Pipeline</h2><span class="sub" id="budget-note">—</span></header>
+        <div class="stack" id="stage-bar"></div>
+        <ul class="stage-list" id="stage-list"></ul>
+        <canvas class="spark" id="spark-ms" height="44"></canvas>
+      </section>
+
+      <section class="card">
+        <header class="card-head"><h2>Service level</h2>
+          <select id="level-pin" title="Hold a level, or let the governor decide"><option value="auto">Automatic</option></select>
+        </header>
+        <ol class="ladder" id="ladder"></ol>
+        <div class="meter-row"><span>Load</span><div class="meter"><i id="util-bar"></i><b class="mark" style="left:60%"></b><b class="mark" style="left:90%"></b></div><span class="val" id="util-val">—</span></div>
+        <div class="meter-row"><span>Temp</span><div class="meter heat"><i id="temp-bar"></i><b class="mark" id="throttle-mark"></b></div><span class="val" id="temp-val">—</span></div>
+        <canvas class="spark" id="spark-temp" height="38"></canvas>
+      </section>
+
+      <section class="card">
+        <header class="card-head"><h2>Scene</h2><span class="phase" id="scene-phase">—</span></header>
+        <dl class="kv">
+          <div><dt>Background rank</dt><dd id="s-rank">—</dd></div>
+          <div><dt>Separability</dt><dd id="s-sep">—</dd></div>
+          <div><dt>Noise σ</dt><dd id="s-noise">—</dd></div>
+          <div><dt>Foreground</dt><dd id="s-fg">—</dd></div>
+          <div><dt>Work grid</dt><dd id="s-grid">—</dd></div>
+          <div><dt>Detections</dt><dd id="s-dets">—</dd></div>
+        </dl>
+        <div class="meter-row"><span>Difficulty</span><div class="meter diff"><i id="diff-bar"></i></div><span class="val" id="diff-val">—</span></div>
+      </section>
+
+      <section class="card" id="ai-card">
+        <header class="card-head"><h2>Vision model</h2>
+          <label class="switch" title="Allow the scheduler to run the model"><input type="checkbox" id="ai-toggle"><i></i></label>
+        </header>
+        <p class="model-name" id="ai-name">No model configured</p>
+        <p class="sub" id="ai-meta"></p>
+        <dl class="kv compact">
+          <div><dt>This frame</dt><dd id="ai-jobs">—</dd></div>
+          <div><dt>Time spent</dt><dd id="ai-spent">—</dd></div>
+          <div><dt>Budget per frame</dt><dd id="ai-budget">—</dd></div>
+          <div><dt id="ai-bank-label">Banked</dt><dd id="ai-pending">—</dd></div>
+        </dl>
+        <p class="note" id="ai-note"></p>
+      </section>
+    </aside>
+  </main>
+
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <header class="card-head"><h2>Settings</h2><button class="icon" id="btn-close" title="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+    <section id="scenario-box" hidden>
+      <h3>Synthetic scenario</h3>
+      <div class="chips" id="scenarios"></div>
+    </section>
+    <section>
+      <h3>Live parameters</h3>
+      <div id="controls" class="controls"></div>
+    </section>
+    <section>
+      <h3>Maintenance</h3>
+      <div class="row-buttons">
+        <button class="ghost" id="btn-clear">Clear tracks</button>
+        <button class="ghost" id="btn-relearn">Re-learn background</button>
+      </div>
+    </section>
+    <section class="about" id="about"></section>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

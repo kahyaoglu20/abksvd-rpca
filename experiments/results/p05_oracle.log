@@ -1,0 +1,6 @@
+oracle       abandonedBox    coverage 1.000  lock-in share of FP 0.200
+oracle       parking         coverage 1.000  lock-in share of FP 0.448
+oracle       sofa            coverage 1.000  lock-in share of FP 0.831
+oracle       streetLight     coverage 1.000  lock-in share of FP 0.130
+oracle       tramstop        coverage 1.000  lock-in share of FP 0.411
+oracle       winterDriveway  coverage 1.000  lock-in share of FP 0.224

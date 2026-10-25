@@ -1,0 +1,6 @@
+nomotionreq  abandonedBox    coverage 0.492  lock-in share of FP 0.905
+nomotionreq  parking         coverage 0.970  lock-in share of FP 0.943
+nomotionreq  sofa            coverage 0.675  lock-in share of FP 0.982
+nomotionreq  streetLight     coverage 0.995  lock-in share of FP 0.913
+nomotionreq  tramstop        coverage 0.391  lock-in share of FP 0.924
+nomotionreq  winterDriveway  coverage 1.000  lock-in share of FP 0.961

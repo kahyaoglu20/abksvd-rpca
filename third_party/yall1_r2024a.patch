@@ -1,0 +1,14 @@
+diff --git a/YALL1_v1.4/yall1.m b/YALL1_v1.4/yall1.m
+index f6a6fee..3d5ebb9 100755
+--- a/YALL1_v1.4/yall1.m
++++ b/YALL1_v1.4/yall1.m
+@@ -187,6 +187,9 @@ m = length(b); bnrm = norm(b);
+ [tol,mu,maxit,print,nu,rho,delta, ... 
+     w,nonneg,nonorth,gamma] = get_opts;
+ x = x0; z = z0;
++% [compat patch, ABKSVD research 2026-10-24] variables assigned only inside nested functions must
++% exist in the parent scope for MATLAB >= R2019; values unchanged (all set before first use).
++objp = []; objd = []; rel_gap = []; dgap = []; rpnrm = []; rdnrm = []; stop = 0;
+ if isempty(x0); x = At(b); end
+ n = length(x); 
+ if isempty(z0), z = zeros(n,1); end

@@ -1,0 +1,216 @@
+implemented f=0.95 seed=11 area=  9 c=10.0 soft    T= 0  measured   18  scalar   23  rls   19  peak rank 2
+implemented f=0.95 seed=11 area=  9 c=10.0 release T= 0  measured    8  scalar    9  rls    8  peak rank 2
+implemented f=0.95 seed=11 area=  9 c=10.0 release T=30  measured   39  scalar   39  rls   38  peak rank 2
+implemented f=0.95 seed=11 area=  9 c=20.0 soft    T= 0  measured   39  scalar   64  rls   40  peak rank 2
+implemented f=0.95 seed=11 area=  9 c=20.0 release T= 0  measured   10  scalar   15  rls   12  peak rank 2
+implemented f=0.95 seed=11 area=  9 c=20.0 release T=30  measured   42  scalar   46  rls   42  peak rank 2
+implemented f=0.95 seed=11 area=100 c=10.0 soft    T= 0  measured   17  scalar   23  rls   19  peak rank 2
+implemented f=0.95 seed=11 area=100 c=10.0 release T= 0  measured    6  scalar    9  rls    8  peak rank 2
+implemented f=0.95 seed=11 area=100 c=10.0 release T=30  measured   37  scalar   39  rls   38  peak rank 2
+implemented f=0.95 seed=11 area=100 c=20.0 soft    T= 0  measured   35  scalar   64  rls   40  peak rank 2
+implemented f=0.95 seed=11 area=100 c=20.0 release T= 0  measured    2  scalar   15  rls   12  peak rank 3
+implemented f=0.95 seed=11 area=100 c=20.0 release T=30  measured   32  scalar   46  rls   42  peak rank 3
+implemented f=0.95 seed=11 area=484 c=10.0 soft    T= 0  measured   13  scalar   23  rls   19  peak rank 2
+implemented f=0.95 seed=11 area=484 c=10.0 release T= 0  measured    1  scalar    9  rls    8  peak rank 3
+implemented f=0.95 seed=11 area=484 c=10.0 release T=30  measured   31  scalar   39  rls   38  peak rank 3
+implemented f=0.95 seed=11 area=484 c=20.0 soft    T= 0  measured   15  scalar   64  rls   40  peak rank 3
+implemented f=0.95 seed=11 area=484 c=20.0 release T= 0  measured    1  scalar   15  rls   12  peak rank 3
+implemented f=0.95 seed=11 area=484 c=20.0 release T=30  measured   31  scalar   46  rls   42  peak rank 3
+implemented f=0.95 seed=12 area=  9 c=10.0 soft    T= 0  measured   21  scalar   27  rls   23  peak rank 2
+implemented f=0.95 seed=12 area=  9 c=10.0 release T= 0  measured   11  scalar   10  rls    9  peak rank 2
+implemented f=0.95 seed=12 area=  9 c=10.0 release T=30  measured   41  scalar   42  rls   40  peak rank 2
+implemented f=0.95 seed=12 area=  9 c=20.0 soft    T= 0  measured   55  scalar   82  rls   57  peak rank 2
+implemented f=0.95 seed=12 area=  9 c=20.0 release T= 0  measured   14  scalar   17  rls   14  peak rank 2
+implemented f=0.95 seed=12 area=  9 c=20.0 release T=30  measured   47  scalar   50  rls   47  peak rank 2
+implemented f=0.95 seed=12 area=100 c=10.0 soft    T= 0  measured   20  scalar   27  rls   23  peak rank 2
+implemented f=0.95 seed=12 area=100 c=10.0 release T= 0  measured    7  scalar   10  rls    9  peak rank 2
+implemented f=0.95 seed=12 area=100 c=10.0 release T=30  measured   38  scalar   42  rls   40  peak rank 2
+implemented f=0.95 seed=12 area=100 c=20.0 soft    T= 0  measured   41  scalar   82  rls   57  peak rank 2
+implemented f=0.95 seed=12 area=100 c=20.0 release T= 0  measured    2  scalar   17  rls   14  peak rank 3
+implemented f=0.95 seed=12 area=100 c=20.0 release T=30  measured   32  scalar   50  rls   47  peak rank 3
+implemented f=0.95 seed=12 area=484 c=10.0 soft    T= 0  measured   12  scalar   27  rls   23  peak rank 2
+implemented f=0.95 seed=12 area=484 c=10.0 release T= 0  measured    1  scalar   10  rls    9  peak rank 3
+implemented f=0.95 seed=12 area=484 c=10.0 release T=30  measured   31  scalar   42  rls   40  peak rank 3
+implemented f=0.95 seed=12 area=484 c=20.0 soft    T= 0  measured   12  scalar   82  rls   57  peak rank 3
+implemented f=0.95 seed=12 area=484 c=20.0 release T= 0  measured    1  scalar   17  rls   14  peak rank 3
+implemented f=0.95 seed=12 area=484 c=20.0 release T=30  measured   31  scalar   50  rls   47  peak rank 3
+implemented f=0.95 seed=13 area=  9 c=10.0 soft    T= 0  measured   53  scalar   43  rls   45  peak rank 2
+implemented f=0.95 seed=13 area=  9 c=10.0 release T= 0  measured   12  scalar   14  rls   13  peak rank 2
+implemented f=0.95 seed=13 area=  9 c=10.0 release T=30  measured   53  scalar   49  rls   49  peak rank 2
+implemented f=0.95 seed=13 area=  9 c=20.0 soft    T= 0  measured   82  scalar   94  rls   75  peak rank 2
+implemented f=0.95 seed=13 area=  9 c=20.0 release T= 0  measured   20  scalar   25  rls   30  peak rank 2
+implemented f=0.95 seed=13 area=  9 c=20.0 release T=30  measured   65  scalar   62  rls   62  peak rank 2
+implemented f=0.95 seed=13 area=100 c=10.0 soft    T= 0  measured   26  scalar   43  rls   45  peak rank 2
+implemented f=0.95 seed=13 area=100 c=10.0 release T= 0  measured    8  scalar   14  rls   13  peak rank 2
+implemented f=0.95 seed=13 area=100 c=10.0 release T=30  measured   34  scalar   49  rls   49  peak rank 2
+implemented f=0.95 seed=13 area=100 c=20.0 soft    T= 0  measured   32  scalar   94  rls   75  peak rank 2
+implemented f=0.95 seed=13 area=100 c=20.0 release T= 0  measured    2  scalar   25  rls   30  peak rank 3
+implemented f=0.95 seed=13 area=100 c=20.0 release T=30  measured   32  scalar   62  rls   62  peak rank 2
+implemented f=0.95 seed=13 area=484 c=10.0 soft    T= 0  measured   10  scalar   43  rls   45  peak rank 2
+implemented f=0.95 seed=13 area=484 c=10.0 release T= 0  measured    1  scalar   14  rls   13  peak rank 3
+implemented f=0.95 seed=13 area=484 c=10.0 release T=30  measured   31  scalar   49  rls   49  peak rank 2
+implemented f=0.95 seed=13 area=484 c=20.0 soft    T= 0  measured   10  scalar   94  rls   75  peak rank 2
+implemented f=0.95 seed=13 area=484 c=20.0 release T= 0  measured    1  scalar   25  rls   30  peak rank 3
+implemented f=0.95 seed=13 area=484 c=20.0 release T=30  measured   31  scalar   62  rls   62  peak rank 2
+implemented f=0.97 seed=11 area=  9 c=10.0 soft    T= 0  measured   28  scalar   32  rls   26  peak rank 3
+implemented f=0.97 seed=11 area=  9 c=10.0 release T= 0  measured   10  scalar   12  rls   11  peak rank 3
+implemented f=0.97 seed=11 area=  9 c=10.0 release T=30  measured   42  scalar   44  rls   42  peak rank 3
+implemented f=0.97 seed=11 area=  9 c=20.0 soft    T= 0  measured   60  scalar  101  rls   60  peak rank 3
+implemented f=0.97 seed=11 area=  9 c=20.0 release T= 0  measured   16  scalar   20  rls   16  peak rank 3
+implemented f=0.97 seed=11 area=  9 c=20.0 release T=30  measured   48  scalar   54  rls   49  peak rank 3
+implemented f=0.97 seed=11 area=100 c=10.0 soft    T= 0  measured   26  scalar   32  rls   26  peak rank 3
+implemented f=0.97 seed=11 area=100 c=10.0 release T= 0  measured   10  scalar   12  rls   11  peak rank 3
+implemented f=0.97 seed=11 area=100 c=10.0 release T=30  measured   36  scalar   44  rls   42  peak rank 3
+implemented f=0.97 seed=11 area=100 c=20.0 soft    T= 0  measured   56  scalar  101  rls   60  peak rank 3
+implemented f=0.97 seed=11 area=100 c=20.0 release T= 0  measured    2  scalar   20  rls   16  peak rank 3
+implemented f=0.97 seed=11 area=100 c=20.0 release T=30  measured   32  scalar   54  rls   49  peak rank 3
+implemented f=0.97 seed=11 area=484 c=10.0 soft    T= 0  measured   15  scalar   32  rls   26  peak rank 3
+implemented f=0.97 seed=11 area=484 c=10.0 release T= 0  measured    1  scalar   12  rls   11  peak rank 3
+implemented f=0.97 seed=11 area=484 c=10.0 release T=30  measured   31  scalar   44  rls   42  peak rank 3
+implemented f=0.97 seed=11 area=484 c=20.0 soft    T= 0  measured   14  scalar  101  rls   60  peak rank 3
+implemented f=0.97 seed=11 area=484 c=20.0 release T= 0  measured    1  scalar   20  rls   16  peak rank 3
+implemented f=0.97 seed=11 area=484 c=20.0 release T=30  measured   31  scalar   54  rls   49  peak rank 3
+implemented f=0.97 seed=12 area=  9 c=10.0 soft    T= 0  measured   39  scalar   42  rls   36  peak rank 3
+implemented f=0.97 seed=12 area=  9 c=10.0 release T= 0  measured   14  scalar   15  rls   14  peak rank 3
+implemented f=0.97 seed=12 area=  9 c=10.0 release T=30  measured   49  scalar   48  rls   47  peak rank 3
+implemented f=0.97 seed=12 area=  9 c=20.0 soft    T= 0  measured  103  scalar  119  rls  152  peak rank 3
+implemented f=0.97 seed=12 area=  9 c=20.0 release T= 0  measured   20  scalar   27  rls   22  peak rank 3
+implemented f=0.97 seed=12 area=  9 c=20.0 release T=30  measured   58  scalar   63  rls   59  peak rank 3
+implemented f=0.97 seed=12 area=100 c=10.0 soft    T= 0  measured   35  scalar   42  rls   36  peak rank 3
+implemented f=0.97 seed=12 area=100 c=10.0 release T= 0  measured    6  scalar   15  rls   14  peak rank 3
+implemented f=0.97 seed=12 area=100 c=10.0 release T=30  measured   35  scalar   48  rls   47  peak rank 3
+implemented f=0.97 seed=12 area=100 c=20.0 soft    T= 0  measured   84  scalar  119  rls  152  peak rank 3
+implemented f=0.97 seed=12 area=100 c=20.0 release T= 0  measured    3  scalar   27  rls   22  peak rank 3
+implemented f=0.97 seed=12 area=100 c=20.0 release T=30  measured   32  scalar   63  rls   59  peak rank 3
+implemented f=0.97 seed=12 area=484 c=10.0 soft    T= 0  measured   14  scalar   42  rls   36  peak rank 3
+implemented f=0.97 seed=12 area=484 c=10.0 release T= 0  measured    1  scalar   15  rls   14  peak rank 3
+implemented f=0.97 seed=12 area=484 c=10.0 release T=30  measured   31  scalar   48  rls   47  peak rank 3
+implemented f=0.97 seed=12 area=484 c=20.0 soft    T= 0  measured   13  scalar  119  rls  152  peak rank 3
+implemented f=0.97 seed=12 area=484 c=20.0 release T= 0  measured    1  scalar   27  rls   22  peak rank 3
+implemented f=0.97 seed=12 area=484 c=20.0 release T=30  measured   31  scalar   63  rls   59  peak rank 3
+implemented f=0.97 seed=13 area=  9 c=10.0 soft    T= 0  measured   53  scalar   58  rls   75  peak rank 3
+implemented f=0.97 seed=13 area=  9 c=10.0 release T= 0  measured   26  scalar   22  rls   22  peak rank 3
+implemented f=0.97 seed=13 area=  9 c=10.0 release T=30  measured   50  scalar   54  rls   62  peak rank 3
+implemented f=0.97 seed=13 area=  9 c=20.0 soft    T= 0  measured   76  scalar  105  rls  106  peak rank 3
+implemented f=0.97 seed=13 area=  9 c=20.0 release T= 0  measured   44  scalar   42  rls   74  peak rank 3
+implemented f=0.97 seed=13 area=  9 c=20.0 release T=30  measured   39  scalar   63  rls   73  peak rank 3
+implemented f=0.97 seed=13 area=100 c=10.0 soft    T= 0  measured   40  scalar   58  rls   75  peak rank 3
+implemented f=0.97 seed=13 area=100 c=10.0 release T= 0  measured    4  scalar   22  rls   22  peak rank 3
+implemented f=0.97 seed=13 area=100 c=10.0 release T=30  measured   33  scalar   54  rls   62  peak rank 3
+implemented f=0.97 seed=13 area=100 c=20.0 soft    T= 0  measured   46  scalar  105  rls  106  peak rank 3
+implemented f=0.97 seed=13 area=100 c=20.0 release T= 0  measured    2  scalar   42  rls   74  peak rank 3
+implemented f=0.97 seed=13 area=100 c=20.0 release T=30  measured   32  scalar   63  rls   73  peak rank 3
+implemented f=0.97 seed=13 area=484 c=10.0 soft    T= 0  measured   11  scalar   58  rls   75  peak rank 3
+implemented f=0.97 seed=13 area=484 c=10.0 release T= 0  measured    1  scalar   22  rls   22  peak rank 3
+implemented f=0.97 seed=13 area=484 c=10.0 release T=30  measured   31  scalar   54  rls   62  peak rank 3
+implemented f=0.97 seed=13 area=484 c=20.0 soft    T= 0  measured   12  scalar  105  rls  106  peak rank 3
+implemented f=0.97 seed=13 area=484 c=20.0 release T= 0  measured    1  scalar   42  rls   74  peak rank 3
+implemented f=0.97 seed=13 area=484 c=20.0 release T=30  measured   31  scalar   63  rls   73  peak rank 3
+ideal       f=0.95 seed=11 area=  9 c=10.0 soft    T= 0  measured   18  scalar   23  rls   19  peak rank 2
+ideal       f=0.95 seed=11 area=  9 c=10.0 release T= 0  measured    8  scalar    9  rls    8  peak rank 2
+ideal       f=0.95 seed=11 area=  9 c=10.0 release T=30  measured   39  scalar   39  rls   38  peak rank 2
+ideal       f=0.95 seed=11 area=  9 c=20.0 soft    T= 0  measured   39  scalar   64  rls   40  peak rank 2
+ideal       f=0.95 seed=11 area=  9 c=20.0 release T= 0  measured   10  scalar   15  rls   12  peak rank 2
+ideal       f=0.95 seed=11 area=  9 c=20.0 release T=30  measured   42  scalar   46  rls   42  peak rank 2
+ideal       f=0.95 seed=11 area=100 c=10.0 soft    T= 0  measured   17  scalar   23  rls   19  peak rank 2
+ideal       f=0.95 seed=11 area=100 c=10.0 release T= 0  measured    6  scalar    9  rls    8  peak rank 2
+ideal       f=0.95 seed=11 area=100 c=10.0 release T=30  measured   37  scalar   39  rls   38  peak rank 2
+ideal       f=0.95 seed=11 area=100 c=20.0 soft    T= 0  measured   35  scalar   64  rls   40  peak rank 2
+ideal       f=0.95 seed=11 area=100 c=20.0 release T= 0  measured    2  scalar   15  rls   12  peak rank 3
+ideal       f=0.95 seed=11 area=100 c=20.0 release T=30  measured   32  scalar   46  rls   42  peak rank 3
+ideal       f=0.95 seed=11 area=484 c=10.0 soft    T= 0  measured   13  scalar   23  rls   19  peak rank 2
+ideal       f=0.95 seed=11 area=484 c=10.0 release T= 0  measured    1  scalar    9  rls    8  peak rank 3
+ideal       f=0.95 seed=11 area=484 c=10.0 release T=30  measured   31  scalar   39  rls   38  peak rank 3
+ideal       f=0.95 seed=11 area=484 c=20.0 soft    T= 0  measured   15  scalar   64  rls   40  peak rank 3
+ideal       f=0.95 seed=11 area=484 c=20.0 release T= 0  measured    1  scalar   15  rls   12  peak rank 3
+ideal       f=0.95 seed=11 area=484 c=20.0 release T=30  measured   31  scalar   46  rls   42  peak rank 3
+ideal       f=0.95 seed=12 area=  9 c=10.0 soft    T= 0  measured   21  scalar   27  rls   23  peak rank 2
+ideal       f=0.95 seed=12 area=  9 c=10.0 release T= 0  measured   11  scalar   10  rls    9  peak rank 2
+ideal       f=0.95 seed=12 area=  9 c=10.0 release T=30  measured   41  scalar   41  rls   40  peak rank 2
+ideal       f=0.95 seed=12 area=  9 c=20.0 soft    T= 0  measured   55  scalar   82  rls   57  peak rank 2
+ideal       f=0.95 seed=12 area=  9 c=20.0 release T= 0  measured   14  scalar   17  rls   14  peak rank 2
+ideal       f=0.95 seed=12 area=  9 c=20.0 release T=30  measured   47  scalar   50  rls   47  peak rank 2
+ideal       f=0.95 seed=12 area=100 c=10.0 soft    T= 0  measured   20  scalar   27  rls   23  peak rank 2
+ideal       f=0.95 seed=12 area=100 c=10.0 release T= 0  measured    7  scalar   10  rls    9  peak rank 2
+ideal       f=0.95 seed=12 area=100 c=10.0 release T=30  measured   38  scalar   41  rls   40  peak rank 2
+ideal       f=0.95 seed=12 area=100 c=20.0 soft    T= 0  measured   40  scalar   82  rls   57  peak rank 2
+ideal       f=0.95 seed=12 area=100 c=20.0 release T= 0  measured    2  scalar   17  rls   14  peak rank 3
+ideal       f=0.95 seed=12 area=100 c=20.0 release T=30  measured   32  scalar   50  rls   47  peak rank 3
+ideal       f=0.95 seed=12 area=484 c=10.0 soft    T= 0  measured   12  scalar   27  rls   23  peak rank 2
+ideal       f=0.95 seed=12 area=484 c=10.0 release T= 0  measured    1  scalar   10  rls    9  peak rank 3
+ideal       f=0.95 seed=12 area=484 c=10.0 release T=30  measured   31  scalar   41  rls   40  peak rank 3
+ideal       f=0.95 seed=12 area=484 c=20.0 soft    T= 0  measured   12  scalar   82  rls   57  peak rank 3
+ideal       f=0.95 seed=12 area=484 c=20.0 release T= 0  measured    1  scalar   17  rls   14  peak rank 3
+ideal       f=0.95 seed=12 area=484 c=20.0 release T=30  measured   31  scalar   50  rls   47  peak rank 3
+ideal       f=0.95 seed=13 area=  9 c=10.0 soft    T= 0  measured   53  scalar   43  rls   45  peak rank 2
+ideal       f=0.95 seed=13 area=  9 c=10.0 release T= 0  measured   12  scalar   14  rls   13  peak rank 2
+ideal       f=0.95 seed=13 area=  9 c=10.0 release T=30  measured   53  scalar   49  rls   49  peak rank 2
+ideal       f=0.95 seed=13 area=  9 c=20.0 soft    T= 0  measured   80  scalar   93  rls   75  peak rank 2
+ideal       f=0.95 seed=13 area=  9 c=20.0 release T= 0  measured   20  scalar   25  rls   30  peak rank 2
+ideal       f=0.95 seed=13 area=  9 c=20.0 release T=30  measured   65  scalar   62  rls   62  peak rank 2
+ideal       f=0.95 seed=13 area=100 c=10.0 soft    T= 0  measured   25  scalar   43  rls   45  peak rank 2
+ideal       f=0.95 seed=13 area=100 c=10.0 release T= 0  measured    7  scalar   14  rls   13  peak rank 2
+ideal       f=0.95 seed=13 area=100 c=10.0 release T=30  measured   34  scalar   49  rls   49  peak rank 2
+ideal       f=0.95 seed=13 area=100 c=20.0 soft    T= 0  measured   31  scalar   93  rls   75  peak rank 2
+ideal       f=0.95 seed=13 area=100 c=20.0 release T= 0  measured    2  scalar   25  rls   30  peak rank 3
+ideal       f=0.95 seed=13 area=100 c=20.0 release T=30  measured   32  scalar   62  rls   62  peak rank 2
+ideal       f=0.95 seed=13 area=484 c=10.0 soft    T= 0  measured   10  scalar   43  rls   45  peak rank 2
+ideal       f=0.95 seed=13 area=484 c=10.0 release T= 0  measured    1  scalar   14  rls   13  peak rank 3
+ideal       f=0.95 seed=13 area=484 c=10.0 release T=30  measured   31  scalar   49  rls   49  peak rank 2
+ideal       f=0.95 seed=13 area=484 c=20.0 soft    T= 0  measured   10  scalar   93  rls   75  peak rank 2
+ideal       f=0.95 seed=13 area=484 c=20.0 release T= 0  measured    1  scalar   25  rls   30  peak rank 3
+ideal       f=0.95 seed=13 area=484 c=20.0 release T=30  measured   31  scalar   62  rls   62  peak rank 2
+ideal       f=0.97 seed=11 area=  9 c=10.0 soft    T= 0  measured   28  scalar   32  rls   26  peak rank 3
+ideal       f=0.97 seed=11 area=  9 c=10.0 release T= 0  measured   10  scalar   12  rls   10  peak rank 3
+ideal       f=0.97 seed=11 area=  9 c=10.0 release T=30  measured   42  scalar   44  rls   42  peak rank 3
+ideal       f=0.97 seed=11 area=  9 c=20.0 soft    T= 0  measured   60  scalar  100  rls   60  peak rank 3
+ideal       f=0.97 seed=11 area=  9 c=20.0 release T= 0  measured   16  scalar   20  rls   16  peak rank 3
+ideal       f=0.97 seed=11 area=  9 c=20.0 release T=30  measured   48  scalar   54  rls   49  peak rank 3
+ideal       f=0.97 seed=11 area=100 c=10.0 soft    T= 0  measured   26  scalar   32  rls   26  peak rank 3
+ideal       f=0.97 seed=11 area=100 c=10.0 release T= 0  measured   11  scalar   12  rls   10  peak rank 3
+ideal       f=0.97 seed=11 area=100 c=10.0 release T=30  measured   36  scalar   44  rls   42  peak rank 3
+ideal       f=0.97 seed=11 area=100 c=20.0 soft    T= 0  measured   55  scalar  100  rls   60  peak rank 3
+ideal       f=0.97 seed=11 area=100 c=20.0 release T= 0  measured    2  scalar   20  rls   16  peak rank 3
+ideal       f=0.97 seed=11 area=100 c=20.0 release T=30  measured   32  scalar   54  rls   49  peak rank 3
+ideal       f=0.97 seed=11 area=484 c=10.0 soft    T= 0  measured   14  scalar   32  rls   26  peak rank 3
+ideal       f=0.97 seed=11 area=484 c=10.0 release T= 0  measured    1  scalar   12  rls   10  peak rank 3
+ideal       f=0.97 seed=11 area=484 c=10.0 release T=30  measured   31  scalar   44  rls   42  peak rank 3
+ideal       f=0.97 seed=11 area=484 c=20.0 soft    T= 0  measured   14  scalar  100  rls   60  peak rank 3
+ideal       f=0.97 seed=11 area=484 c=20.0 release T= 0  measured    1  scalar   20  rls   16  peak rank 3
+ideal       f=0.97 seed=11 area=484 c=20.0 release T=30  measured   31  scalar   54  rls   49  peak rank 3
+ideal       f=0.97 seed=12 area=  9 c=10.0 soft    T= 0  measured   39  scalar   42  rls   36  peak rank 3
+ideal       f=0.97 seed=12 area=  9 c=10.0 release T= 0  measured   14  scalar   15  rls   14  peak rank 3
+ideal       f=0.97 seed=12 area=  9 c=10.0 release T=30  measured   49  scalar   48  rls   47  peak rank 3
+ideal       f=0.97 seed=12 area=  9 c=20.0 soft    T= 0  measured   99  scalar  118  rls  152  peak rank 3
+ideal       f=0.97 seed=12 area=  9 c=20.0 release T= 0  measured   20  scalar   27  rls   22  peak rank 3
+ideal       f=0.97 seed=12 area=  9 c=20.0 release T=30  measured   58  scalar   63  rls   59  peak rank 3
+ideal       f=0.97 seed=12 area=100 c=10.0 soft    T= 0  measured   35  scalar   42  rls   36  peak rank 3
+ideal       f=0.97 seed=12 area=100 c=10.0 release T= 0  measured    6  scalar   15  rls   14  peak rank 3
+ideal       f=0.97 seed=12 area=100 c=10.0 release T=30  measured   35  scalar   48  rls   47  peak rank 3
+ideal       f=0.97 seed=12 area=100 c=20.0 soft    T= 0  measured   82  scalar  118  rls  152  peak rank 3
+ideal       f=0.97 seed=12 area=100 c=20.0 release T= 0  measured    3  scalar   27  rls   22  peak rank 3
+ideal       f=0.97 seed=12 area=100 c=20.0 release T=30  measured   32  scalar   63  rls   59  peak rank 3
+ideal       f=0.97 seed=12 area=484 c=10.0 soft    T= 0  measured   14  scalar   42  rls   36  peak rank 3
+ideal       f=0.97 seed=12 area=484 c=10.0 release T= 0  measured    1  scalar   15  rls   14  peak rank 3
+ideal       f=0.97 seed=12 area=484 c=10.0 release T=30  measured   31  scalar   48  rls   47  peak rank 3
+ideal       f=0.97 seed=12 area=484 c=20.0 soft    T= 0  measured   13  scalar  118  rls  152  peak rank 3
+ideal       f=0.97 seed=12 area=484 c=20.0 release T= 0  measured    1  scalar   27  rls   22  peak rank 3
+ideal       f=0.97 seed=12 area=484 c=20.0 release T=30  measured   31  scalar   63  rls   59  peak rank 3
+ideal       f=0.97 seed=13 area=  9 c=10.0 soft    T= 0  measured   53  scalar   57  rls   75  peak rank 3
+ideal       f=0.97 seed=13 area=  9 c=10.0 release T= 0  measured   26  scalar   22  rls   22  peak rank 3
+ideal       f=0.97 seed=13 area=  9 c=10.0 release T=30  measured   49  scalar   53  rls   62  peak rank 3
+ideal       f=0.97 seed=13 area=  9 c=20.0 soft    T= 0  measured   75  scalar  103  rls  106  peak rank 3
+ideal       f=0.97 seed=13 area=  9 c=20.0 release T= 0  measured   43  scalar   42  rls   74  peak rank 3
+ideal       f=0.97 seed=13 area=  9 c=20.0 release T=30  measured   39  scalar   62  rls   73  peak rank 3
+ideal       f=0.97 seed=13 area=100 c=10.0 soft    T= 0  measured   38  scalar   57  rls   75  peak rank 3
+ideal       f=0.97 seed=13 area=100 c=10.0 release T= 0  measured    4  scalar   22  rls   22  peak rank 3
+ideal       f=0.97 seed=13 area=100 c=10.0 release T=30  measured   33  scalar   53  rls   62  peak rank 3
+ideal       f=0.97 seed=13 area=100 c=20.0 soft    T= 0  measured   46  scalar  103  rls  106  peak rank 3
+ideal       f=0.97 seed=13 area=100 c=20.0 release T= 0  measured    2  scalar   42  rls   74  peak rank 3
+ideal       f=0.97 seed=13 area=100 c=20.0 release T=30  measured   32  scalar   62  rls   73  peak rank 3
+ideal       f=0.97 seed=13 area=484 c=10.0 soft    T= 0  measured   11  scalar   57  rls   75  peak rank 3
+ideal       f=0.97 seed=13 area=484 c=10.0 release T= 0  measured    1  scalar   22  rls   22  peak rank 3
+ideal       f=0.97 seed=13 area=484 c=10.0 release T=30  measured   31  scalar   53  rls   62  peak rank 3
+ideal       f=0.97 seed=13 area=484 c=20.0 soft    T= 0  measured   12  scalar  103  rls  106  peak rank 3
+ideal       f=0.97 seed=13 area=484 c=20.0 release T= 0  measured    1  scalar   42  rls   74  peak rank 3
+ideal       f=0.97 seed=13 area=484 c=20.0 release T=30  measured   31  scalar   62  rls   73  peak rank 3

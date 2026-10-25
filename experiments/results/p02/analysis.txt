@@ -1,0 +1,36 @@
+implemented soft    T= 0 pred_scalar n=36  median rel. err +0.67  median |err| 0.67  within 20%: 0.19
+implemented soft    T= 0 pred_rls    n=36  median rel. err +0.44  median |err| 0.44  within 20%: 0.42
+implemented release T= 0 pred_scalar n=36  median rel. err +5.50  median |err| 5.50  within 20%: 0.22
+implemented release T= 0 pred_rls    n=36  median rel. err +4.75  median |err| 4.75  within 20%: 0.31
+implemented release T=30 pred_scalar n=36  median rel. err +7.00  median |err| 7.00  within 20%: 0.25
+implemented release T=30 pred_rls    n=36  median rel. err +6.00  median |err| 6.00  within 20%: 0.31
+ideal       soft    T= 0 pred_scalar n=36  median rel. err +0.69  median |err| 0.69  within 20%: 0.19
+ideal       soft    T= 0 pred_rls    n=36  median rel. err +0.44  median |err| 0.44  within 20%: 0.42
+ideal       release T= 0 pred_scalar n=36  median rel. err +5.50  median |err| 5.50  within 20%: 0.22
+ideal       release T= 0 pred_rls    n=36  median rel. err +4.75  median |err| 4.75  within 20%: 0.31
+ideal       release T=30 pred_scalar n=36  median rel. err +6.83  median |err| 6.83  within 20%: 0.22
+ideal       release T=30 pred_rls    n=36  median rel. err +6.00  median |err| 6.00  within 20%: 0.31
+
+implemented - ideal measured absorption: median +0, mean |diff| 0.2, max |diff| 4
+
+largest RLS misses (implemented):
+  f=0.97 seed=13 area=484 c=20.0 release T= 0 measured   1 scalar  42 rls  74 peak rank 3
+  f=0.97 seed=13 area=484 c=20.0 release T=30 measured  31 scalar  63 rls  73 peak rank 3
+  f=0.97 seed=13 area=100 c=20.0 release T= 0 measured   2 scalar  42 rls  74 peak rank 3
+  f=0.95 seed=13 area=484 c=20.0 release T=30 measured  31 scalar  62 rls  62 peak rank 2
+  f=0.97 seed=13 area=484 c=10.0 release T=30 measured  31 scalar  54 rls  62 peak rank 3
+  f=0.95 seed=13 area=484 c=20.0 release T= 0 measured   1 scalar  25 rls  30 peak rank 3
+  f=0.97 seed=12 area=484 c=20.0 release T=30 measured  31 scalar  63 rls  59 peak rank 3
+  f=0.97 seed=12 area=484 c=20.0 release T= 0 measured   1 scalar  27 rls  22 peak rank 3
+  f=0.97 seed=13 area=484 c=10.0 release T= 0 measured   1 scalar  22 rls  22 peak rank 3
+  f=0.97 seed=13 area=100 c=20.0 release T=30 measured  32 scalar  63 rls  73 peak rank 3
+
+combined law  D* = min(D_lev[RLS], D_rank[noise-floor crossing]), errors after release:
+  implemented soft    T= 0 n=36  median |rel err| 0.15  within 20%: 0.67  rank-limited: 12
+  implemented release T= 0 n=36  median |rel err| 0.17  within 20%: 0.53  rank-limited: 30
+  implemented release T=30 n=36  median |rel err| 0.14  within 20%: 0.56  rank-limited: 30
+  ideal       soft    T= 0 n=36  median |rel err| 0.15  within 20%: 0.67  rank-limited: 12
+  ideal       release T= 0 n=36  median |rel err| 0.17  within 20%: 0.53  rank-limited: 30
+  ideal       release T=30 n=36  median |rel err| 0.14  within 20%: 0.56  rank-limited: 30
+
+implemented, all ops: |predicted - measured| median 1 frames, 90th pct 17, within 3 frames 0.71, within 10 frames 0.87

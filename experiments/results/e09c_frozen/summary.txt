@@ -1,0 +1,28 @@
+paper_off: pooled over 6 videos
+  age/since     0-1     s   recall 0.717 (n=  4492764)   ghost FPR 0.0971 (n= 10085785)
+  age/since     1-3     s   recall 0.447 (n=  1364364)   ghost FPR 0.0304 (n= 18691254)
+  age/since     3-10    s   recall 0.095 (n=  1681065)   ghost FPR 0.0084 (n= 42137205)
+  age/since    10-30    s   recall 0.040 (n=  2135299)   ghost FPR 0.0073 (n= 27250817)
+  age/since    30-100   s   recall 0.078 (n=  1531909)   ghost FPR 0.0008 (n=  9089215)
+  age/since   100-inf   s   recall nan (n=        0)   ghost FPR nan (n=        0)
+j4_V0: pooled over 6 videos
+  age/since     0-1     s   recall 0.779 (n=  4492764)   ghost FPR 0.1111 (n= 10085785)
+  age/since     1-3     s   recall 0.620 (n=  1364364)   ghost FPR 0.0478 (n= 18691254)
+  age/since     3-10    s   recall 0.435 (n=  1681065)   ghost FPR 0.0239 (n= 42137205)
+  age/since    10-30    s   recall 0.134 (n=  2135299)   ghost FPR 0.0258 (n= 27250817)
+  age/since    30-100   s   recall 0.090 (n=  1531909)   ghost FPR 0.0018 (n=  9089215)
+  age/since   100-inf   s   recall nan (n=        0)   ghost FPR nan (n=        0)
+j4_V2: pooled over 6 videos
+  age/since     0-1     s   recall 0.821 (n=  4492764)   ghost FPR 0.0720 (n= 10085785)
+  age/since     1-3     s   recall 0.724 (n=  1364364)   ghost FPR 0.0159 (n= 18691254)
+  age/since     3-10    s   recall 0.706 (n=  1681065)   ghost FPR 0.0095 (n= 42137205)
+  age/since    10-30    s   recall 0.660 (n=  2135299)   ghost FPR 0.0126 (n= 27250817)
+  age/since    30-100   s   recall 0.416 (n=  1531909)   ghost FPR 0.0007 (n=  9089215)
+  age/since   100-inf   s   recall nan (n=        0)   ghost FPR nan (n=        0)
+paper_oracle: pooled over 6 videos
+  age/since     0-1     s   recall 0.844 (n=  4492764)   ghost FPR 0.0443 (n= 10085785)
+  age/since     1-3     s   recall 0.721 (n=  1364364)   ghost FPR 0.0194 (n= 18691254)
+  age/since     3-10    s   recall 0.622 (n=  1681065)   ghost FPR 0.0082 (n= 42137205)
+  age/since    10-30    s   recall 0.475 (n=  2135299)   ghost FPR 0.0147 (n= 27250817)
+  age/since    30-100   s   recall 0.580 (n=  1531909)   ghost FPR 0.0005 (n=  9089215)
+  age/since   100-inf   s   recall nan (n=        0)   ghost FPR nan (n=        0)

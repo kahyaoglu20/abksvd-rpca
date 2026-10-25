@@ -1,0 +1,23 @@
+soft cleaning: 45/45 runs absorbed within the horizon; 30 of them are runs where Proposition 1 (L1) predicts no absorption
+  measured / rank-one ramp (L2): median 0.32, range 0.01-0.75
+release, area >= 100, contrast >= 10 (36 runs): measured - min(L1, L3) median -1.0 frames, range -2 to +4
+release, area <= 36 (36 runs): 14 runs where L1 and L3 predict no crossing yet absorption is measured at 2-154 frames after release
+no mean image (centred), soft, f=0.97, c=10: area -> measured: 9->47, 36->39, 100->29, 225->18, 484->10
+with mean image,  soft, f=0.97, c=10: area -> measured: 9->28, 36->26, 100->26, 225->24, 484->15
+
+leverage law vs measured fit gain over the target (in noise sigma), f = 0.97, contrast 10:
+  trace_f0.97_side3_c10_soft0.csv: mean h over first 20 frames 0.0787 (1 - f = 0.030)
+    k= 5  measured  0.95   leverage law  0.89   rank-one ramp  0.25
+    k=10  measured  2.09   leverage law  1.88   rank-one ramp  0.62
+    k=20  measured  4.62   leverage law  3.81   rank-one ramp  1.37
+    k=30  measured  7.31   leverage law  5.64   rank-one ramp  2.12
+  trace_f0.97_side10_c10_soft0.csv: mean h over first 20 frames 0.0790 (1 - f = 0.030)
+    k= 5  measured  1.00   leverage law  0.92   rank-one ramp  0.29
+    k=10  measured  2.16   leverage law  1.92   rank-one ramp  0.67
+    k=20  measured  4.80   leverage law  3.87   rank-one ramp  1.42
+    k=30  measured  7.59   leverage law  5.74   rank-one ramp  2.17
+  trace_f0.97_side10_c10_release0.csv: mean h over first 20 frames 0.0830 (1 - f = 0.030)
+    k= 5  measured  3.61   leverage law  3.38
+    k=10  measured  6.22   leverage law  5.93
+    k=20  measured  8.99   leverage law  8.22
+    k=30  measured 10.46   leverage law  9.17

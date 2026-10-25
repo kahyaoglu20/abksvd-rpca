@@ -1,0 +1,45 @@
+% The closed loop of the tracker-guided background model (shared by both manuscripts).
+% Requires: tikz with libraries positioning, arrows.meta, calc, fit, backgrounds;
+% colours vizblue, vizaqua, vizorange, vizink defined by the including document.
+\begin{tikzpicture}[
+    font=\scriptsize,
+    >={Stealth[length=4pt]},
+    box/.style={draw, rounded corners=2pt, line width=0.6pt, minimum height=8.2mm,
+                text width=17mm, align=center, inner sep=1.5pt},
+    model/.style={box, draw=vizblue, fill=vizblue!9},
+    perc/.style={box, draw=vizaqua, fill=vizaqua!10},
+    fb/.style={box, draw=vizorange, fill=vizorange!10},
+    io/.style={box, draw=vizink!55, fill=white, text width=11mm},
+    flow/.style={->, line width=0.55pt, draw=vizink!80},
+    lab/.style={font=\tiny, text=vizink!80, inner sep=1pt},
+    node distance=4.2mm and 3.4mm]
+  % top row: the per-frame forward path
+  \node[io]                       (x)   {frame\\$x_t$};
+  \node[model, right=of x]        (fit) {robust fit on $M^{c}$\\$\hat b_t=U_r v$};
+  \node[perc,  right=of fit]      (det) {detection\\$|e|>\kappa_{\mathrm{det}}\hat s$};
+  \node[perc,  right=of det]      (trk) {tracker\\(Kalman)};
+  % bottom row: the learning path, right to left
+  \node[perc,  below=of trk]      (ver) {verifier\\(YOLOv10s)};
+  \node[fb,    below=of det]      (msk) {mask $M$\\verified, or\\still${}<T_p$};
+  \node[model, below=of fit]      (cln) {cleaning\\impute $M$};
+  \node[model, below=of x, text width=11mm] (svd) {iSVD\\forget $f$};
+  % arrows
+  \draw[flow] (x) -- (fit);
+  \draw[flow] (fit) -- node[lab, above] {$e$} (det);
+  \draw[flow] (det) -- (trk);
+  \draw[flow] (trk) -- node[lab, right] {looks} (ver);
+  \draw[flow] (ver) -- (msk);
+  \draw[flow] (trk.south west) -- (msk.north east);
+  \draw[flow, draw=vizorange, line width=0.8pt] (msk) -- (cln);
+  \draw[flow, draw=vizorange, line width=0.8pt] (msk.north west) -- (fit.south east);
+  \draw[flow] (cln) -- node[lab, above] {$c_t$} (svd);
+  \draw[flow] (svd.north east) -- node[lab, above left=-0.5pt] {$U,s$} (fit.south west);
+  \draw[flow] (fit.south) -- node[lab, right] {$\hat b_t$} (cln.north);
+  % the loop that the analysis studies
+  \begin{scope}[on background layer]
+    \node[draw=vizorange, dashed, rounded corners=3pt, line width=0.5pt, inner sep=2.2mm,
+          fit=(trk) (ver) (msk) (det)] (loop) {};
+  \end{scope}
+  \node[font=\tiny\itshape, text=vizorange, anchor=south east, inner sep=1pt] at (loop.north east)
+       {feedback loop};
+\end{tikzpicture}
