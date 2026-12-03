@@ -1,5 +1,7 @@
 # T2 — The closed loop: ambiguity, persistence, horizon (Props 2′, 6′, 7)
 
+*Release 2.0.0 (2026-12-03): superseded by Section 5 of the extended paper. Map: Prop 2' = Proposition 2 (with the retention-adaptation equivalence added and the stopping reduction restated); Prop 6' = Proposition 3 (resettable clocks credited to Adams 1936 and Tanner 1951; verify-once, k-miss re-verification and correlated looks added); Prop 7 = Remark (quantile horizon, critical fractile). Kept as derivation history; the paper is authoritative.*
+
 *Status 2026-10-24: statements and proofs drafted; pre-check
 `experiments/probes/p07_loop_precheck.py`; E5 (synthetic, implemented loop)
 to follow (J4).*

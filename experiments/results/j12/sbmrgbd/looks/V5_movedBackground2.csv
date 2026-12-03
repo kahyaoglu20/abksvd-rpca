@@ -1,0 +1,15 @@
+video,frame,kind,track,found,was_verified,miss_run,share_motion,share_static,median_age_s,known_px,cls
+movedBackground2,158,roi,26,0,0,0,nan,nan,0.0,0,other
+movedBackground2,158,roi,30,0,0,0,nan,nan,0.0,0,other
+movedBackground2,158,roi,39,0,0,0,nan,nan,0.0,0,other
+movedBackground2,158,roi,54,0,0,0,nan,nan,0.0,0,other
+movedBackground2,158,roi,71,0,0,0,nan,nan,0.0,0,other
+movedBackground2,167,roi,260,1,0,0,nan,nan,0.0,0,other
+movedBackground2,167,roi,275,0,0,0,nan,nan,0.0,0,other
+movedBackground2,167,roi,302,1,0,0,nan,nan,0.0,0,other
+movedBackground2,167,roi,316,1,0,0,nan,nan,0.0,0,other
+movedBackground2,167,fused,302,1,1,0,nan,nan,0.0,0,other
+movedBackground2,176,roi,196,0,0,0,nan,nan,0.0,0,other
+movedBackground2,176,roi,303,0,0,0,nan,nan,0.0,0,other
+movedBackground2,185,fused,302,1,1,0,0.0,1.0,0.0,10664,E
+movedBackground2,194,roi,89,0,0,0,nan,nan,0.0,0,other

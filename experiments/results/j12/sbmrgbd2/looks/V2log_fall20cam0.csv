@@ -1,0 +1,12 @@
+video,frame,kind,track,found,was_verified,miss_run,share_motion,share_static,median_age_s,known_px,cls
+fall20cam0,79,roi,6,1,0,0,nan,nan,0.0,0,other
+fall20cam0,79,roi,10,1,0,0,nan,nan,0.0,0,other
+fall20cam0,79,roi,12,1,0,0,nan,nan,0.0,0,other
+fall20cam0,79,fused,12,1,1,0,nan,nan,0.0,0,other
+fall20cam0,88,roi,31,1,0,0,nan,nan,0.0,0,other
+fall20cam0,88,roi,32,1,0,0,nan,nan,0.0,0,other
+fall20cam0,88,roi,20,1,0,0,nan,nan,0.0,0,other
+fall20cam0,88,roi,24,1,0,0,nan,nan,0.0,0,other
+fall20cam0,88,fused,35,1,0,0,nan,nan,0.0,0,other
+fall20cam0,97,roi,33,0,0,0,nan,nan,0.0,0,other
+fall20cam0,106,fused,12,1,1,0,nan,nan,0.0,0,other

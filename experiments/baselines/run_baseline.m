@@ -4,6 +4,9 @@ function run_baseline(method, videoDir, outRoot, libRoot, params)
 %   run_baseline('grasta'|'orpca'|'norst'|'incpcp', <dataset>/<category>/<video>, <outRoot>, <baselines root>)
 %   run_baseline(..., params)   params.lambda: OR-PCA lambda2 / incPCP lambda (J3 amendment 3);
 %                               params.full = true: full resolution (validation only)
+%                               params.max_cells: grid budget (default 20 000; J11 E14 uses 80 000,
+%                               the budget of abksvd's front end)
+%                               params.native_only = true: write only the native masks (J11 E14)
 %
 % Same input as abksvd: luma (rgb2gray), box-filtered to <= 20 000 cells with
 % the same factor rule, values in [0,255] (GRASTA and OR-PCA get [0,1], as
@@ -39,11 +42,14 @@ if nargin < 5, params = struct(); end
 kappa = 3.890591886413094;          % Phi^{-1}(1 - 1e-4/2)
 roi = load_roi(videoDir);
 files = dir(fullfile(videoDir, 'input', 'in*.jpg'));
+if isempty(files), files = dir(fullfile(videoDir, 'input', 'in*.png')); end   % J12 clean datasets (PNG)
 files = sort({files.name});
 first = roi(1); last = roi(2);
 im = imread(fullfile(videoDir, 'input', files{1}));
 [H, W, ~] = size(im);
-f = max(1, ceil(sqrt(H * W / 20000)));
+max_cells = 20000;
+if isfield(params, 'max_cells'), max_cells = params.max_cells; end
+f = max(1, ceil(sqrt(H * W / max_cells)));
 if isfield(params, 'full') && params.full, f = 1; end
 h = floor(H / f); w = floor(W / f); d = h * w;
 [~, video] = fileparts(videoDir);
@@ -51,6 +57,7 @@ h = floor(H / f); w = floor(W / f); d = h * w;
 outN = fullfile(outRoot, [method '_native'], category, video);
 outC = fullfile(outRoot, [method '_common'], category, video);
 outT = fullfile(outRoot, [method '_timing']);
+if isfield(params, 'native_only') && params.native_only, outC = ''; end
 cellfun(@(p) mkdir_quiet(p), {outN, outC, outT});
 readf = @(i) grid_frame(fullfile(videoDir, 'input', files{i}), f, h, w);
 times = zeros(last - first + 1, 1);
@@ -136,9 +143,18 @@ switch method
             s = zeros(d, 1);
             if ~isempty(T)
                 PT = P(T, :);
-                phiT = -P * PT';                          % columns T of (I - P P')
-                phiT(sub2ind(size(phiT), T', 1:numel(T))) = phiT(sub2ind(size(phiT), T', 1:numel(T))) + 1;
-                s(T) = cgls(phiT, y, 0, 1e-3);
+                if isfield(params, 'cgls_operator') && params.cgls_operator
+                    % J12: the same CGLS on phiT given as an operator. The authors' cgls accepts a
+                    % function handle and then starts from x = 0, r = y, s = phiT' y with the same
+                    % default iteration limit min(d, |T|, 20): the iterates are those of the dense
+                    % call in exact arithmetic. Memory and time per product drop from O(d |T|) to
+                    % O(d r), which is what makes 80 000 cells affordable.
+                    s(T) = cgls(@(z, mode) phiT_apply(z, mode, P, PT, T), y, 0, 1e-3);
+                else
+                    phiT = -P * PT';                      % columns T of (I - P P')
+                    phiT(sub2ind(size(phiT), T', 1:numel(T))) = phiT(sub2ind(size(phiT), T', 1:numel(T))) + 1;
+                    s(T) = cgls(phiT, y, 0, 1e-3);
+                end
             end
             l = mvec - s;
             Lprev = l;
@@ -277,6 +293,17 @@ function s = shrink(v, lambda)
 s = sign(v) .* max(abs(v) - lambda, 0);
 end
 
+function out = phiT_apply(z, mode, P, PT, T)
+% Columns T of (I - P P') as an operator, in the calling convention of the authors' cgls:
+% mode 1 returns phiT * z (z of length |T|), mode 2 returns phiT' * z (z of length d).
+if mode == 1
+    out = -(P * (PT' * z));
+    out(T) = out(T) + z;
+else
+    out = z(T) - PT * (P' * z);
+end
+end
+
 function m = unimodal_mask(a)
 % Rosin (2001) unimodal threshold: line from the histogram peak to the last non-empty bin;
 % the threshold is the bin edge farthest from that line (256 bins on [0, max a]).
@@ -308,7 +335,9 @@ end
 
 function write_masks(native, common, i, outN, outC, f, h, w, H, W)
 imwrite(upsample(native, f, h, w, H, W), fullfile(outN, sprintf('bin%06d.png', i)));
-imwrite(upsample(common, f, h, w, H, W), fullfile(outC, sprintf('bin%06d.png', i)));
+if ~isempty(outC)
+    imwrite(upsample(common, f, h, w, H, W), fullfile(outC, sprintf('bin%06d.png', i)));
+end
 end
 
 function out = upsample(m, f, h, w, H, W)
@@ -328,5 +357,5 @@ fclose(fid);
 end
 
 function mkdir_quiet(p)
-if ~exist(p, 'dir'), mkdir(p); end
+if ~isempty(p) && ~exist(p, 'dir'), mkdir(p); end
 end

@@ -1,0 +1,5 @@
+done incpcp:0.16:dev (exit 0)
+done incpcp:0.32:dev (exit 0)
+done orpca:0.16:dev (exit 0)
+experiments/baselines/e14_queue.sh: line 27: syntax error near unexpected token `'$method','
+experiments/baselines/e14_queue.sh: line 27: `l('$method', '$DATA\cdnet2014\dataset', '$root', '$DATA\baselines', $cats, $params)" \'

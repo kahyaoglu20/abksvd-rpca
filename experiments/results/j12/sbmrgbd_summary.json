@@ -1,0 +1,69 @@
+[
+ {
+  "video": "IntermittentMotion/abandoned1",
+  "frames": 250,
+  "gt_frames": 47,
+  "roi": [
+   "135",
+   "250"
+  ],
+  "odd_label_pixels": {}
+ },
+ {
+  "video": "IntermittentMotion/abandoned2",
+  "frames": 250,
+  "gt_frames": 72,
+  "roi": [
+   "57",
+   "250"
+  ],
+  "odd_label_pixels": {}
+ },
+ {
+  "video": "IntermittentMotion/movedBackground1",
+  "frames": 250,
+  "gt_frames": 78,
+  "roi": [
+   "73",
+   "250"
+  ],
+  "odd_label_pixels": {}
+ },
+ {
+  "video": "IntermittentMotion/movedBackground2",
+  "frames": 250,
+  "gt_frames": 37,
+  "roi": [
+   "155",
+   "250"
+  ],
+  "odd_label_pixels": {}
+ },
+ {
+  "video": "IntermittentMotion/Shelves",
+  "frames": 554,
+  "gt_frames": 134,
+  "roi": [
+   "180",
+   "554"
+  ],
+  "odd_label_pixels": {}
+ },
+ {
+  "video": "IntermittentMotion/Sleeping_ds",
+  "frames": 300,
+  "gt_frames": 9,
+  "roi": [
+   "100",
+   "300"
+  ],
+  "odd_label_pixels": {
+   "235": 1,
+   "245": 1,
+   "250": 1,
+   "251": 2,
+   "252": 2,
+   "254": 7
+  }
+ }
+]

@@ -1,5 +1,7 @@
 # T1 — The absorption law (replaces Proposition 1)
 
+*Release 2.0.0 (2026-12-03): superseded by Section 4 of the extended paper, which states the assumptions A1 (projection approximation) and A2 (scores blind to the target) and replaces the calibrated part (b) below by a proof: Lemma 3 (noise edge of the weighted window) and Theorem 1(b) (secular bracket). Map: Lemma A = Lemma 1; Lemma A' = Lemma 2; Proposition 1' = Theorem 1; family = Corollary 1. Kept as derivation history; the paper is authoritative.*
+
 *Status (2026-10-24): Lemma A proved (exact); Lemma A′ proved under the
 incoherence approximation; Proposition 1′ **confirmed by E1** (2 880 runs,
 10 seeds): |error| median 2 frames, relative error 0.130 [0.114, 0.143];

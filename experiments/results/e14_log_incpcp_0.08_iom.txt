@@ -1,0 +1,6 @@
+incpcp intermittentObjectMotion/abandonedBox done in 28 s
+incpcp intermittentObjectMotion/parking done in 19 s
+incpcp intermittentObjectMotion/sofa done in 24 s
+incpcp intermittentObjectMotion/streetLight done in 31 s
+incpcp intermittentObjectMotion/tramstop done in 23 s
+incpcp intermittentObjectMotion/winterDriveway done in 19 s

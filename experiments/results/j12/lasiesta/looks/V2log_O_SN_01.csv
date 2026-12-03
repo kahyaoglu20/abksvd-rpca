@@ -1,0 +1,9 @@
+video,frame,kind,track,found,was_verified,miss_run,share_motion,share_static,median_age_s,known_px,cls
+O_SN_01,328,roi,12,1,0,0,0.4907,0.5093,0.1,3958,other
+O_SN_01,328,fused,12,1,1,0,0.4924,0.5076,0.1,3140,other
+O_SN_01,346,roi,19,0,0,0,1.0,0.0,0.83,80,other
+O_SN_01,357,roi,23,0,0,0,0.0,1.0,0.0,32,E
+O_SN_01,366,fused,12,1,1,0,0.6708,0.3292,0.4,9977,other
+O_SN_01,375,roi,25,0,0,0,0.0,1.0,0.0,217,E
+O_SN_01,384,roi,26,0,0,0,0.0,1.0,0.0,54,E
+O_SN_01,411,fused,12,1,1,0,0.4565,0.5435,0.77,2909,other

@@ -1,0 +1,11 @@
+{
+ "roundtrip_bad_frames": 0,
+ "videos": 6,
+ "factors": [
+  1,
+  2
+ ],
+ "mask_roots": [
+  "../data/cdnet2014/baselines80k/norst_native"
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "roundtrip_bad_frames": 0,
+ "videos": 31,
+ "factors": [
+  1,
+  2,
+  3
+ ],
+ "mask_roots": [
+  "../data/cdnet2014/tune80k/incpcp_lam0.08/incpcp_native",
+  "../data/cdnet2014/baselines80k/incpcp_lam0.08/incpcp_native"
+ ]
+}

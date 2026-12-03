@@ -1,0 +1,67 @@
+{
+  "videos": {
+    "intermittentObjectMotion/abandonedBox": {
+      "pixels": 255177216,
+      "disagree": 0,
+      "disagree_pct": 0.0,
+      "frames": 2051,
+      "frames_differing": 0,
+      "F_dense": 0.5398923363723452,
+      "F_operator": 0.5398923363723452
+    },
+    "intermittentObjectMotion/parking": {
+      "pixels": 107596800,
+      "disagree": 0,
+      "disagree_pct": 0.0,
+      "frames": 1401,
+      "frames_differing": 0,
+      "F_dense": 0.31501817361925677,
+      "F_operator": 0.31501817361925677
+    },
+    "intermittentObjectMotion/sofa": {
+      "pixels": 172876800,
+      "disagree": 0,
+      "disagree_pct": 0.0,
+      "frames": 2251,
+      "frames_differing": 0,
+      "F_dense": 0.6646293681381344,
+      "F_operator": 0.6646293681381344
+    },
+    "intermittentObjectMotion/streetLight": {
+      "pixels": 232396800,
+      "disagree": 0,
+      "disagree_pct": 0.0,
+      "frames": 3026,
+      "frames_differing": 0,
+      "F_dense": 0.8915176324212405,
+      "F_operator": 0.8915176324212405
+    },
+    "intermittentObjectMotion/tramstop": {
+      "pixels": 234026496,
+      "disagree": 0,
+      "disagree_pct": 0.0,
+      "frames": 1881,
+      "frames_differing": 0,
+      "F_dense": 0.1890216881764087,
+      "F_operator": 0.1890216881764087
+    },
+    "intermittentObjectMotion/winterDriveway": {
+      "pixels": 115276800,
+      "disagree": 0,
+      "disagree_pct": 0.0,
+      "frames": 1501,
+      "frames_differing": 0,
+      "F_dense": 0.14877930745856843,
+      "F_operator": 0.14877930745856843
+    }
+  },
+  "disagree_pct": 0.0,
+  "category_F_dense": {
+    "intermittentObjectMotion": 0.4581430843643257
+  },
+  "category_F_operator": {
+    "intermittentObjectMotion": 0.4581430843643257
+  },
+  "max_abs_dF": 0.0,
+  "pass": true
+}

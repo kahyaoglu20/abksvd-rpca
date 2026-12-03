@@ -1,0 +1,6 @@
+orpca intermittentObjectMotion/abandonedBox done in 50 s
+orpca intermittentObjectMotion/parking done in 47 s
+orpca intermittentObjectMotion/sofa done in 54 s
+orpca intermittentObjectMotion/streetLight done in 80 s
+orpca intermittentObjectMotion/tramstop done in 32 s
+orpca intermittentObjectMotion/winterDriveway done in 42 s

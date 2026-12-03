@@ -1,60 +1,85 @@
 # Status
 
-*Release 1.0.0, 2026-10-24. Every result below has a card in `experiments/REGISTRY.md` and,
-where it appears in a paper, a generated macro in `paper/generated/numbers.tex`.*
+*Release 2.0.0, 2026-12-03. Every result below has a card in `experiments/REGISTRY.md` and,
+where it appears in a paper, a generated macro in `paper/generated/numbers.tex`. What changed
+since 1.0.0: `CHANGELOG.md`.*
 
 ## Established
 
-- **Absorption law** (Lemmas 1–2, Proposition 1; E1, P02). On 2,880 synthetic runs with contrast
-  of at least 10σ, the law predicts the absorption time of the implemented estimator from the
-  clean background alone with a median error of 2 frames and a median relative error of 0.130
-  (95 % CI [0.114, 0.143]); the accumulated-leak rule declares 1,200 absorbed runs never
-  absorbed. An exact sliding-window SVD absorbs like the truncated one (mean difference 0.2
-  frames over 108 pairs).
-- **Masks and the closed loop** (Propositions 2–6; P06, P07). The exact error expectation of
-  masked coefficients and its bound hold in all 24,000 Monte Carlo trials; persistence under
-  resettable clocks and the quantile horizon match simulation.
-- **Lock-in on real video** (P03, diagnostic). A clock driven by the tracker's speed estimate kept
-  a track on ground-truth background protected for at least 66 s against a 15 s horizon on
-  *parking*; the displacement (anchor) clock removes the reset (D10, R01).
-- **Evaluator** (V01). Confusion matrices identical to the official CDnet MATLAB code on 10 of 10
-  videos.
-- **Frozen method** (J2, E7p, D24). Front end selected on the development split (mean F 0.526 to
-  0.614); the verified loop V2 reaches IOM F 0.614 by leave-one-video-out (V0 0.445, no feedback
-  0.417, oracle masks 0.771) and development F 0.651 (V0 0.614; two-sided paired Wilcoxon
-  p = 0.030).
-- **Held-out categories** (J7, evaluated once). Mean F 0.552 (V0 0.526, no feedback 0.546); all 11
-  categories 0.603 (V0 0.558, no feedback 0.542).
-- **Baselines** (B01–B03). IOM F: NORST 0.458, OR-PCA 0.439 (λ₂ = 0.08, tuned on development),
-  incremental PCP 0.331 (re-implemented, validated on *highway*: 0.763 vs published 0.7455;
-  λ = 0.16), GRASTA 0.241. All 11 categories: 0.423, 0.500, 0.465, 0.419.
-- **Retention and ghosts** (E09c). Recall on pixels foreground for 10–30 s: 0.04 without feedback,
-  0.66 with the verified loop; false-positive rate on pixels vacated 10–30 s earlier: 0.007 to
-  0.013.
-- **Verifier and failures** (P08, P09). No confirmed track stood still for more than 3.6 s before
-  its first look, so the expiry never bound. *abandonedBox* fails by missing protection
-  (coverage 19 %), *tramstop* by protected false positives (88 % inside protection boxes).
-- **Cost** (J6, partial). One idle desktop core: 8.3 ms per frame without the verifier, 27.4 ms
-  with it (95th percentile 231.9 ms, synchronous verifier); baselines 0.3–79 ms at 160×120.
-- **Manuscripts.** Letter (4 pages) and extended version (31 pages); zero LaTeX errors, warnings
-  and bad boxes.
+- **The leverage law, proven parts.** Lemma 1 (per-pixel regression) is exact. Under A1
+  (projection approximation) and A2 (scores blind to the target), Lemma 2 (leverage recursion)
+  and Theorem 1(a) (ramp, generic gain, soft/two-phase/release forms) follow. Lemma 3 (noise
+  edge of the weighted window) and Theorem 1(b) (secular bracket of the top uncounted
+  eigenvalue, probability ≥ 1 − 4e^{−x}) are proven for the idealised exactly weighted window.
+- **The law on the implemented estimator** (E1, E1-S, P11, P02). 2,880 synthetic runs with
+  contrast ≥ 10σ: median error 2 frames, 89 % within a factor of two, 90th-percentile relative
+  error 0.75; the secular rule removes the early bias of the crossing time but does not improve
+  the absorption time; the bracket covers 75 % of runs; a-priori predictors from the background
+  before onset reach 86 % and 83 % within ×2. Exact and truncated SVD absorb alike.
+- **Across estimators** (E10, authors' code). GRASTA's absorption time does not depend on the
+  onset time; OR-PCA's grows with it (41 → 118 frames from t₀ = 200 to 800), but not in
+  proportion, as declared acceptance required: the family claim is the direction only.
+- **Real video** (E11). The law predicts when the front end gives up on a stopped pixel (3–5 s:
+  measured 0.16, predicted 0.17), not its earlier losses (77 % of runs lost before release; upper
+  bound on flicker).
+- **Design rules** (Propositions 1–3; P06, P07). Masked-fit expectation and coherence rule;
+  retention–adaptation equivalence; persistence under resettable clocks; verify-once lock-in.
+- **Verifier as measured** (P10). Miss rate on stopped objects 0.62 (development) and 0.80 (IOM);
+  confirmation rate on model errors 0.05 and 0.10; successive looks strongly correlated (0.79
+  agreement vs 0.53 under independence). 84 % of tramstop's false positives lie in verified-track
+  boxes.
+- **CDnet 2014, frozen method** (J2, E7p, S1). IOM is a validation category. V2 reaches IOM F
+  0.614 (V0 0.445, no feedback 0.417; exact two-sided p = 0.0625 and 0.156, six videos) and
+  development F 0.651 (V0 0.614, p = 0.0296). Event recall 0.75 [0.53, 0.91] vs 0.33 without
+  feedback (56 events, 30 in sofa).
+- **Detector-only protection** (E12, post-freeze). IOM 0.646, development 0.706 (p = 0.0034 vs V2),
+  tramstop false positives 62,164 vs 447,861: the detector carries the gain; V2 keeps +0.019
+  event recall.
+- **Re-verification** (V5, post-freeze). Does not cure lock-in (tramstop false positives ×1.70).
+- **Horizon without a verifier** (E13, diagnostic). No horizon reaches V2 or DONLY on IOM.
+- **Baselines** (B01–B03, E14). Authors' rules: IOM F NORST 0.458, OR-PCA 0.439, incPCP 0.331,
+  GRASTA 0.241. With our majority filter, OR-PCA reaches development F 0.665 (> V2 0.651) on its 20 000-cell
+  grid; at our 80 000-cell budget with re-selected λ: GRASTA 0.478 / 0.234, OR-PCA 0.637 / 0.501,
+  incPCP 0.565 / 0.420, NORST 0.627 / 0.494 (development / IOM; NORST through an operator form of its
+  CGLS step whose masks equal the dense form's on every frame). No baseline reaches V2 on IOM in any
+  setting.
+- **Clean test 1, LASIESTA** (E15, preregistered). Detector-only protection raises recall on stopped
+  objects from 0.01 to 0.83 and F from 0.504 to 0.603 (p = 0.0012, 20 sequences); the verified loop
+  stays at no feedback (0.502); the law's release prediction holds. OR-PCA and incPCP lead in F
+  (0.746, 0.734) while retaining 0.07 and 0.30 of the stopped pixels.
+- **Clean test 2, SBM-RGBD** (E16, preregistered). In the stopped-object category (six videos) the
+  detector-only gain does not recur: no feedback 0.310, V2 0.410, detector-only 0.316, no significant
+  difference, all three predictions fail. Over the five other categories every method runs on:
+  0.469, 0.540, 0.567; NORST (0.673) and incPCP (0.624) lead.
+- **Held-out categories** (J7, once). Mean F 0.552 (V0 0.526, no feedback 0.546).
+- **Cost** (J6). One idle desktop core: 8.3 ms per frame without the verifier, 27.4 ms with it
+  (95th percentile 231.9 ms, synchronous verifier); the verifier uses 1.15× its budget.
+- **Manuscripts.** Extended paper (manuscript of record) and law-only letter; zero LaTeX errors,
+  warnings and bad boxes.
 
 ## Limitations
 
-- Proposition 1(b) is a calibrated approximation; the leverage ramp over-predicts slightly
-  (median ratio of predicted to measured time 1.087 with soft cleaning, 1.053 with release).
-- Outlier flicker on real video lets stopped pixels be learned before release; the law does not
-  model it.
-- The verifier is a pretrained COCO detector: stopped objects outside its vocabulary are absorbed.
-- The front end trails the best per-pixel methods on IOM (official SuBSENSE 0.657, PAWCS 0.776).
-- Timings are from a desktop core, not an embedded board; the synchronous verifier stalls the
-  frames on which it runs.
-- Incremental PCP is a re-implementation (its abrupt-change re-initialisation is omitted because
-  its threshold is not published).
-- LASIESTA was not evaluated (host unreachable on 2026-10-23).
+- The two clean tests disagree on the detector-only gain, and both are small: three stops on
+  LASIESTA, six short videos on SBM-RGBD (two-sided p cannot fall below 0.031). IOM chose among
+  policies and is a validation category.
+- Protecting a box also stops the background beneath it from adapting (shown on one video, post hoc);
+  no rule of ours ends protection when the scene around the box changes.
+- On both clean sets some baselines lead in overall F: the front end selected on CDnet does not
+  transfer, and it was not retuned.
+- Theorem 1(b) is about the exactly weighted window; its transfer to the truncated estimator is
+  empirical (75 % coverage). The release cluster of E1 is unexplained; the capture refinement
+  failed.
+- The family statement is directional; incremental PCP's gain is a heuristic; NORST is outside.
+- The detector-only explanation was derived after the result.
+- The verifier is a pretrained COCO detector on RGB frames: objects outside its vocabulary and
+  thermal frames defeat it. Timings are from a desktop core.
+- Incremental PCP is a re-implementation.
 
 ## Next
 
-1. Asynchronous verifier, to remove the stall; measure, do not assume.
-2. A random-matrix treatment of Proposition 1(b).
-3. Timing on an embedded board (Raspberry Pi 5 or Jetson) if the venue requires it.
+1. Protection that ends when the scene around the box changes (exposure), and a front end that adapts
+   to the scene; both need a new development set, since the clean sets are now used.
+2. A bound on the coupling of counted and uncounted blocks, to make Theorem 1(b) a statement
+   about the estimator.
+3. Asynchronous detector; timing on an embedded board if the venue requires it.
+4. Submission: one manuscript at a time (D39); check each venue's abstract and length limits.

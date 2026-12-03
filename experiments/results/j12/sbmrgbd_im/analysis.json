@@ -1,0 +1,344 @@
+{
+ "videos": 6,
+ "categories": [
+  "IntermittentMotion"
+ ],
+ "skipped": {},
+ "post_roundtrip_bad_frames": 0,
+ "F_mean": {
+  "OFFlog": 0.3099233708398867,
+  "V0": 0.3011458227547507,
+  "V2log": 0.4096707839630424,
+  "DONLY": 0.315995607102273,
+  "V5": 0.4096707839630424,
+  "grasta_auth": 0.35969519188028093,
+  "grasta_eq": 0.3615872252076968,
+  "norst_auth": 0.5123896095568959,
+  "norst_eq": 0.5322197660894566,
+  "orpca_auth": 0.40733051349522875,
+  "orpca_eq": 0.43957135039453116,
+  "incpcp_auth": 0.4737044471074139,
+  "incpcp_eq": 0.53641077181596
+ },
+ "F_videos": {
+  "OFFlog": 6,
+  "V0": 6,
+  "V2log": 6,
+  "DONLY": 6,
+  "V5": 6,
+  "grasta_auth": 6,
+  "grasta_eq": 6,
+  "norst_auth": 6,
+  "norst_eq": 6,
+  "orpca_auth": 6,
+  "orpca_eq": 6,
+  "incpcp_auth": 6,
+  "incpcp_eq": 6
+ },
+ "R_mean": {
+  "OFFlog": 0.25894866881112105,
+  "V0": 0.26768943142086243,
+  "V2log": 0.47056949743794346,
+  "DONLY": 0.356685288602743,
+  "V5": 0.47056949743794346,
+  "grasta_auth": 0.30341368669054475,
+  "grasta_eq": 0.3044893485132249,
+  "norst_auth": 0.7009330030059785,
+  "norst_eq": 0.731700196458811,
+  "orpca_auth": 0.3611043254613479,
+  "orpca_eq": 0.39807090385767147,
+  "incpcp_auth": 0.4521926136744219,
+  "incpcp_eq": 0.7286504768541183
+ },
+ "P_mean": {
+  "OFFlog": 0.42160661435350427,
+  "V0": 0.3930359906590601,
+  "V2log": 0.3950144662773629,
+  "DONLY": 0.3243280702917565,
+  "V5": 0.3950144662773629,
+  "grasta_auth": 0.6677206767099239,
+  "grasta_eq": 0.6845407882843547,
+  "norst_auth": 0.4496084554642581,
+  "norst_eq": 0.46514133217653986,
+  "orpca_auth": 0.5629631550187679,
+  "orpca_eq": 0.5817175209986447,
+  "incpcp_auth": 0.614761159876979,
+  "incpcp_eq": 0.4482389728469249
+ },
+ "F_category_mean": {
+  "OFFlog": 0.3099233708398867,
+  "V0": 0.3011458227547507,
+  "V2log": 0.4096707839630424,
+  "DONLY": 0.315995607102273,
+  "V5": 0.4096707839630424,
+  "grasta_auth": 0.35969519188028093,
+  "grasta_eq": 0.3615872252076968,
+  "norst_auth": 0.5123896095568959,
+  "norst_eq": 0.5322197660894566,
+  "orpca_auth": 0.40733051349522875,
+  "orpca_eq": 0.43957135039453116,
+  "incpcp_auth": 0.4737044471074139,
+  "incpcp_eq": 0.53641077181596
+ },
+ "F_per_category": {
+  "OFFlog": {
+   "IntermittentMotion": 0.3099233708398867
+  },
+  "V0": {
+   "IntermittentMotion": 0.3011458227547507
+  },
+  "V2log": {
+   "IntermittentMotion": 0.4096707839630424
+  },
+  "DONLY": {
+   "IntermittentMotion": 0.315995607102273
+  },
+  "V5": {
+   "IntermittentMotion": 0.4096707839630424
+  },
+  "grasta_auth": {
+   "IntermittentMotion": 0.35969519188028093
+  },
+  "grasta_eq": {
+   "IntermittentMotion": 0.3615872252076968
+  },
+  "norst_auth": {
+   "IntermittentMotion": 0.5123896095568959
+  },
+  "norst_eq": {
+   "IntermittentMotion": 0.5322197660894566
+  },
+  "orpca_auth": {
+   "IntermittentMotion": 0.40733051349522875
+  },
+  "orpca_eq": {
+   "IntermittentMotion": 0.43957135039453116
+  },
+  "incpcp_auth": {
+   "IntermittentMotion": 0.4737044471074139
+  },
+  "incpcp_eq": {
+   "IntermittentMotion": 0.53641077181596
+  }
+ },
+ "static_recall": {},
+ "paired_tests": {
+  "V2log_vs_OFFlog": {
+   "n": 6,
+   "mean_diff": 0.0997474131231556,
+   "wins": 5,
+   "losses": 1,
+   "ties": 0,
+   "p_two_sided": 0.15625,
+   "p_greater": 0.078125,
+   "p_less": 0.953125
+  },
+  "V2log_vs_V0": {
+   "n": 6,
+   "mean_diff": 0.10852496120829162,
+   "wins": 5,
+   "losses": 1,
+   "ties": 0,
+   "p_two_sided": 0.15625,
+   "p_greater": 0.078125,
+   "p_less": 0.953125
+  },
+  "DONLY_vs_V2log": {
+   "n": 6,
+   "mean_diff": -0.09367517686076932,
+   "wins": 3,
+   "losses": 3,
+   "ties": 0,
+   "p_two_sided": 0.4375,
+   "p_greater": 0.84375,
+   "p_less": 0.21875
+  },
+  "V5_vs_V2log": {
+   "n": 6,
+   "mean_diff": 0.0,
+   "wins": 0,
+   "losses": 0,
+   "ties": 6
+  },
+  "DONLY_vs_OFFlog": {
+   "n": 6,
+   "mean_diff": 0.006072236262386302,
+   "wins": 3,
+   "losses": 3,
+   "ties": 0,
+   "p_two_sided": 1.0,
+   "p_greater": 0.5,
+   "p_less": 0.578125
+  },
+  "V0_vs_OFFlog": {
+   "n": 6,
+   "mean_diff": -0.00877754808513601,
+   "wins": 1,
+   "losses": 3,
+   "ties": 2,
+   "p_two_sided": 0.25,
+   "p_greater": 0.9375,
+   "p_less": 0.125
+  },
+  "V2log_vs_grasta_auth": {
+   "n": 6,
+   "mean_diff": 0.04997559208276136,
+   "wins": 3,
+   "losses": 3,
+   "ties": 0,
+   "p_two_sided": 1.0,
+   "p_greater": 0.5,
+   "p_less": 0.578125
+  },
+  "V2log_vs_grasta_eq": {
+   "n": 6,
+   "mean_diff": 0.048083558755345486,
+   "wins": 3,
+   "losses": 3,
+   "ties": 0,
+   "p_two_sided": 1.0,
+   "p_greater": 0.5,
+   "p_less": 0.578125
+  },
+  "V2log_vs_norst_auth": {
+   "n": 6,
+   "mean_diff": -0.10271882559385365,
+   "wins": 4,
+   "losses": 2,
+   "ties": 0,
+   "p_two_sided": 1.0,
+   "p_greater": 0.578125,
+   "p_less": 0.5
+  },
+  "V2log_vs_norst_eq": {
+   "n": 6,
+   "mean_diff": -0.12254898212641442,
+   "wins": 3,
+   "losses": 3,
+   "ties": 0,
+   "p_two_sided": 0.84375,
+   "p_greater": 0.65625,
+   "p_less": 0.421875
+  },
+  "V2log_vs_orpca_auth": {
+   "n": 6,
+   "mean_diff": 0.0023402704678135897,
+   "wins": 3,
+   "losses": 3,
+   "ties": 0,
+   "p_two_sided": 1.0,
+   "p_greater": 0.578125,
+   "p_less": 0.5
+  },
+  "V2log_vs_orpca_eq": {
+   "n": 6,
+   "mean_diff": -0.02990056643148885,
+   "wins": 2,
+   "losses": 4,
+   "ties": 0,
+   "p_two_sided": 0.5625,
+   "p_greater": 0.78125,
+   "p_less": 0.28125
+  },
+  "V2log_vs_incpcp_auth": {
+   "n": 6,
+   "mean_diff": -0.0640336631443716,
+   "wins": 3,
+   "losses": 3,
+   "ties": 0,
+   "p_two_sided": 0.6875,
+   "p_greater": 0.71875,
+   "p_less": 0.34375
+  },
+  "V2log_vs_incpcp_eq": {
+   "n": 6,
+   "mean_diff": -0.1267399878529177,
+   "wins": 3,
+   "losses": 3,
+   "ties": 0,
+   "p_two_sided": 0.5625,
+   "p_greater": 0.78125,
+   "p_less": 0.28125
+  },
+  "DONLY_vs_grasta_auth": {
+   "n": 6,
+   "mean_diff": -0.04369958477800797,
+   "wins": 3,
+   "losses": 3,
+   "ties": 0,
+   "p_two_sided": 0.6875,
+   "p_greater": 0.71875,
+   "p_less": 0.34375
+  },
+  "DONLY_vs_grasta_eq": {
+   "n": 6,
+   "mean_diff": -0.04559161810542384,
+   "wins": 3,
+   "losses": 3,
+   "ties": 0,
+   "p_two_sided": 0.6875,
+   "p_greater": 0.71875,
+   "p_less": 0.34375
+  },
+  "DONLY_vs_norst_auth": {
+   "n": 6,
+   "mean_diff": -0.196394002454623,
+   "wins": 2,
+   "losses": 4,
+   "ties": 0,
+   "p_two_sided": 0.3125,
+   "p_greater": 0.890625,
+   "p_less": 0.15625
+  },
+  "DONLY_vs_norst_eq": {
+   "n": 6,
+   "mean_diff": -0.21622415898718375,
+   "wins": 2,
+   "losses": 4,
+   "ties": 0,
+   "p_two_sided": 0.21875,
+   "p_greater": 0.921875,
+   "p_less": 0.109375
+  },
+  "DONLY_vs_orpca_auth": {
+   "n": 6,
+   "mean_diff": -0.09133490639295572,
+   "wins": 2,
+   "losses": 4,
+   "ties": 0,
+   "p_two_sided": 0.3125,
+   "p_greater": 0.890625,
+   "p_less": 0.15625
+  },
+  "DONLY_vs_orpca_eq": {
+   "n": 6,
+   "mean_diff": -0.12357574329225818,
+   "wins": 1,
+   "losses": 5,
+   "ties": 0,
+   "p_two_sided": 0.15625,
+   "p_greater": 0.953125,
+   "p_less": 0.078125
+  },
+  "DONLY_vs_incpcp_auth": {
+   "n": 6,
+   "mean_diff": -0.15770884000514093,
+   "wins": 2,
+   "losses": 4,
+   "ties": 0,
+   "p_two_sided": 0.15625,
+   "p_greater": 0.953125,
+   "p_less": 0.078125
+  },
+  "DONLY_vs_incpcp_eq": {
+   "n": 6,
+   "mean_diff": -0.22041516471368705,
+   "wins": 1,
+   "losses": 5,
+   "ties": 0,
+   "p_two_sided": 0.09375,
+   "p_greater": 0.96875,
+   "p_less": 0.046875
+  }
+ }
+}

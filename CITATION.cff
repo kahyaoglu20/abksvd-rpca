@@ -1,11 +1,13 @@
 cff-version: 1.2.0
 message: "If you use this software, data or analysis, please cite it as below."
-title: "Absorption and Lock-In in Tracker-Guided Streaming Subspace Background Models"
+title: "The Leverage Law of Absorption in Streaming Subspace Background Models, with Design Rules for Feedback"
 abstract: >-
   Code, experiments, data records and manuscripts for an analysis of absorption in forgetting
-  subspace background models (a two-mechanism law: leverage ramp and rank crossing) and of the
-  closed loop that tracker feedback creates (masked fits, lock-in persistence, the optimal
-  protection horizon, a budgeted semantic verifier), evaluated on CDnet 2014.
+  subspace background models (the leverage law: a per-pixel recursive least-squares ramp whose
+  gain is the leverage, and a high-probability bracket for the competing rank crossing), of
+  design rules for feedback that protects stopped targets (retention-adaptation equivalence,
+  persistence of protected errors, verify-once lock-in), and of their tests on synthetic scenes,
+  across estimators and on CDnet 2014, LASIESTA and SBM-RGBD.
 type: software
 authors:
   - family-names: "Kahyaoğlu"
@@ -13,13 +15,14 @@ authors:
     email: "kahyaoglu20@itu.edu.tr"
     affiliation: "Mathematical Engineering Department, Faculty of Science and Letters, İstanbul Teknik Üniversitesi"
 repository-code: "https://github.com/kahyaoglu20/abksvd-rpca"
-version: "1.0.0"
-date-released: "2026-10-24"
+version: "2.0.0"
+date-released: "2026-12-03"
 license: Apache-2.0
 keywords:
   - background subtraction
   - robust subspace tracking
   - recursive least squares
+  - incremental SVD
+  - random matrices
   - tracking feedback
-  - closed-loop estimation
   - CDnet 2014

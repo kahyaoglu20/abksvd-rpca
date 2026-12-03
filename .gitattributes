@@ -1,0 +1,2 @@
+# store and check out every file byte for byte, so that MANIFEST.sha256 holds on every system
+* -text

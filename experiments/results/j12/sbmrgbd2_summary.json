@@ -1,0 +1,272 @@
+[
+ {
+  "video": "Bootstrapping/adl24cam0",
+  "frames": 70,
+  "gt_frames": 4,
+  "roi": [
+   "1",
+   "70"
+  ],
+  "odd_label_pixels": {}
+ },
+ {
+  "video": "Bootstrapping/bear_front",
+  "frames": 290,
+  "gt_frames": 15,
+  "roi": [
+   "1",
+   "290"
+  ],
+  "odd_label_pixels": {}
+ },
+ {
+  "video": "Bootstrapping/BootStrapping_ds",
+  "frames": 399,
+  "gt_frames": 11,
+  "roi": [
+   "1",
+   "399"
+  ],
+  "odd_label_pixels": {}
+ },
+ {
+  "video": "Bootstrapping/fall01cam0",
+  "frames": 160,
+  "gt_frames": 9,
+  "roi": [
+   "1",
+   "160"
+  ],
+  "odd_label_pixels": {}
+ },
+ {
+  "video": "Bootstrapping/fall20cam0",
+  "frames": 110,
+  "gt_frames": 6,
+  "roi": [
+   "1",
+   "110"
+  ],
+  "odd_label_pixels": {}
+ },
+ {
+  "video": "ColorCamouflage/Cespatx_ds",
+  "frames": 429,
+  "gt_frames": 11,
+  "roi": [
+   "130",
+   "429"
+  ],
+  "odd_label_pixels": {}
+ },
+ {
+  "video": "ColorCamouflage/colorCam1",
+  "frames": 300,
+  "gt_frames": 29,
+  "roi": [
+   "110",
+   "300"
+  ],
+  "odd_label_pixels": {}
+ },
+ {
+  "video": "ColorCamouflage/colorCam2",
+  "frames": 360,
+  "gt_frames": 26,
+  "roi": [
+   "105",
+   "360"
+  ],
+  "odd_label_pixels": {}
+ },
+ {
+  "video": "ColorCamouflage/Hallway",
+  "frames": 618,
+  "gt_frames": 18,
+  "roi": [
+   "50",
+   "618"
+  ],
+  "odd_label_pixels": {}
+ },
+ {
+  "video": "DepthCamouflage/DCamSeq1",
+  "frames": 600,
+  "gt_frames": 46,
+  "roi": [
+   "78",
+   "600"
+  ],
+  "odd_label_pixels": {}
+ },
+ {
+  "video": "DepthCamouflage/DCamSeq2",
+  "frames": 670,
+  "gt_frames": 52,
+  "roi": [
+   "168",
+   "670"
+  ],
+  "odd_label_pixels": {}
+ },
+ {
+  "video": "DepthCamouflage/Despatx_ds",
+  "frames": 465,
+  "gt_frames": 12,
+  "roi": [
+   "145",
+   "465"
+  ],
+  "odd_label_pixels": {}
+ },
+ {
+  "video": "DepthCamouflage/Wall",
+  "frames": 218,
+  "gt_frames": 80,
+  "roi": [
+   "60",
+   "218"
+  ],
+  "odd_label_pixels": {}
+ },
+ {
+  "video": "IlluminationChanges/ChairBox",
+  "frames": 529,
+  "gt_frames": 62,
+  "roi": [
+   "260",
+   "529"
+  ],
+  "odd_label_pixels": {}
+ },
+ {
+  "video": "IlluminationChanges/genSeq1",
+  "frames": 410,
+  "gt_frames": 25,
+  "roi": [
+   "100",
+   "410"
+  ],
+  "odd_label_pixels": {}
+ },
+ {
+  "video": "IlluminationChanges/Ls_ds",
+  "frames": 408,
+  "gt_frames": 2,
+  "roi": [
+   "200",
+   "408"
+  ],
+  "odd_label_pixels": {}
+ },
+ {
+  "video": "IlluminationChanges/TimeOfDay_ds",
+  "frames": 1232,
+  "gt_frames": 2,
+  "roi": [
+   "500",
+   "1232"
+  ],
+  "odd_label_pixels": {}
+ },
+ {
+  "video": "OutOfRange/MultiPeople1",
+  "frames": 1190,
+  "gt_frames": 39,
+  "roi": [
+   "130",
+   "1190"
+  ],
+  "odd_label_pixels": {}
+ },
+ {
+  "video": "OutOfRange/MultiPeople2",
+  "frames": 1400,
+  "gt_frames": 53,
+  "roi": [
+   "110",
+   "1400"
+  ],
+  "odd_label_pixels": {}
+ },
+ {
+  "video": "OutOfRange/TopViewLab1",
+  "frames": 670,
+  "gt_frames": 33,
+  "roi": [
+   "110",
+   "670"
+  ],
+  "odd_label_pixels": {}
+ },
+ {
+  "video": "OutOfRange/TopViewLab2",
+  "frames": 650,
+  "gt_frames": 33,
+  "roi": [
+   "120",
+   "650"
+  ],
+  "odd_label_pixels": {}
+ },
+ {
+  "video": "OutOfRange/TopViewLab3",
+  "frames": 700,
+  "gt_frames": 39,
+  "roi": [
+   "130",
+   "700"
+  ],
+  "odd_label_pixels": {}
+ },
+ {
+  "video": "Shadows/fall01cam1",
+  "frames": 160,
+  "gt_frames": 7,
+  "roi": [
+   "71",
+   "160"
+  ],
+  "odd_label_pixels": {}
+ },
+ {
+  "video": "Shadows/genSeq2",
+  "frames": 300,
+  "gt_frames": 26,
+  "roi": [
+   "120",
+   "300"
+  ],
+  "odd_label_pixels": {}
+ },
+ {
+  "video": "Shadows/shadows1",
+  "frames": 260,
+  "gt_frames": 28,
+  "roi": [
+   "65",
+   "260"
+  ],
+  "odd_label_pixels": {}
+ },
+ {
+  "video": "Shadows/shadows2",
+  "frames": 250,
+  "gt_frames": 26,
+  "roi": [
+   "105",
+   "250"
+  ],
+  "odd_label_pixels": {}
+ },
+ {
+  "video": "Shadows/Shadows_ds",
+  "frames": 331,
+  "gt_frames": 9,
+  "roi": [
+   "150",
+   "331"
+  ],
+  "odd_label_pixels": {}
+ }
+]

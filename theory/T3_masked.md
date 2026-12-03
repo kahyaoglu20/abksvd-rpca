@@ -1,5 +1,7 @@
 # T3 — Accuracy under tracker masks (replaces Propositions 3–4)
 
+*Release 2.0.0 (2026-12-03): superseded by Proposition 1 of the extended paper (masked fit, with the coherence rule rho <= |M| mu r / d and the noise cost below 2x while |M| < d/(2 mu r)). Kept as derivation history; the paper is authoritative.*
+
 *Status 2026-10-24: Prop 3 proved (exact); Prop 4′ proved given Lemma A′
 (T1). Checks: pre-check `experiments/probes/p06_masked_precheck.py`; E3 to run.*
 

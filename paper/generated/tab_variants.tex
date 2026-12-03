@@ -1,0 +1,12 @@
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.3\textwidth}rrrrr@{}}
+\toprule
+Id & Protection & Dev.\ $F$ & $p$ vs V2 & IOM $F$ & $p$ vs V2 & Lock-in \\
+\midrule
+Off & no feedback & 0.564 & <0.001 & 0.417 & 0.156 & -- \\
+V0 & tracker, no verifier, motion rule & 0.614 & 0.0296 & 0.445 & 0.0625 & -- \\
+V4 & tracker, no verifier, no motion rule, $T_p=\infty$ & 0.604 & 0.0173 & 0.577 & 0.312 & -- \\
+V2 & tracker + verifier, verify once (frozen) & 0.651 & -- & 0.614 & -- & 0.88 \\
+V5 & V2, revoke after 2 empty looks$^\ast$ & 0.659 & 0.0547 & 0.593 & 0.312 & 0.90 \\
+DO & detector boxes only, no tracker$^\ast$ & 0.706 & 0.00342 & 0.646 & 0.438 & 0.53 \\
+\bottomrule
+\end{tabular}

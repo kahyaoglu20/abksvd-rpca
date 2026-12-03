@@ -1,0 +1,3 @@
+video,frame,kind,track,found,was_verified,miss_run,share_motion,share_static,median_age_s,known_px,cls
+sofa,536,roi,161,1,1,0,0.739,0.261,1.23,1774,other
+sofa,536,fused,161,1,1,0,0.9619,0.0381,1.23,972,other

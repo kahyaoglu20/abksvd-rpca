@@ -1,10 +1,11 @@
-% Extended journal version (Elsevier elsarticle, preprint layout).
+% Extended journal version (Elsevier elsarticle, preprint layout), release 2.0.0.
 % Every number is a macro from ../generated/numbers.tex or a table from ../generated/,
 % written by ../scripts/make_artifacts.py from the raw results in experiments/.
 \documentclass[preprint,12pt]{elsarticle}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{xurl}
 \usepackage{algorithm}
 \usepackage{algpseudocode}
@@ -18,6 +19,7 @@
 \definecolor{vizorange}{HTML}{EB6834}
 \definecolor{vizink}{HTML}{0B0B0B}
 
+\newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
 \newtheorem{proposition}{Proposition}
 \newtheorem{corollary}{Corollary}
@@ -26,13 +28,14 @@
 
 % results in tinted boxes with an accent rule; proofs behind a thin rule; key formulas framed
 \tcbset{
-  resultbox/.style={enhanced, colback=vizblue!5, colframe=vizblue, boxrule=0pt,
+  resultbox/.style={enhanced, breakable, colback=vizblue!5, colframe=vizblue, boxrule=0pt,
     leftrule=2pt, arc=0pt, outer arc=0pt, left=6pt, right=6pt, top=3pt, bottom=3pt,
     before skip=8pt plus 4pt, after skip=6pt plus 4pt},
   proofbox/.style={blanker, breakable, borderline west={0.8pt}{0pt}{vizink!40}, left=8pt,
     before skip=4pt plus 2pt, after skip=8pt plus 4pt},
   highlight math style={enhanced, colback=vizorange!7, colframe=vizorange!80, boxrule=0.5pt,
     arc=1.5pt, left=4pt, right=4pt, top=2pt, bottom=2pt}}
+\tcolorboxenvironment{theorem}{resultbox}
 \tcolorboxenvironment{lemma}{resultbox}
 \tcolorboxenvironment{proposition}{resultbox}
 \tcolorboxenvironment{corollary}{resultbox}
@@ -40,12 +43,16 @@
 
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
 \newcommand{\neff}{n_{\mathrm{eff}}}
 \newcommand{\Trel}{T_{\mathrm{rel}}}
 \newcommand{\Draw}{D_{\mathrm{raw}}}
 \newcommand{\kdet}{\kappa_{\mathrm{det}}}
 \newcommand{\Dlev}{D_{\mathrm{lev}}}
 \newcommand{\Drank}{D_{\mathrm{rank}}}
+\newcommand{\Pers}{\mathcal{P}}
+\newcommand{\Cabs}{C_{\mathrm{abs}}}
+\newcommand{\Cerr}{C_{\mathrm{err}}}
 
 \input{../generated/numbers.tex}
 
@@ -55,7 +62,7 @@
 
 \begin{frontmatter}
 
-\title{Absorption, Retention and Lock-In: A Closed-Loop Analysis of Tracker-Guided Streaming Subspace Background Models}
+\title{The Leverage Law of Absorption in Streaming Subspace Background Models, with Design Rules for Feedback}
 
 \author{\"Omer Kahyao\u{g}lu}
 \ead{kahyaoglu20@itu.edu.tr}
@@ -63,38 +70,40 @@
 \.Istanbul Teknik \"Universitesi, \.Istanbul, T\"urkiye}
 
 \begin{abstract}
-Streaming low-rank background models keep a forgetting memory of the
-scene; the same memory absorbs any target that stops, and the hole it
-leaves when it departs becomes a ghost. We analyse this failure and its
-cure. First, we show that the weighted principal subspace maintained by a
-forgetting incremental SVD is, row by row, an exponentially weighted
-least-squares regression of each pixel on the model's own scores; a
-stopped target is therefore learned by a per-pixel recursive least-squares
-ramp whose gain is the leverage of the current frame, independently of the
-target's size, unless a rank-crossing event comes first. The resulting
-two-mechanism law predicts absorption from the clean background alone with
-a median error of \EoneMedAbs{} frames and a median relative error of
-\EoneRel{} over \EoneHead{} synthetic runs, whereas the accumulated-leak
-rule declares \EoneNever{} of these runs never absorbed. Second, we analyse
-the loop that appears when a tracker protects its targets from being
-learned: masked coefficients have an exact error expectation, masked pixels
-are never absorbed but freeze, an expiry clock that the protected error can
-reset makes its persistence exponential in the protection horizon, the
-optimal horizon without verification is a quantile of the stop-duration
-distribution, and a budgeted semantic verifier turns the horizon problem
-into a classification problem. Third, on CDnet~2014, with an evaluator
-validated against the official code, a front end selected on a development
-split and policies selected by a protocol fixed in advance, the verified
-loop raises the F-measure on intermittent object motion from \VzeroIOM{}
-without verifier to \LovoIOM{} (policy chosen leave-one-video-out), against
-\OracleIOM{} with ground-truth masks, at a mean cost of \TimeVtwoMean\,ms
-per frame on one CPU core.
+Streaming subspace background models forget to follow the scene, and so
+absorb any target that stops. Under the projection approximation, and with
+scores that ignore the target, each pixel of such a model is learned by
+recursive least squares on the model's own scores: a stopped target is
+absorbed by a ramp whose gain is the leverage of the current frame, whatever
+its size, unless its leak first lifts the top uncounted eigenvalue of the
+weighted window over the rank threshold, an event we bracket through a
+secular equation and a noise-edge lemma. With a generic gain, the law
+predicts that OR-PCA absorbs later the later a target stops and GRASTA does
+not; the authors' code confirms the direction, not the size. On the
+implemented estimator it predicts \EoneWithinTwoPct\,\% of \EoneHead{}
+synthetic absorption times within a factor of two; on real video it
+predicts when the front end gives up on a stopped pixel, not its earlier
+losses. For feedback that protects stopped targets, no operator driven by
+residuals alone retains them longer than it fails to adapt to real
+background changes, a clock the protected error can reset makes its
+persistence exponential in the horizon, and verifying a track once makes
+each false confirmation permanent. On CDnet~2014, with intermittent object
+motion as a validation category, verifying tracks with a pretrained detector
+raises the F-measure from \VzeroIOM{} to \VtwoIOM{} (exact paired
+$p=\VtwoVsVzeroIomP$, six videos); protecting the detector's boxes without a
+tracker does as well (\DonlyIOM), better on the development categories and
+with less lock-in, as the persistence analysis explains. On LASIESTA, never
+used in the design and tested under a protocol declared before the runs, the
+detector-only variant raises recall on stopped objects from \LasStOff{} to
+\LasStDonly{} and the F-measure from \LasFOff{} to \LasFDonly, whereas the
+verified loop does not improve on no feedback. In the stopped-object category
+of SBM-RGBD, tested in the same way, the detector-only gain does not recur. On
+both datasets some baselines lead in F-measure.
 \end{abstract}
 
 \begin{keyword}
 background subtraction \sep robust subspace tracking \sep incremental SVD
-\sep recursive least squares \sep tracking feedback \sep closed-loop
-estimation
+\sep recursive least squares \sep random matrices \sep tracking feedback
 \end{keyword}
 
 \end{frontmatter}
@@ -106,7 +115,8 @@ idea behind robust principal component analysis
 \cite{candes2011rpca,chandrasekaran2011rank} and a large family of video
 background models \cite{bouwmans2014cviu,bouwmans2017csr,vaswani2018spm}.
 On a stream, the background must be tracked rather than computed: online
-methods such as GRASTA \cite{he2012grasta}, ReProCS and NORST
+methods such as GRASTA \cite{he2012grasta}, OR-PCA \cite{feng2013orpca},
+ReProCS and NORST
 \cite{qiu2014reprocs,narayanamurthy2018norst,narayanamurthy2020jsait},
 incremental principal component pursuit \cite{rodriguez2016incpcp} and pROST
 \cite{seidel2014prost} keep a subspace that follows illumination and slow
@@ -126,35 +136,53 @@ known rule of thumb \cite{zivkovic2006efficient}, and feeding high-level or
 tracking information back into background maintenance has been proposed
 for such models \cite{harville2002feedback,cucchiara2003sakbot,taycher2005feedback,porikli2008dual};
 the deadlock that selective update can cause---a ghost that is never
-learned---was described in \cite{cucchiara2003sakbot}. For low-rank models,
-detection history has been used to gate a batch low-rank update
-\cite{chen2016smdrpca}, and online methods weight pixels by their own
-residual \cite{seidel2014prost,shakeri2016corola}. We did not find an
-analysis of absorption for subspace models, nor an analysis of the loop
-that a tracker closes around such a model.
+learned---was described in \cite{cucchiara2003sakbot}. Combining a
+background model with a pretrained semantic segmentation network is the
+strongest unsupervised approach on stopped objects to date
+\cite{braham2017semantic,cioppa2020realtime}.
+
+This paper is an analysis paper. The system we analyse---a forgetting
+incremental SVD whose stopped targets a tracker protects, with tracks
+confirmed by a pretrained object detector---does not improve on the best
+per-pixel and semantic methods on CDnet~2014, and we do not claim that it
+does; we also find that its tracker is not needed. We ask instead
+\emph{when} a streaming subspace model absorbs a stopped target, and
+\emph{what} feedback around such a model can and cannot do about it.
 
 \paragraph{Contributions}
 \begin{enumerate}
-\item An absorption law for forgetting subspace background models
-  (Section~\ref{sec:absorption}). Building on the row-wise least-squares
-  structure known from PAST and PETRELS \cite{yang1995past,chi2013petrels},
-  we show that absorption has two mechanisms, a size-independent
-  leverage ramp and a size-dependent rank-crossing event, and we verify
-  the law on the implemented estimator over \EoneRuns{} synthetic
-  episodes.
-\item An accuracy analysis of tracker masks (Section~\ref{sec:masks}): an
-  exact error expectation for masked coefficients, and the dynamics of
-  masked rows (no absorption, frozen loadings, release transient).
-\item A closed-loop analysis of protection (Section~\ref{sec:loop}):
-  persistence of protected model errors under resettable and
-  non-resettable expiry clocks and under a verifier, and the optimal
-  protection horizon; the resettable-clock mechanism explains a lock-in we
-  observed on real video.
-\item A real-data evaluation on CDnet~2014 \cite{wang2014cdnet}
-  (Section~\ref{sec:experiments}) with a validated evaluator, a declared
-  development/test split, four online-subspace baselines (three from the
-  authors' code, one re-implemented and validated), retention curves that
-  isolate absorption, and a held-out evaluation of the frozen method.
+\item \emph{The leverage law of absorption} (Section~\ref{sec:absorption}).
+  Under two stated assumptions, the projection approximation of PAST
+  \cite{yang1995past} and scores that ignore the target's pixels, each pixel
+  of a forgetting subspace model is learned by recursive least squares on the
+  model's scores, so a stopped target is absorbed by a ramp whose gain is the
+  leverage of the current frame, independently of its size
+  (Lemma~\ref{lem:rls}, Theorem~\ref{thm:law}(a)). A target can also be
+  counted as a new component; we prove a high-probability bracket for the
+  top eigenvalue of the uncounted part of an exponentially weighted window
+  carrying the target's leak, through a secular equation and a noise-edge
+  lemma (Lemma~\ref{lem:edge}, Theorem~\ref{thm:law}(b)).
+\item \emph{A generic-gain form} (Corollary~\ref{cor:family}) that covers
+  recursive-least-squares trackers, OR-PCA and GROUSE/GRASTA, and predicts
+  how they differ: OR-PCA absorbs later the later a target stops, GRASTA does
+  not.
+\item \emph{Design rules for feedback}
+  (Section~\ref{sec:loop}): no operator that sees only residuals can retain
+  stopped targets longer than it fails to adapt to real background changes;
+  every causal protection policy is a randomised horizon when the frames say
+  nothing about the remaining stop time, so the best horizon is a quantile of
+  the stop durations; a protection clock that the protected error can reset
+  makes the error's persistence exponential in the horizon; and a verifier
+  that confirms a track once makes each false confirmation permanent.
+\item \emph{Tests} (Sections~\ref{sec:tests} and~\ref{sec:experiments}): on
+  the implemented estimator, including predictors that use only the
+  background before onset and a refinement that failed; across estimators,
+  with the authors' code; on real video; and on CDnet~2014
+  \cite{wang2014cdnet}, used as validation, with exact paired tests,
+  event-level confidence intervals, measured verifier error rates and
+  baselines equalised in grid size and post-processing. A detector-only
+  ablation shows that the pretrained detector, not the tracker loop, carries
+  the gain on stopped objects, as the design rules explain.
 \end{enumerate}
 
 \section{Related work}\label{sec:related}
@@ -170,21 +198,27 @@ application are \cite{bouwmans2014cviu,bouwmans2017csr,vaswani2018procieee}.
 
 \paragraph{Online and provable subspace tracking}
 GROUSE and GRASTA move a subspace along the Grassmannian
-\cite{balzano2010grouse,he2012grasta}; ReProCS, NORST and their analyses
-give recovery guarantees under slow subspace change and bounded outlier
-fractions per window \cite{qiu2014reprocs,narayanamurthy2018norst,narayanamurthy2019tit,narayanamurthy2020jsait};
+\cite{balzano2010grouse,he2012grasta}; OR-PCA solves a stochastic
+reformulation of principal component pursuit with accumulated statistics
+\cite{feng2013orpca}; ReProCS, NORST and their analyses give recovery
+guarantees under slow subspace change and bounded outlier fractions per
+window \cite{qiu2014reprocs,narayanamurthy2018norst,narayanamurthy2019tit,narayanamurthy2020jsait};
 NORST-miss treats missing entries, again with a bounded missing fraction
 per row and window and missing sets independent of the coefficients
 \cite{narayanamurthy2019tsp}. Incremental PCP \cite{rodriguez2016incpcp},
-pROST \cite{seidel2014prost} and online variants with structured priors
+with a ghosting-suppression extension \cite{rodriguez2016ghosting}, pROST
+\cite{seidel2014prost} and online variants with structured priors
 \cite{javed2015orpcamrf,shakeri2016corola,xu2013gosus} complete the picture;
 the survey \cite{balzano2018streaming} covers streaming PCA with missing
 data, including PAST \cite{yang1995past} and PETRELS \cite{chi2013petrels},
-whose row-wise recursive least-squares form we use. pROST states the
-conflict between keeping stopped objects and learning revealed background
-explicitly \cite{seidel2014prost}.
+whose row-wise recursive least-squares form and projection approximation we
+use. Detection of a subspace signal from a subset of its entries is governed
+by the coherence of the subspace \cite{balzano2010matched}, as is the
+masked fit of Section~\ref{sec:masks}. pROST states the conflict between
+keeping stopped objects and learning revealed background explicitly
+\cite{seidel2014prost}.
 
-\paragraph{Stopped objects, ghosts and feedback}
+\paragraph{Stopped objects, ghosts, feedback and semantics}
 Wallflower lists sleeping persons and moved objects among the canonical
 difficulties of background maintenance \cite{toyama1999wallflower}.
 Mixture models \cite{stauffer1999adaptive,zivkovic2004improved,zivkovic2006efficient}
@@ -197,16 +231,26 @@ backgrounds \cite{porikli2008dual,herasevangelio2011static}, and stopped- or
 abandoned-object detectors \cite{maddalena2013stopped,tian2011abandoned,lin2015abandoned}
 address the same phenomenon for per-pixel models. Universal unsupervised
 methods such as SuBSENSE and PAWCS \cite{stcharles2015subsense,stcharles2016pawcs}
-use pixel-level feedback of their own detections.
+use pixel-level feedback of their own detections. Semantic background
+subtraction combines a background model's decision with the output of a
+pretrained segmentation network, pixel by pixel
+\cite{braham2017semantic,cioppa2020realtime}; it addresses the same
+ambiguity that Proposition~\ref{prop:resid} formalises.
 
-\paragraph{Perturbation and numerics}
+\paragraph{Perturbation, random matrices and queues}
 Eigenvector perturbation \cite{davis1970rotation,wedin1972perturbation,yu2015variant}
 and spiked random-matrix results \cite{marchenko1967distribution,baik2005phase,benaych2012singular}
 underlie rank selection by a noise edge; exponential weighting of sample
-covariances has been studied in \cite{pafka2004exponential}. Brand's
+covariances has been studied in \cite{pafka2004exponential}. The
+eigenvalues of a diagonal matrix plus a rank-one term are the roots of a
+secular equation \cite{golub1973modified,bunch1978rankone}. Our bounds use
+Gaussian comparison and concentration \cite{vershynin2018hdp} and the
+chi-square tail bound of \cite{laurent2000adaptive}. Brand's
 incremental SVD \cite{brand2002incremental,brand2006fast} is the estimator
 we analyse; an error analysis of a related incremental SVD appeared
-recently \cite{zhang2026improved}.
+recently \cite{zhang2026improved}. The waiting time for a gap in a Poisson
+stream \cite{adams1936road,tanner1951delay} and the critical fractile of
+inventory theory \cite{arrow1951optimal} reappear in Section~\ref{sec:loop}.
 
 \section{Model and notation}\label{sec:model}
 
@@ -223,10 +267,11 @@ X_t=[\,c_t,\ \sqrt f\,c_{t-1},\ f\,c_{t-2},\ \dots\,],\qquad X_tX_t^\top=\sum_{j
 \end{equation}
 updated by Brand's incremental SVD with truncation to $k$
 \cite{brand2002incremental}. A component is \emph{counted} if
-$s_i^2>\tau=(m\hat\sigma(\sqrt d+\sqrt\neff))^2$, the Marchenko--Pastur edge
-of a noise-only window with margin $m$; $r$ components are counted, and the
-background fit of a frame with scores $v$ (estimated robustly, by alternating
-least squares and soft thresholding) is $U_rv$.
+$s_i^2>\tau=(m\hat\sigma(\sqrt d+\sqrt\neff))^2$, a noise edge of the
+weighted window (Lemma~\ref{lem:edge}) with margin $m$; $r$ components are
+counted, and the background fit of a frame with scores $v$ (estimated
+robustly, by alternating least squares and soft thresholding) is $U_rv$.
+Contrasts, thresholds and innovations are in units of the noise scale.
 
 \begin{figure}[t]
 \centering
@@ -242,24 +287,26 @@ Blue: the subspace model; green: perception.}
 \centering
 \caption{Notation.}\label{tab:notation}
 \small
-\begin{tabular}{@{}ll@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.66\textwidth}@{}}
 \toprule
 $x_t\in\R^d$, $c_t$ & frame on the work grid; cleaned column learned at $t$ \\
 $f$, $\neff=1/(1-f)$ & forgetting factor; effective memory (frames) \\
-$U$, $s_i$, $r$, $\tau$ & kept basis, singular values, counted rank, rank threshold \\
-$v$, $z_j=U^\top c_{t-j}$ & scores of the current frame; scores of past columns \\
-$h_t$ & leverage of frame $t$ (gain of the per-pixel recursion) \\
-$\Omega$, $c$ & support and contrast (noise units) of a stopped target \\
-$\kappa$, $\kdet$ & cleaning threshold; detection threshold (noise units) \\
-$\iota_t$ & innovation let through by the cleaning operator \\
-$M$, $\rho_i$ & tracker mask; eigenvalues of $U_M^\top U_M$ \\
+$U$, $s_i$, $k$, $r$, $\tau$, $m$ & basis, singular values, kept and counted rank, rank threshold, margin \\
+$v$, $z_j$ & scores of the current frame; regressor of the column of lag $j$ \\
+$h_t$, $g_t$ & leverage of frame $t$; gain of a generic estimator \\
+$\Omega$, $\gamma$ & support and contrast of a stopped target \\
+$\kappa$, $\kdet$ & cleaning threshold; detection threshold \\
+$\iota_t$, $e_t$ & innovation let through by the cleaning operator; residual contrast \\
+$d'$, $b$, $A$, $T$ & uncounted dimension; weighted innovations; leak size; top uncounted eigenvalue \\
+$M$, $\rho_i$, $\mu$ & tracker mask; eigenvalues of $U_M^\top U_M$; coherence of $U$ \\
 $T_p$, $\Trel$, $\Draw$ & protection horizon; release delay; raw-learning time \\
 $\alpha$, $\beta$ & verifier miss rate on objects; confirm rate on errors \\
+$\Cabs$, $\Cerr$, $\Pers$ & costs of absorption and of a kept error; expected protection time \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\section{Absorption}\label{sec:absorption}
+\section{The leverage law of absorption}\label{sec:absorption}
 
 \subsection{Each pixel is a weighted regression on the model's scores}
 
@@ -273,25 +320,33 @@ $z_j=U^\top c_{t-j}$. Then for every pixel $p$
 \end{lemma}
 
 \begin{proof}
-Since $U^\top E=0$, $U^\top X_t=SV^\top=:A$, whose $j$-th column is
-$\sqrt{f^j}z_j$. Row $p$ of $X_t$ is $U_{p,:}A+E_{p,:}$, and $EV=0$ gives
-$X_{p,:}V=U_{p,:}S$, i.e.\ $U_{p,:}=X_{p,:}VS^{-1}=X_{p,:}A^\top(AA^\top)^{-1}$
-because $AA^\top=S^2$. Writing the products as sums over $j$ gives
+Since $U^\top E=0$, $U^\top X_t=SV^\top=:Z$, whose column of lag $j$ is
+$\sqrt{f^j}z_j$. Row $p$ of $X_t$ is $U_{p,:}Z+E_{p,:}$, and $EV=0$ gives
+$X_{p,:}V=U_{p,:}S$, i.e.\ $U_{p,:}=X_{p,:}VS^{-1}=X_{p,:}Z^\top(ZZ^\top)^{-1}$
+because $ZZ^\top=S^2$. Writing the products as sums over $j$ gives
 \eqref{eq:rowreg}.
 \end{proof}
 
 The model's value at pixel $p$ for a frame with scores $v$ is $U_{p,:}v$:
 the exponentially weighted least-squares prediction of that pixel from the
-scores. The same structure underlies PAST and PETRELS
-\cite{yang1995past,chi2013petrels,balzano2018streaming}; we use it to
-describe how a stopped target enters the model.
+scores. Lemma~\ref{lem:reg} is exact, but its regressors $z_j=U^\top c_{t-j}$
+are the current basis's scores of past columns: they change whenever the
+basis rotates, and through the estimation of the scores they may depend on
+the target's own pixels. Two assumptions turn the regression into a
+recursion.
+
+\begin{description}
+\item[(A1)] \emph{Projection approximation} \cite{yang1995past}: the
+  regressor $z_j$ of the column of lag $j$ is the score vector computed when
+  that column was learned, and does not change afterwards.
+\item[(A2)] \emph{Scores blind to the target}: the scores do not depend on
+  the values of the pixels of the target's support $\Omega$.
+\end{description}
 
 \begin{lemma}[Leverage recursion]\label{lem:rls}
-Assume the scores do not depend on the values of the pixels of a small
-support $\Omega$ (they are estimated from the other pixels). Then for
-$p\in\Omega$ the loading $w_{p,t}=U_{p,:}$, expressed in a fixed basis of
-the counted subspace, follows exponentially weighted recursive least
-squares,
+Under (A1), for every pixel $p$ the loading
+$w_{p,t}=(\sum_jf^jc_{t-j,p}z_j^\top)R_t^{-1}$, $R_t=\sum_jf^jz_jz_j^\top$,
+follows exponentially weighted recursive least squares,
 \begin{equation}
 \begin{aligned}
 R_t&=fR_{t-1}+z_tz_t^\top, & w_{p,t}&=w_{p,t-1}+R_t^{-1}z_t\,\iota_{t,p},\\
@@ -302,121 +357,597 @@ and the fit of the current frame moves by $h_t\iota_{t,p}$ with the
 \emph{leverage}
 \begin{equation}\label{eq:lev}
 \tcbhighmath{h_t=z_t^\top R_t^{-1}z_t=\frac{\eta_t}{f+\eta_t}\in[0,1),\qquad
-\eta_t=\sum_{k\le r}\frac{v_k^2}{s_k^2},}
+\eta_t=z_t^\top R_{t-1}^{-1}z_t .}
 \end{equation}
-the second equality holding in the model's own basis, in which
-$R_{t-1}=\mathrm{diag}(s_1^2,\dots,s_r^2)$. For stationary scores,
-$\E h_t\approx r(1-f)$.
+Under (A2) in addition, the regressors, and hence the leverages, are those of
+the background without the target, and the target enters only through the
+innovations $\iota_{t,p}$, $p\in\Omega$.
 \end{lemma}
 
 \begin{proof}
-With fixed regressors $z_j$, \eqref{eq:rowreg} is the solution of a weighted
-least-squares problem whose information matrix obeys $R_t=fR_{t-1}+z_tz_t^\top$;
-the Sherman--Morrison formula gives the recursion and
-$z_t^\top(w_{p,t}-w_{p,t-1})=h_t\iota_{t,p}$. In the eigenbasis of the
-weighted covariance restricted to the counted subspace $R_{t-1}=S_r^2$, and
-$z_t^\top(fS_r^2+z_tz_t^\top)^{-1}z_t=\eta_t/(f+\eta_t)$ with $\eta_t=z_t^\top S_r^{-2}z_t$,
-which equals $\sum_kv_k^2/s_k^2$ at $z_t=v$. For stationary scores $R_t\approx\E[zz^\top]/(1-f)$, so
-$\E h_t\approx(1-f)\,\mathrm{tr}(I_r)=r(1-f)$.
+Under (A1) the regressors are fixed numbers, and $w_{p,t}$ minimises
+$\sum_jf^j(c_{t-j,p}-w^\top z_j)^2$. Its normal equations read
+\[
+R_tw_{p,t}=\sum_jf^jc_{t-j,p}z_j=fR_{t-1}w_{p,t-1}+c_{t,p}z_t
+=(R_t-z_tz_t^\top)w_{p,t-1}+c_{t,p}z_t ;
+\]
+solving for $w_{p,t}$ gives the recursion, and
+$z_t^\top(w_{p,t}-w_{p,t-1})=h_t\iota_{t,p}$. The
+Sherman--Morrison formula gives
+$z_t^\top(fR_{t-1}+z_tz_t^\top)^{-1}z_t=(\eta_t/f)/(1+\eta_t/f)$. Under
+(A2) the scores, hence the regressors, are unchanged by the target.
 \end{proof}
 
-\subsection{The absorption law}
+\begin{remark}[Scope of the assumptions]\label{rem:assump}
+(A1) holds by construction for PAST and PETRELS
+\cite{yang1995past,chi2013petrels}; for an SVD of the window it holds to the
+extent that the basis rotates little within the memory $\neff$. (A2) is
+violated when the scores are fitted on all pixels: a target $\varphi$ on
+$\Omega$ then moves least-squares scores by $U_\Omega^\top\varphi_\Omega$, of
+norm at most $\sqrt{\rho_\Omega}\,\lVert\varphi_\Omega\rVert\le
+\gamma\sigma|\Omega|\sqrt{\mu r/d}$ (Proposition~\ref{prop:mask}, item 4,
+with $M=\Omega$); the robust projection used here further down-weights the
+target's pixels. Replacing $R_{t-1}$ by the diagonal $S_r^2$ of the model's
+counted singular values, which is exact when the regressors are the current
+scores (Lemma~\ref{lem:reg}), gives $\eta_t=\sum_{i\le r}v_i^2/s_i^2$, the form
+we compute. Finally, the f-weighted leverages of the window's regressors sum
+exactly to $r$, $\sum_jf^jz_j^\top R_t^{-1}z_j=\mathrm{tr}(I_r)$, so their
+weighted mean is $r(1-f)$; for stationary scores $\E h_t\approx r(1-f)$ to
+first order in $1-f$.
+\end{remark}
 
-A target of contrast $c$ (in units of the noise scale) stops on a support
-$\Omega$ at time $t_0$. Let $\delta_t$ be its share in the fit and $\iota_t$
-the innovation that the cleaning operator lets through on $\Omega$:
-$\iota_t=\kappa$ while $c-\delta_t>\kappa$ for soft thresholding at
-$\kappa\hat\sigma$ (and $c-\delta_t$ afterwards); $\iota_t=0$ for imputed or
-masked pixels; $\iota_t=0$ during the release delay and $c-\delta_t$ after it
-for impute-and-release.
+\subsection{The noise edge of a weighted window}
 
-\begin{proposition}[Two absorption mechanisms]\label{prop:abs}
-A stopped target is absorbed at $D^\star\approx\min(\Dlev,\Drank)$, the
-earlier of the times given by the following two mechanisms.
+The rank rule compares the $(r+1)$-th eigenvalue of the window with $\tau$.
+We use an idealised model in which this eigenvalue can be bracketed.
 
-(a)~\emph{Leverage ramp.} By Lemma~\ref{lem:rls}, the share $\delta$ follows
-the recursive least-squares recursion driven by $\iota$; with frozen scores,
-$\delta_{t+1}=\delta_t+h_t\iota_t$. Absorption by this mechanism happens at
-$\Dlev=\min\{D:\ c-\delta_{t_0+D}<\kdet\}$. With constant leverage $h$,
+\begin{description}
+\item[(I)] The background lies in the counted span, whose orthogonal
+  projector $P$ (rank $d'=d-r$) is fixed over the window; the noise is
+  i.i.d.\ $\mathcal N(0,\sigma^2)$; the window is exactly weighted, with
+  $n\le\infty$ columns, $B=\mathrm{diag}(f^{j/2})_{0\le j<n}$ and
+  $\neff=\mathrm{tr}\,B^2$.
+\end{description}
+
+In an orthonormal basis of the range of $P$ and in noise units, the
+uncounted part of the window is $(G+\omega\iota^\top)B$: $G\in\R^{d'\times n}$
+has i.i.d.\ standard normal entries, $\omega$ is the uncounted part of the
+indicator of $\Omega$, of squared norm $A=|\Omega|-\lVert U_r^\top\mathbf
+1_\Omega\rVert^2\le|\Omega|$, and $\iota=(\iota_t,\iota_{t-1},\dots)^\top$
+holds the innovations. Let $T=\lambda_{\max}(PX_tX_t^\top P)/\sigma^2$.
+
+\begin{lemma}[Noise edge of a weighted window]\label{lem:edge}
+Under (I) without a target, for every $x>0$, with probability at least
+$1-2e^{-x}$,
+\begin{equation}\label{eq:edge}
+\tcbhighmath{d'-2\sqrt{d'x}\ \le\ T\ \le\ \big(\sqrt{d'}+\sqrt\neff+\sqrt{2x}\big)^2 .}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Here $T=\lVert GB\rVert^2$. \emph{Upper side.} For unit $u\in\R^n$,
+$y\in\R^{d'}$ let $X_{u,y}=y^\top GBu$ and $Y_{u,y}=g^\top Bu+h^\top y$ with
+independent standard normal $g\in\R^n$, $h\in\R^{d'}$. Then
+$\E(Y_{u,y}-Y_{u',y'})^2-\E(X_{u,y}-X_{u',y'})^2
+=2(1-y^\top y')(1-u^\top B^2u')\ge0$, since $\lVert B\rVert\le1$. By the
+Sudakov--Fernique inequality \cite{vershynin2018hdp},
+$\E\lVert GB\rVert=\E\sup X\le\E\sup Y=\E\lVert Bg\rVert+\E\lVert h\rVert
+\le\sqrt\neff+\sqrt{d'}$. The map $G\mapsto\lVert GB\rVert$ is 1-Lipschitz in
+the Frobenius norm, so by Gaussian concentration (the Tsirelson--Ibragimov--Sudakov inequality; see \cite{vershynin2018hdp})
+$\lVert GB\rVert\le\E\lVert GB\rVert+\sqrt{2x}$ with probability at least
+$1-e^{-x}$. \emph{Lower side.} $T\ge\lVert GBe_0\rVert^2$, a chi-square
+variable with $d'$ degrees of freedom, which falls below $d'-2\sqrt{d'x}$ with
+probability at most $e^{-x}$ \cite[Lemma~1]{laurent2000adaptive}.
+\end{proof}
+
+The rank threshold $\tau/\hat\sigma^2=m^2(\sqrt d+\sqrt\neff)^2$ with $m=1.5$
+lies a factor of about $m^2$ above the upper side, so noise alone is not
+counted. The two sides are attained by different estimators: the exact
+window's top eigenvalue sits near the upper side, whereas the truncated
+incremental SVD keeps little more than the newest column's residual in its
+uncounted directions and sits near the lower side; before onset its leading
+uncounted singular value is $\approx\hat\sigma\sqrt d$.
+
+\subsection{The law}
+
+A target of contrast $\gamma$ stops on $\Omega$ at time $t_0$. Let $\delta_t$
+be its share in the fit, $e_t=\gamma-\delta_t$ its residual contrast and
+$\iota_t$ the innovation that the cleaning operator lets through on $\Omega$.
+The target is absorbed once $e_t<\kdet$. With soft thresholding at $\kappa$,
+the learned value is the fit plus the residual clipped at $\kappa$, so
+$\iota_t=\min(e_t,\kappa)$; with impute-and-release, $\iota_t=0$ for
+$\Trel$ frames and $\iota_t=e_t$ afterwards; imputed or masked pixels have
+$\iota_t=0$. For an estimator whose fit on $\Omega$ follows its innovation with
+gain $g_t$, $\delta_{t+1}=\delta_t+g_t\iota_t$; under Lemma~\ref{lem:rls}
+with frozen scores, $g_t=h_t$.
+
+\begin{theorem}[Leverage law]\label{thm:law}
+(a)~\emph{Ramp.} Let $\delta_{t+1}=\delta_t+g_t\iota_t$ with
+$g_t\in[0,1)$, $\delta_{t_0}=0$, $\gamma>\kdet$, and let
+$\Dlev=\min\{D:e_{t_0+D}<\kdet\}$. With constant gain $g$,
 \[
 \tcbhighmath{\begin{aligned}
-\Dlev&\approx\frac{c-\kdet}{\kappa h} && \text{for soft cleaning},\\
-\Dlev&\approx\frac{\ln(c/\kdet)}{-\ln(1-h)} && \text{for raw learning},\\
-\Dlev&=\infty && \text{for imputed or masked pixels}.
+\Dlev&\approx\frac{\gamma-\kdet}{\kappa g} && \text{soft cleaning, }\kappa\le\kdet,\\
+\Dlev&\approx\frac{\gamma-\kappa}{\kappa g}+\frac{\ln(\kappa/\kdet)}{-\ln(1-g)} && \text{soft cleaning, }\kdet<\kappa<\gamma,\\
+\Dlev&\approx\Trel+\frac{\ln(\gamma/\kdet)}{-\ln(1-g)} && \text{impute and release},\\
+\Dlev&=\infty && \text{imputed or masked pixels},
 \end{aligned}}
 \]
-$\Dlev$ does not depend on $|\Omega|$.
+where $\approx$ is equality up to rounding to whole frames. For a
+time-varying gain, soft cleaning with $\kappa\le\kdet$ absorbs at the first
+$D$ with $\sum_{i<D}g_{t_0+i}>(\gamma-\kdet)/\kappa$. $\Dlev$ does not depend
+on $|\Omega|$.
 
-(b)~\emph{Rank crossing.} The part of the leak not yet absorbed by the ramp
-accumulates in an uncounted direction. When
-\begin{equation}\label{eq:cross}
-\tcbhighmath{\sum_{k<D}f^{D-1-k}\,|\Omega|\,\iota_{t_0+k}^2+d\ \ge\ \tau/\hat\sigma^2 ,}
+(b)~\emph{Rank crossing.} Under (I), let $b=B\iota$, i.e.\
+$b_j=f^{j/2}\iota_{t-j}$, and let $\lambda^\star$ be the largest root of the
+secular equation
+\begin{equation}\label{eq:secular}
+\tcbhighmath{1=A\sum_j\frac{b_j^2}{\lambda-d'f^j}.}
 \end{equation}
-a component carrying the target's shape is counted and the next projection
-explains the target; $\Drank$ is the first such $D$. It decreases with
-$|\Omega|$.
-\end{proposition}
+For every $x>0$, with probability at least $1-4e^{-x}$,
+\begin{equation}\label{eq:bracket}
+\begin{aligned}
+T&\ge\lambda^\star-2\sqrt{d'x}-2\sqrt{2x}\sqrt A\lVert b\rVert,\\
+T&\le\big(\sqrt{d'}+\sqrt\neff+\sqrt{2x}\big)^2+2\sqrt A\lVert b\rVert\big(\sqrt\neff+\sqrt{2x}\big)+A\lVert b\rVert^2 .
+\end{aligned}
+\end{equation}
+For $\theta>d'$, $\lambda^\star\ge\theta$ if and only if
+$A\sum_jf^j\iota_{t-j}^2/(\theta-d'f^j)\ge1$; and $\lambda^\star\le d'+A\lVert
+b\rVert^2$, with equality if and only if $b$ is proportional to $e_0$.
+Since $s_{r+1}^2\le\sigma^2T$, no component is added while the right side of
+\eqref{eq:bracket} is below $\tau/\sigma^2$.
+\end{theorem}
 
-\begin{proof}[Derivation]
-(a) is Lemma~\ref{lem:rls} applied to each pixel of $\Omega$ with the
-operator's innovation; the closed forms follow by summing a constant
-increment (soft) or iterating $c-\delta\mapsto(1-h)(c-\delta)$ (raw). For
-(b), the leak's unexplained energy in the weighted window is the first
-term of \eqref{eq:cross} (in units of $\hat\sigma^2$). It joins an
-uncounted direction that already carries noise: in the truncated
-incremental SVD this is the residual of the newest column, of energy
-$\approx d\hat\sigma^2$, which we verified on the estimator (the leading
-uncounted singular value sits at $\approx\hat\sigma\sqrt d$ before onset).
-The direction is counted once the total exceeds $\tau$. This step is a
-calibrated approximation rather than a theorem.
+\begin{proof}
+(a) While $e_t\ge\kappa$, soft cleaning gives $e_{t+1}=e_t-\kappa g_t$; for
+$\kappa\le\kdet$ this phase lasts until absorption, which gives the first
+line and the time-varying form. For $\kappa>\kdet$, the residual reaches
+$\kappa$ after $(\gamma-\kappa)/(\kappa g)$ frames and then contracts,
+$e_{t+1}=(1-g)e_t$, for $\ln(\kappa/\kdet)/(-\ln(1-g))$ frames. After
+release the contraction starts from $\gamma$. A zero innovation leaves
+$\delta$ at $0$.
+
+(b) Let $M=GB+\omega b^\top$, so $T=\lambda_{\max}(M^\top M)$, and write
+$\omega=\sqrt A\,\hat\omega$ and $g_\omega=G^\top\hat\omega$, a standard normal
+vector. Then
+$M^\top M=BG^\top GB+\sqrt A(Bg_\omega b^\top+bg_\omega^\top B)+Abb^\top$.
+\emph{Upper side:} the norm of the middle term is at most $2\sqrt
+A\lVert Bg_\omega\rVert\lVert b\rVert$; $\lVert GB\rVert\le\sqrt{d'}+\sqrt\neff+\sqrt{2x}$
+(Lemma~\ref{lem:edge}) and $\lVert Bg_\omega\rVert\le\sqrt\neff+\sqrt{2x}$
+(Gaussian concentration, $\E\lVert Bg_\omega\rVert\le\sqrt\neff$), each with
+probability at least $1-e^{-x}$. \emph{Lower side:} let
+$N=d'B^2+Abb^\top=\E M^\top M$ and $y$ a unit eigenvector of $N$ for
+$\lambda^\star$. Then $T\ge y^\top M^\top My=\lVert GBy\rVert^2+2\sqrt
+A\,(y^\top Bg_\omega)(b^\top y)+A(b^\top y)^2$. Here $\lVert GBy\rVert^2$ is
+$\lVert By\rVert^2$ times a chi-square variable with $d'$ degrees of freedom,
+so $\lVert GBy\rVert^2\ge d'\lVert By\rVert^2-2\sqrt{d'x}$ with probability at
+least $1-e^{-x}$ \cite{laurent2000adaptive}, using $\lVert By\rVert\le1$;
+$y^\top Bg_\omega$ is normal with variance $\lVert By\rVert^2\le1$, so the
+cross term is at least $-2\sqrt{2x}\sqrt A\lVert b\rVert$ with probability at
+least $1-e^{-x}$. Summing, $T\ge y^\top Ny-2\sqrt{d'x}-2\sqrt{2x}\sqrt
+A\lVert b\rVert$, and $y^\top Ny=\lambda^\star$. A union bound over the four
+events gives the probability. \emph{Secular equation:} $N$ is diagonal plus
+a positive rank-one term; its eigenvalues above $d'$, the largest diagonal
+entry, are the roots there of \eqref{eq:secular}
+\cite{golub1973modified,bunch1978rankone}, whose right side decreases
+from $+\infty$ to $0$ on $(d',\infty)$, which gives the test for
+$\lambda^\star\ge\theta$. Weyl's inequality gives
+$\lambda^\star\le d'+A\lVert b\rVert^2$, with equality only if a common unit
+vector attains both $\lambda_{\max}(d'B^2)$, which forces $\pm e_0$ when
+$f<1$, and $\lVert b\rVert^2$, which forces $b\propto e_0$. Finally,
+$s_{r+1}^2=\min_{\dim W=r}\max_{u\perp W}u^\top X_tX_t^\top u\le\sigma^2T$ by the
+Courant--Fischer theorem with $W$ the counted span.
 \end{proof}
 
-\begin{corollary}\label{cor:abs}
-(i) Soft-threshold trackers absorb every stopped target, small ones
-included, in a time linear in its contrast and inversely proportional to
-the leverage $h\approx r(1-f)$: faster forgetting and a background with
-more counted components absorb faster.
-(ii) Retention is a design parameter only for operators with zero
-innovation (imputation, masks); every leaking operator has a finite,
-predictable retention. (iii) Without the noise term $d$ in \eqref{eq:cross}
-and without mechanism (a), the law reduces to the accumulated-leak rule
-$\sum_kf^k|\Omega|\iota^2\ge\tau/\hat\sigma^2$, which predicts that small
-targets are never absorbed under soft cleaning.
+Three consequences shape the tests. First, the accumulated-leak rule of
+our earlier version, $d+A\lVert b\rVert^2\ge\tau/\hat\sigma^2$, is the Weyl
+bound on the central term $\lambda^\star$: it is exact only when the whole
+leak sits in the newest column and otherwise predicts crossings early. The
+secular test replaces its numerator by the same leak and its common
+denominator by $\tau/\hat\sigma^2-d'f^j$, which discounts old innovations.
+Second, the bracket is wide when the window is exact (its two noise terms
+differ by $2\sqrt{d'\neff}+\neff$) and is a statement about $T$; it bounds
+$s_{r+1}^2$ from above exactly, and from below only up to the coupling
+between the counted and uncounted blocks, which we do not quantify. Third,
+Theorem~\ref{thm:law} does not say that a counted component absorbs the
+target at once; we assume it, $D^\star\approx\min(\Dlev,\Drank)$ with
+$\Drank$ the first frame at which $\sigma^2T$ exceeds $\tau$, and test it.
+
+\begin{remark}[Masked rows]\label{rem:rows}
+Under Lemma~\ref{lem:rls}, pixels imputed by the current fit have zero
+innovation: they are never absorbed, for any stop duration, and their
+loadings are frozen. Changes of the scores (global illumination, drift of
+the coefficients) are still followed, whereas a change of the pixels' own
+loadings accumulates as a bias, linearly in time for linear drift; after
+release the bias is unlearned with the raw dynamics of
+Theorem~\ref{thm:law}(a). Target pixels outside the mask follow
+Theorem~\ref{thm:law}(a) with their own innovation, because the recursion is
+per pixel.
+\end{remark}
+
+\subsection{The estimator family}
+
+Theorem~\ref{thm:law}(a) depends on the estimator only through the gain by
+which the fit at a pixel follows that pixel's innovation.
+
+\begin{corollary}[Estimator family]\label{cor:family}
+(i)~\emph{Exponentially weighted recursive least squares} (the forgetting
+incremental SVD under (A1)--(A2), PAST, PETRELS): $g_t=h_t$,
+$\E h_t\approx r(1-f)$, and with soft cleaning
+$\Dlev\approx(\gamma-\kdet)/(\kappa r(1-f))$, linear in the contrast,
+inversely proportional to the counted rank and to $1-f$, and independent of
+$|\Omega|$ and of the onset time.
+(ii)~\emph{OR-PCA} \cite{feng2013orpca}: its basis solves
+$L(A_t+\epsilon I)=B_t$, $\epsilon$ a small ridge, with the accumulated statistics
+$A_t=\sum_{i\le t}v_iv_i^\top$, $B_t=\sum_{i\le t}(x_i-s_i)v_i^\top$, i.e.\
+recursive least squares without forgetting and with a ridge, and its sparse
+part soft-thresholds the residual at $\lambda_2$, which is also its
+foreground threshold ($\kappa=\kdet=\lambda_2/\sigma$). Its gain is
+$g_t=v_t^\top(A_t+\epsilon I)^{-1}v_t\approx r/t$ for stationary scores, so
+$\Dlev\approx t_0\big(e^{(\gamma-\kappa)/(\kappa r)}-1\big)$: proportional to
+the time at which the target stops.
+(iii)~\emph{GROUSE and GRASTA} \cite{balzano2010grouse,he2012grasta}: to
+first order in the step $\eta$, a geodesic step moves the loading row of
+pixel $p$ by $\eta\,\iota_pw^\top$ ($w$ the weights of the current frame),
+so $g_t\approx\eta\lVert w_t\rVert^2$; with a constant step, $\Dlev$ does not
+depend on $t_0$.
 \end{corollary}
 
-\subsection{Verification on the implemented estimator}
+\begin{proof}
+(i) is Theorem~\ref{thm:law}(a) with Remark~\ref{rem:assump}. (ii) The
+normal equations of $\min_L\sum_i\lVert x_i-s_i-Lv_i\rVert^2+\epsilon\lVert
+L\rVert_F^2$ are $L(A_t+\epsilon I)=B_t$; row by row this is the recursion of
+Lemma~\ref{lem:rls} with $f=1$, $R_t=A_t+\epsilon I$, and the learned value
+$x-s$ is the fit plus the residual clipped at $\lambda_2$. For stationary
+scores $A_t\approx t\,\E vv^\top$, so $\E g_t\approx r/t$, and
+$\sum_{i=1}^{D}r/(t_0+i)\approx r\ln((t_0+D)/t_0)$; the time-varying form of
+(a) gives $\Dlev$. (iii) The GROUSE step is
+$U\leftarrow U+\big((\cos\sigma\eta-1)\,p/\lVert p\rVert+\sin\sigma\eta\;
+\iota/\lVert\iota\rVert\big)w^\top/\lVert w\rVert$ with $p=Uw$ and
+$\sigma=\lVert\iota\rVert\lVert p\rVert$ \cite{balzano2010grouse}; to first
+order in $\eta$ it is $U\leftarrow U+\eta\,\iota w^\top$, since $\lVert
+p\rVert=\lVert w\rVert$; the fit $U_{p,:}w$ then moves by
+$\eta\lVert w\rVert^2\iota_p$.
+\end{proof}
+
+Two members fall outside. Incremental PCP \cite{rodriguez2016incpcp} keeps
+a sliding window of $n_w$ frames; by analogy with $f=1-1/n_w$ its gain should
+be near $r/n_w$, a heuristic we neither derive nor test. NORST
+\cite{narayanamurthy2018norst} removes detected outliers before it
+re-estimates the subspace in periodic batches, so its absorption is governed
+by its detection and update schedule, not by a gain. In OR-PCA the
+approximations are real: the authors' code makes one block-coordinate sweep
+per frame and clips each column of $L$ to unit norm, so (ii) is a
+prediction rather than a property of the code. Table~\ref{tab:family}
+summarises the family and the status of each row.
+
+\begin{table}[t]
+\centering
+\caption{The estimator family under the generic gain of
+Corollary~\ref{cor:family} (soft cleaning).}\label{tab:family}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.2\textwidth}lll>{\raggedright\arraybackslash}p{0.27\textwidth}@{}}
+\toprule
+Estimator & Gain $g_t$ & $\Dlev$ & Onset $t_0$ & Status \\
+\midrule
+Forgetting iSVD, PAST, PETRELS & $h_t\approx r(1-f)$ & $\frac{\gamma-\kdet}{\kappa r(1-f)}$ & no effect & proved under (A1)--(A2); tested, Sec.~\ref{sec:e1} \\
+OR-PCA & $\approx r/t$ & $t_0\big(e^{\frac{\gamma-\kappa}{\kappa r}}-1\big)$ & grows & derived; direction confirmed, magnitude not (Sec.~\ref{sec:e10}) \\
+GROUSE, GRASTA & $\approx\eta\lVert w\rVert^2$ & $\frac{\gamma-\kdet}{\kappa\eta\lVert w\rVert^2}$ & no effect & first order; confirmed for GRASTA (Sec.~\ref{sec:e10}) \\
+Incremental PCP & $\approx r/n_w$ & -- & -- & heuristic, not tested \\
+NORST & -- & -- & -- & outside the law \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Masked pixels}\label{sec:masks}
+
+A tracker supplies a mask $M$ of pixels that must not be learned
+(Section~\ref{sec:loop}). Let $U$ be orthonormal (the counted basis),
+$\rho_1,\dots,\rho_r$ the eigenvalues of $U_M^\top U_M$, $\rho=\max_i\rho_i<1$,
+$\mu=(d/r)\max_p\lVert U_{p,:}\rVert^2$ the coherence of $U$, and let the frame
+be $x=Ua+\varphi+n$ with noise of variance $\sigma^2$ per entry and a target
+$\varphi$ supported on $\Omega$.
+
+\begin{proposition}[Masked fit]\label{prop:mask}
+The masked least-squares coefficients
+$\hat a=\arg\min_b\lVert x_{M^c}-U_{M^c}b\rVert$ are
+$\hat a=G^{-1}U_{M^c}^\top x_{M^c}$ with $G=I-U_M^\top U_M$, and
+\begin{enumerate}
+\item $\hat a-a=G^{-1}U_{M^c}^\top(n_{M^c}+\varphi_{\Omega\setminus M})$;
+\item $\E\lVert\hat a-a\rVert^2=\sigma^2\sum_i(1-\rho_i)^{-1}+\lVert G^{-1}U_{M^c}^\top\varphi_{\Omega\setminus M}\rVert^2$;
+\item $\lVert\hat a-a\rVert\le(\lVert U_{M^c}^\top n_{M^c}\rVert+\lVert U_{M^c}^\top\varphi_{\Omega\setminus M}\rVert)/(1-\rho)$;
+\item $\rho\le\lVert U_M\rVert_F^2\le|M|\mu r/d$, so the noise term of item~2
+  is at most $\sigma^2r/(1-|M|\mu r/d)$, less than twice its unmasked value
+  $\sigma^2r$ while $|M|<d/(2\mu r)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+$U^\top U=U_M^\top U_M+U_{M^c}^\top U_{M^c}=I$ gives $G$, whose eigenvalues
+are $1-\rho_i>0$. Substituting $x_{M^c}$ gives (1). The noise term has
+covariance $\sigma^2G^{-1}U_{M^c}^\top U_{M^c}G^{-1}=\sigma^2G^{-1}$, of
+trace $\sigma^2\sum_i(1-\rho_i)^{-1}$, and the cross term with the
+deterministic leakage has zero mean, which gives (2). (3) follows from
+$\lVert G^{-1}\rVert_2=(1-\rho)^{-1}$. For (4),
+$\rho\le\mathrm{tr}(U_M^\top U_M)=\sum_{p\in M}\lVert U_{p,:}\rVert^2\le|M|\mu
+r/d$, and $\sum_i(1-\rho_i)^{-1}\le r/(1-\rho)$.
+\end{proof}
+
+Item~2 is the covariance of ordinary least squares with the masked design;
+we state it because item~4 turns it into a design rule: a mask costs what
+its rows carry of the background, not how many rows it has, and a mask
+smaller than $d/(2\mu r)$ pixels at most doubles the coefficient noise.
+Leakage of the target outside the mask costs far more. A Monte Carlo check on
+a smooth image basis agrees with item~2 within Monte Carlo error over
+\PsixTrials{} trials (probe P06).
+
+\section{Design rules for feedback}\label{sec:loop}
+
+The tracker protects the boxes of its confirmed tracks (enlarged by 20\,\%).
+Protecting a real stopped object prevents absorption
+(Remark~\ref{rem:rows}); protecting a \emph{model error}---a ghost of an
+object that left, an illumination change, flickering clutter---keeps the
+error alive, because the model is prevented from learning the truth. An
+unverified track is protected until an expiry statistic reaches the horizon
+$T_p$; release then takes $\Trel$ frames and learning $\Draw$.
+
+\subsection{What residuals cannot tell}
+
+Call an operator \emph{residual-driven} if its decisions on $\Omega$
+(foreground or not; learn, impute or protect) depend on the data only
+through the model's residuals, possibly with internal randomness. Every
+operator built from the residuals alone---cleaning rules, release clocks,
+trackers fed by the detections, and their combinations---is residual-driven;
+a detector that looks at the image is not.
+
+\begin{proposition}[What residuals cannot tell]\label{prop:resid}
+(i)~\emph{Retention--adaptation equivalence.} Let scenario S be a target that
+stops on $\Omega$ at $t_0$, and scenario C a permanent change of the
+background on $\Omega$ at $t_0$ that produces the same residuals. For every
+residual-driven operator and every age $a\ge0$, the probability that a pixel
+of $\Omega$ is reported as foreground at $t_0+a$ is the same in S and C: the
+recall of the stopped target at age $a$ equals the false-alarm rate on the
+changed background at age $a$.
+
+(ii)~\emph{Stopping reduction.} Let a target stop at $t_0$ for a random time
+$D$ and let the law of the frames up to $t_0+s$ on the event $\{D>s\}$ not
+depend on $D$. For every causal policy that protects the target from $t_0$
+until it ends protection, there is a random time $\Sigma\ge0$, independent of
+$D$, such that the target is protected for $\min(D,\Sigma)$ and unprotected
+for $(D-\Sigma)_+$: the policy is a deterministic horizon chosen at random,
+independently of $D$.
+\end{proposition}
+
+\begin{proof}
+(i) The operator's decision is a measurable function of the residuals and of
+its internal randomness, whose joint law is the same in S and C. (ii) Build,
+on one probability space, a stream $F^\infty$ in which the target never
+leaves, the operator's internal randomness, and $D$, independent of both;
+the frames of the real stream coincide with $F^\infty$ before $t_0+D$. Let
+$\Sigma$ be the elapsed time at which the policy, run on $F^\infty$, ends
+protection. A causal policy's decisions before $t_0+D$ are the same on both
+streams, so protection ends at $\Sigma$ if $\Sigma<D$, and lasts until the
+target leaves otherwise; $\Sigma$ is a function of $F^\infty$ and the
+internal randomness, hence independent of $D$.
+\end{proof}
+
+Item~(i) says that retention is not free: a residual-driven loop that keeps
+stopped targets for a time $a$ also keeps unlearned background changes for
+the same time. Only information from outside the residuals, such as the
+appearance of the region, separates the two scenarios; this is what
+semantic background subtraction \cite{braham2017semantic} and our verifier
+supply. Item~(ii) corrects the claim of our earlier version that such
+policies depend on the frames only through the elapsed time: they may depend
+on the frames in any way, but that dependence acts as randomisation
+independent of $D$.
+
+\begin{remark}[Quantile horizon]\label{rem:horizon}
+Let object stops of duration $D\sim F_D$ occur at rate $n_o$ and model errors
+at rate $n_e$, at a cost $\Cabs$ per unit time an object is not protected and
+$\Cerr$ per unit time an error is protected, and let the frames of errors
+and of stops not differ in law for the policy (no verifier). Then a horizon
+$T$ with a non-resettable clock costs
+$J(T)=\Cabs n_o\E(D-T)_++\Cerr n_eT$, convex in $T$ and minimised at
+\begin{equation}\label{eq:hor}
+\tcbhighmath{T^\star=F_D^{-1}(1-q),\qquad q=\frac{\Cerr n_e}{\Cabs n_o}\quad(T^\star=0\text{ if }q\ge1),}
+\end{equation}
+the critical fractile of the newsvendor problem \cite{arrow1951optimal}. By
+Proposition~\ref{prop:resid}(ii), every causal policy costs an average of
+$J(T)$ over a random $T$, hence at least $J(T^\star)$. For errors whose
+source lasts $E\sim F_E$, the optimum solves $P(D>T)/P(E>T)=q$.
+\end{remark}
+
+In simulation with log-normal and bimodal (traffic light and parking) stop
+laws, the empirical minimiser of $J$ equals the quantile in
+\PsevenQuantAgree{} of \PsevenQuantCases{} cases to the resolution of the
+search grid (0.5\,s).
+
+\subsection{Persistence of a protected error}
+
+\begin{proposition}[Persistence]\label{prop:pers}
+Let a model-error region be protected from time 0 and never travel. Let
+looks of a verifier confirm an error with probability $\beta$ and miss a
+stopped object with probability $\alpha$, independently across looks.
+\begin{enumerate}
+\item \emph{Non-resettable clock.} If the expiry statistic grows at unit
+  rate, the error persists at most $T_p+\Trel+\Draw$.
+\item \emph{Resettable clock.} If the statistic restarts at the events of a
+  Poisson process of rate $\lambda$, the expected protection time is
+  \begin{equation}\label{eq:pers}
+  \tcbhighmath{\Pers(T_p)=\frac{e^{\lambda T_p}-1}{\lambda}.}
+  \end{equation}
+\item \emph{Verify once.} If a track is verified for life by its first
+  confirmation and rejected after $k_r$ looks without one, an error is
+  locked in---protected for the life of its track---with probability
+  $1-(1-\beta)^{k_r}$, and a stopped object is protected from its first
+  confirmation, which comes with probability $1-\alpha^{k_r}$.
+\item \emph{Re-verify with revocation.} If a confirmed track loses its
+  verification after $k$ consecutive misses, a confirmed error keeps it for
+  an expected $((1-\beta)^{-k}-1)/\beta$ further looks, and a confirmed
+  object for an expected $(\alpha^{-k}-1)/(1-\alpha)$.
+\item \emph{Correlated looks.} If the confirmation probability $\beta_R$ of
+  a region is itself random, the expectation in item~4 is
+  $\E\big[((1-\beta_R)^{-k}-1)/\beta_R\big]$, dominated by regions whose
+  $\beta_R$ is near one.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) is immediate. (2) is the mean waiting time for a gap of length $T_p$ in a
+Poisson stream \cite{adams1936road,tanner1951delay}: conditioning on the
+first event time $X\sim\mathrm{Exp}(\lambda)$, the mean $\Pers$ satisfies
+$\Pers=T_pP(X\ge T_p)+\E[(X+\Pers)\mathbf 1\{X<T_p\}]$, whence
+$\Pers e^{-\lambda T_p}=\lambda^{-1}(1-e^{-\lambda T_p})$. (3) counts
+independent looks. (4) For Bernoulli trials that fail with probability $q$,
+the expected number $E_k$ of trials until $k$ consecutive failures satisfies
+$E_k=(E_{k-1}+1)/q$, $E_0=0$, so $E_k=(q^{-k}-1)/(1-q)$; set $q=1-\beta$ for
+an error and $q=\alpha$ for an object. (5) conditions on $\beta_R$.
+\end{proof}
+
+A stillness clock driven by the tracker's speed estimate is resettable: the
+centroid of a ghost jitters, and every jitter that exceeds the speed
+threshold restarts it. On CDnet \emph{parking}, with such a clock, a track
+on a region that the ground truth marks as static (\PthreeStaticLo{} to
+\PthreeStaticHi{} of its box) stayed protected for at least \PthreeAge\,s
+against a horizon of 15\,s, its stillness never exceeding \PthreeStillMax\,s.
+Item~2 explains this: the clock kept restarting before it reached the
+horizon, and already for Poisson restarts at one per 5\,s the expected
+protection is $(e^{3}-1)\cdot5\approx95$\,s. Measuring stillness by
+displacement from an anchor (the centre must leave a radius of one body size
+to restart the clock) makes the clock non-resettable by jitter and moves the
+loop into item~1. Fig.~\ref{fig:pers} compares the two regimes with
+simulation (\PsevenLamTwoMeas\,s measured vs.\ \PsevenLamTwoPred\,s predicted
+at $\lambda=0.2$/s, $T_p=15$\,s).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.6\textwidth]{../figures/fig_persistence.pdf}
+\caption{Expected protection of a model error vs.\ the horizon:
+resettable clocks (Proposition~\ref{prop:pers}, item 2) against a
+non-resettable one (item 1); dots: simulation at 30 frames per second.}
+\label{fig:pers}
+\end{figure}
+
+\subsection{Verification as implemented}\label{sec:verify}
+
+The verifier is a pretrained detector (YOLOv10s \cite{wang2024yolov10}
+trained on COCO \cite{lin2014coco}, run from its ONNX export on one CPU core)
+under a token-bucket budget: each frame grants half of the frame period, and
+looks are chosen greedily by priority per millisecond, a first look at a new
+track having the highest priority, ahead of refreshes of confirmed tracks
+(every 4\,s) and full-frame sweeps. The frozen policy V2 verifies once
+(item~3 of Proposition~\ref{prop:pers}, $k_r=2$): a track is verified for
+life by its first confirmation, by a look or by a sweep detection that
+matches it; a track looked at without a confirmation loses protection at
+once and is dropped as clutter after two such looks; a refresh that finds
+nothing does not revoke a verification. Item~3 thus predicts the failure
+mode of V2: every false confirmation becomes a permanent protected error.
+The variant V5 (Section~\ref{sec:experiments}) revokes a verification after
+$k=2$ consecutive empty looks (item~4). Only tracks not yet looked at are
+subject to $T_p$; in our CDnet runs every confirmed track was looked at long
+before the horizon (the longest still time of a confirmed track not yet
+looked at was \VerifyStillMax\,s over the six IOM videos), so with the
+verifier $T_p$ never bound.
+
+\subsection{The per-frame algorithm}
+
+Algorithm~\ref{alg:frame} summarises one frame of the system; all steps
+except the verifier cost $O(dr^2)$.
+
+\begin{algorithm}[t]
+\caption{One frame of the tracker-guided background model.}\label{alg:frame}
+\begin{algorithmic}[1]
+\State $M\gets$ boxes of confirmed tracks that are verified, or unverified with stillness below $T_p$
+\State fit scores $v$ on the pixels outside $M$ (robust masked least squares)
+\State residual $e\gets x-U_rv$; detect $|e|>\kdet\,\hat s$ with per-pixel scale $\hat s$; majority filter
+\State screen detections for ghosts, illumination changes and scene changes
+\State schedule verifier looks within the token-bucket budget; update verdicts
+\State update the Kalman tracker (two-stage association, track life cycle, anchor stillness)
+\State cleaned column: impute outliers (with a one-cell halo) and $M$ by the fit; learn stale unprotected outliers raw
+\State incremental SVD update with forgetting $f$; re-orthonormalise every 64 updates
+\end{algorithmic}
+\end{algorithm}
+
+\section{Tests of the law}\label{sec:tests}
+
+\subsection{The implemented estimator}\label{sec:e1}
 
 We generated synthetic scenes ($120\times160$ grid, a smooth mean image plus
 two slowly varying patterns, i.i.d.\ Gaussian noise) with one square target
 of constant contrast that stops at $t_0$, and ran the implemented estimator
 (float32, truncated incremental SVD with $k=6$, the rank rule above, robust
-projection) under soft cleaning and under imputation with a 30-frame
-release. For each run, a clean pass with the same noise realisation
-supplied the scores, leverages and onset state from which
-Proposition~\ref{prop:abs} was evaluated. Over \EoneRuns{} runs (10 seeds;
+projection) under soft cleaning ($\kappa=2.5<\kdet=3.89$) and under
+imputation with a 30-frame release. For each run, a clean pass with the same
+noise realisation supplied the scores, leverages and onset state from which
+Theorem~\ref{thm:law} was evaluated. Over \EoneRuns{} runs (10 seeds;
 $f\in\{0.90,0.95,0.97,0.99\}$; sides 2 to 32 cells; contrast 5, 10, 20;
 three levels of background activity), Table~\ref{tab:e1} and
 Fig.~\ref{fig:abs} report the \EoneHead{} runs with contrast at least
-$10\sigma$ (contrast $5\sigma$ lies close to the detection threshold
-$\kdet=3.89$). The median error is \EoneMedAbs{} frames, the median relative
-error \EoneRel{} (95\,\% bootstrap CI [\EoneRelLo, \EoneRelHi]); the crossing
-time is predicted with median error \EoneCrossMed{} frames (IQR
-$[\EoneCrossLo,\EoneCrossHi]$; \EoneCrossN{} runs). Where no crossing occurred
-(\EoneLevN{} runs), the leverage law over-predicts slightly: the median ratio
-of predicted to measured time is \EoneLevSoft{} for soft cleaning and
-\EoneLevRelease{} with release. The accumulated-leak rule declares
-\EoneNever{} of the runs never absorbed and has a median relative error of
-\EoneRelPropOne{} on the others. Replacing the truncated incremental SVD by
-an exact SVD of the weighted window changes the absorption time by
-\PtwoMeanAbs{} frames on average (maximum \PtwoMax; \PtwoPairs{} paired
-runs), so the analysis of the exact weighted subspace carries over to the
-implementation.
+$10\sigma$ (contrast $5\sigma$ lies close to $\kdet$). Relative errors are
+taken over the learning time, i.e.\ after the release delay.
+
+\paragraph{Pathwise predictions}
+With the realised leverages of the clean pass and the crossing rule of our
+earlier version---the Weyl bound $d+A\lVert b\rVert^2$ of
+Theorem~\ref{thm:law}(b)---the median error is \EoneMedAbs{} frames and the
+median relative error \EoneRel{} (95\,\% bootstrap CI
+[\EoneRelLo, \EoneRelHi]); \EoneWithinTwoPct\,\% of the runs are predicted
+within a factor of two. The tail is real: the 90th percentile of the
+relative error is \EonePninety{} overall, \EoneSoftPninety{} with soft
+cleaning and \EoneReleasePninety{} with release, and \EoneOffTwoPct\,\% of
+the runs are off by more than a factor of two. The accumulated-leak rule
+without the noise term and the ramp declares \EoneNever{} of the runs never
+absorbed. Replacing the crossing rule by the secular test of
+Theorem~\ref{thm:law}(b) removes the early bias of the predicted crossing
+time (median error \EoneSecCrossMed{} frames, interquartile range
+$[\EoneSecCrossLo,\EoneSecCrossHi]$, against $[\EoneCrossLo,\EoneCrossHi]$ for
+the Weyl bound) but leaves the absorption time as accurate as before
+(\EoneSecWithinTwoPct\,\% within a factor of two, 90th percentile
+\EoneSecPninety). The bracket \eqref{eq:bracket}, evaluated at
+$x=\ln60$, where both sides hold at each time with probability at least
+$1-4/60$ in the idealised model, contains the measured crossing time, or
+correctly excludes a crossing, in \EoneBracketPct\,\% of the runs. The
+estimator is not the idealised model: it is truncated, it counts a new
+component only at its next update, its scores see the target, and its
+counted rank also changes for reasons unrelated to the leak; we did not
+separate these causes. Replacing the truncated incremental SVD by an exact
+SVD of the weighted window changes the absorption time by \PtwoMeanAbs{}
+frames on average (maximum \PtwoMax; \PtwoPairs{} paired runs).
+
+\paragraph{A refinement that failed}
+Before scoring, we derived a refinement for crossings at which the new
+component is only partly aligned with the target: the residual is then
+multiplied by $1-\cos^2\theta$, with $\cos^2\theta$ computed from the
+eigenvector of the secular equation. It makes the predictions worse
+(\EoneCapWithinTwoPct\,\% within a factor of two, 90th percentile
+\EoneCapPninety) and does not explain the cluster of release runs in which
+the crossing is predicted on time but absorption comes 30 to 40 frames
+later (side 14, $f=0.90$, contrast $10\sigma$: \EoneClusterWithinTwoPct\,\%
+of \EoneClusterN{} runs within a factor of two without the refinement,
+\EoneClusterCapWithinTwoPct\,\% with it). The cluster remains unexplained.
+
+\paragraph{A-priori predictions}
+Using only the background before onset---the scalar ramp with
+$\bar h=r_0(1-f)$, $r_0$ the counted rank at onset, or with the mean leverage
+of the $\neff$ frames before onset, and the secular test on the innovations
+of that ramp---the median relative error rises to \EonePriorRRel{} and
+\EonePriorHRel{}, with \EonePriorRWithinTwoPct\,\% and
+\EonePriorHWithinTwoPct\,\% of the runs within a factor of two. On the
+soft-cleaning runs absorbed by the ramp, the measured time has Spearman
+correlation \EoneSpearman{} ($n=\EoneSpearmanN$) with
+$(\gamma-\kdet)/(\kappa\bar h)$, the a-priori form of
+Corollary~\ref{cor:family}(i).
 
 \begin{table}[t]
 \centering
-\caption{Synthetic: accuracy of Proposition~\ref{prop:abs} on the
-implemented estimator (contrast ${\ge}10\sigma$; errors in frames; relative
-errors after the start of learning).}\label{tab:e1}
+\caption{Synthetic: accuracy of Theorem~\ref{thm:law} on the implemented
+estimator (contrast ${\ge}10\sigma$; errors in frames; relative errors over
+the learning time; ${\le}\times2$: predicted and measured within a factor of
+two; p90: 90th percentile of the relative error).}\label{tab:e1}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
 \input{../generated/tab_e1.tex}
 \end{table}
 
@@ -424,9 +955,10 @@ errors after the start of learning).}\label{tab:e1}
 \centering
 \includegraphics[width=0.75\textwidth]{../figures/fig_absorption.pdf}
 \caption{Synthetic: predicted vs.\ measured absorption time (frames after
-the start of learning, plus one; log scale). Left: Proposition~\ref{prop:abs};
-right: the accumulated-leak rule, crosses marking runs it declares never
-absorbed. Blue: soft cleaning; orange: imputation with release.}
+the start of learning, plus one; log scale). Left: Theorem~\ref{thm:law}
+with the Weyl-bound crossing; right: the accumulated-leak rule, crosses
+marking runs it declares never absorbed. Blue: soft cleaning; orange:
+imputation with release.}
 \label{fig:abs}
 \end{figure}
 
@@ -434,9 +966,9 @@ Fig.~\ref{fig:mech} shows one run of each mechanism. A small target
 ($|\Omega|=\TraceSmallArea$) leaves the counted rank unchanged and is
 absorbed by the ramp: its residual contrast falls below $\kdet$ at frame
 \TraceSmallMeas, and the ramp predicted from the clean background crosses
-at frame \TraceSmallPred, the over-prediction noted above. A large target
-($|\Omega|=\TraceLargeArea$) is counted as a new component at the predicted
-crossing (frame \TraceLargeCross) and absorbed at once.
+at frame \TraceSmallPred. A large target ($|\Omega|=\TraceLargeArea$) is
+counted as a new component at the predicted crossing (frame
+\TraceLargeCross) and absorbed at once.
 
 \begin{figure}[t]
 \centering
@@ -449,223 +981,93 @@ target.}
 \label{fig:mech}
 \end{figure}
 
-\section{Accuracy under tracker masks}\label{sec:masks}
+\subsection{Across estimators}\label{sec:e10}
 
-A tracker supplies a mask $M$ of pixels that must not be learned
-(Section~\ref{sec:loop}). Let $U$ be orthonormal (the counted basis),
-$\rho_1,\dots,\rho_r$ the eigenvalues of $U_M^\top U_M$, $\rho=\max_i\rho_i<1$,
-and let the frame be $x=Ua+\varphi+n$ with noise of variance $\sigma^2$ per
-entry and a target $\varphi$ supported on $\Omega$.
+Corollary~\ref{cor:family} predicts a difference that does not depend on
+calibration: OR-PCA's absorption time grows with the time at which the
+target stops, GRASTA's does not. We ported the synthetic generator to MATLAB
+and ran the authors' code (the LRSLibrary copies used for our baselines,
+Section~\ref{sec:experiments}): OR-PCA with basis size 10,
+$\lambda_1=1/\sqrt d$, $\lambda_2=0.08$, no forgetting; GRASTA with rank 5,
+trained on the first 100 frames, then a constant step of $10^{-2}$. One
+$8\times8$ target of contrast $30\sigma$, above both methods' foreground
+thresholds, stops at $t_0\in\{200,400,800\}$; \EtenSeeds{} seeds, the same
+scene stream for every $t_0$ of a seed. A target counts as absorbed once the
+median residual on its support stays below the method's own threshold for
+5 frames. The acceptance ranges were declared before the runs: median ratios
+$D(400)/D(200)$ and $D(800)/D(400)$ in $[1.6,2.4]$ for OR-PCA and in
+$[0.8,1.25]$ for GRASTA.
 
-\begin{proposition}[Masked coefficients]\label{prop:mask}
-The masked least-squares coefficients
-$\hat a=\arg\min_b\lVert x_{M^c}-U_{M^c}b\rVert$ are
-$\hat a=G^{-1}U_{M^c}^\top x_{M^c}$ with $G=I-U_M^\top U_M$, and
-\begin{enumerate}
-\item $\hat a-a=G^{-1}U_{M^c}^\top(n_{M^c}+\varphi_{\Omega\setminus M})$;
-\item $\E\lVert\hat a-a\rVert^2=\sigma^2\sum_i(1-\rho_i)^{-1}+\lVert G^{-1}U_{M^c}^\top\varphi_{\Omega\setminus M}\rVert^2$;
-\item $\lVert\hat a-a\rVert\le(\lVert U_{M^c}^\top n_{M^c}\rVert+\lVert U_{M^c}^\top\varphi_{\Omega\setminus M}\rVert)/(1-\rho)$;
-\item $\lVert U_M(\hat a-a)\rVert\le\sqrt\rho\,\lVert\hat a-a\rVert$;
-\item $G$ costs $O(|M|r^2)$ and the rest $O(dr)$.
-\end{enumerate}
-\end{proposition}
-
-\begin{proof}
-$U^\top U=U_M^\top U_M+U_{M^c}^\top U_{M^c}=I$ gives $G$, whose eigenvalues
-are $1-\rho_i>0$. Substituting $x_{M^c}$ gives (1). The noise term has
-covariance
-\begin{equation*}
-\sigma^2G^{-1}U_{M^c}^\top U_{M^c}G^{-1}=\sigma^2G^{-1},
-\end{equation*}
-of trace $\sigma^2\sum_i(1-\rho_i)^{-1}$, and the cross term with the
-deterministic leakage has zero mean, which gives (2). (3) follows from
-$\lVert G^{-1}\rVert_2=(1-\rho)^{-1}$ and (4) from $\lVert U_M\rVert_2=\sqrt\rho$.
-\end{proof}
-
-Masking costs what the masked rows carry of the background, not how many
-rows there are; leakage of the target outside the mask costs far more.
-Table~\ref{tab:mask} confirms item~2 by Monte Carlo on a smooth image basis
-($60\times80$, $r=4$, 4000 trials per case): measured and predicted errors
-agree within Monte Carlo error, the bound of item~3 held in all
-\PsixTrials{} trials, and its looseness grows from \PsixLooseLo{} to
-\PsixLooseHi{} as the mask covers more of the dominant structure; a band of
-leaked target pixels \PsixLeakPct\,\% of the mask's height raises the error
-by a factor of about \PsixLeakFactor.
-
-\begin{table}[t]
-\centering
-\caption{Idealised check of Proposition~\ref{prop:mask} (squared coefficient
-error in units of $\sigma^2$; mean $\pm$ standard error over 4000 trials).}
-\label{tab:mask}
-\input{../generated/tab_masked_precheck.tex}
-\end{table}
-
-\begin{proposition}[Masked rows]\label{prop:rows}
-Under the assumption of Lemma~\ref{lem:rls}, let the pixels of $M$ be imputed
-by the current fit. Then (1) their innovation is zero and they are never
-absorbed, for any stop duration; (2) their loadings are frozen: changes of
-the scores (global illumination, coefficient drift) are still followed,
-whereas a change of the pixels' own loadings accumulates as a bias that
-grows linearly in the duration for linear drift; (3) after release, the
-accumulated bias is unlearned with the raw-learning dynamics of
-Proposition~\ref{prop:abs}; (4) target pixels outside $M$ evolve by
-Proposition~\ref{prop:abs} with their own innovation.
-\end{proposition}
-
-\begin{proof}
-Substitute $c_{t,p}=w_{p,t-1}^\top z_t$ in Lemma~\ref{lem:rls}: the update
-term vanishes, which gives (1) and (2). After release the innovation is the
-residual, as in the raw case of Proposition~\ref{prop:abs}, which gives (3);
-(4) holds because the recursion is per pixel.
-\end{proof}
-
-\section{The closed loop}\label{sec:loop}
-
-\subsection{Protection and its failure mode}
-
-The tracker protects the boxes of its confirmed tracks (enlarged by 20\,\%).
-Protecting a real stopped object prevents absorption
-(Proposition~\ref{prop:rows}); protecting a \emph{model error}---a ghost of an
-object that left, an illumination change, flickering clutter---keeps the
-error alive, because the model is prevented from learning the truth. An
-unverified track is protected until an expiry statistic reaches the horizon
-$T_p$; release then takes $\Trel$ frames and learning $\Draw$.
-
-\begin{proposition}[Irreducible ambiguity]\label{prop:amb}
-Let two scenario classes coincide in law on the frames up to time $t$: an
-object stopped at $t_0$ that will leave after $t$, and one that will stay.
-Every causal protection policy takes the same decision at $t$ (in law) in
-both. If, given the elapsed stop time $s=t-t_0$, the frames carry no
-information on the remaining stop time, every causal protection policy is
-equivalent to a (possibly randomised) stopping rule on $s$.
-\end{proposition}
-
-\begin{proof}
-A causal decision is measurable with respect to the frames up to $t$, whose
-laws coincide in the two classes; under the conditional independence, the
-decision can depend on the frames only through $s$.
-\end{proof}
-
-\begin{proposition}[Persistence of a protected error]\label{prop:pers}
-Let a model-error region be protected from time 0 and never travel.
-\begin{enumerate}
-\item If the expiry statistic grows at unit rate while the region does not
-  travel (non-resettable), the error persists at most $T_p+\Trel+\Draw$.
-\item If the statistic restarts at the events of a Poisson process of rate
-  $\lambda$, the expected protection time is
-  \begin{equation}\label{eq:pers}
-  \tcbhighmath{m(T_p)=\frac{e^{\lambda T_p}-1}{\lambda}.}
-  \end{equation}
-\item If a verifier looks before each expiry, confirms an error with
-  probability $\beta$, and a confirmation renews protection for $T_p$, the
-  expected persistence is at most $T_p/(1-\beta)+\Trel+\Draw$, and the error
-  heals almost surely if $\beta<1$. A real object stopped for $D$ is
-  retained for $\min(D,T_p)$ without verification and, if verified before
-  each expiry, for $D$ with probability $(1-\alpha)^{\lceil D/T_p\rceil-1}$.
-\end{enumerate}
-\end{proposition}
-
-\begin{proof}
-(1) is immediate. (2) Let $m$ be the expected waiting time for the first gap
-of length $T_p$ between events. Conditioning on the first event time
-$X\sim\mathrm{Exp}(\lambda)$, $m=T_pP(X\ge T_p)+\E[(X+m)\mathbf 1\{X<T_p\}]$;
-solving gives $me^{-\lambda T_p}=\lambda^{-1}(1-e^{-\lambda T_p})$, i.e.\
-$m=(e^{\lambda T_p}-1)/\lambda$. (3) The number of protection periods is
-geometric with success probability $1-\beta$, hence finite almost surely
-if $\beta<1$; the retention statement counts the looks that must all
-succeed.
-\end{proof}
-
-A stillness clock driven by the tracker's speed estimate is resettable: the
-centroid of a ghost jitters, and every jitter that exceeds the speed
-threshold restarts it. On CDnet \emph{parking}, with such a clock, a track
-on a region that the ground truth marks as static (\PthreeStaticLo{} to
-\PthreeStaticHi{} of its box) stayed protected for at least \PthreeAge\,s
-against a horizon of 15\,s, its stillness never exceeding \PthreeStillMax\,s.
-Item~2 explains this: the clock kept restarting before it reached the
-horizon, and already for Poisson restarts at one per 5\,s the expected
-protection is $(e^{3}-1)\cdot5\approx95$\,s. Measuring stillness by displacement from an
-anchor (the centre must leave a radius of one body size to restart the
-clock) makes the clock non-resettable by jitter and moves the loop into
-item~1. Fig.~\ref{fig:pers} compares the two regimes with simulation
-(\PsevenLamTwoMeas\,s measured vs.\ \PsevenLamTwoPred\,s predicted at
-$\lambda=0.2$/s, $T_p=15$\,s).
+GRASTA meets its prediction: its absorption time does not depend on the
+onset time (ratios \EtenGrastaRatioA{} and \EtenGrastaRatioB{}; median
+\EtenGrastaMed{} frames). OR-PCA meets it in part (Fig.~\ref{fig:family}):
+its absorption time grows with the onset time, from a median of
+\EtenOrpcaMedLo{} frames at $t_0=200$ to \EtenOrpcaMedHi{} at $t_0=800$, and
+$D(800)/D(400)=\EtenOrpcaRatioB$ lies in the declared range, but
+$D(400)/D(200)=\EtenOrpcaRatioA$ does not; a straight-line fit gives
+$D\approx\EtenOrpcaIntercept+\EtenOrpcaSlope\,t_0$ frames, with an
+onset-independent part that Corollary~\ref{cor:family}(ii) lacks. In
+magnitude, the a-priori form of (ii) over-predicts OR-PCA's times by a factor
+of about \EtenAprioriFactor{}, and the pathwise form with the realised gain
+under-predicts them (median ratio \EtenPathFactor). We therefore state the
+family result in the weaker form the data support: the gain of OR-PCA decays
+as its statistics accumulate, so its absorption slows as the stream grows,
+roughly in proportion to the onset time once the onset time dominates; the
+gain of a constant-step Grassmannian method does not decay, and neither does
+its absorption time.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.6\textwidth]{../figures/fig_persistence.pdf}
-\caption{Expected protection of a model error vs.\ the horizon:
-resettable clocks (Proposition~\ref{prop:pers}, item 2) against a
-non-resettable one (item 1); dots: simulation at 30 frames per second.}
-\label{fig:pers}
+\includegraphics[width=0.62\textwidth]{../figures/fig_family.pdf}
+\caption{Synthetic, authors' code: absorption time against onset time for
+OR-PCA (blue; open circles: pathwise prediction with the realised gain;
+dashed: a-priori prediction) and GRASTA (orange). Points are seeds,
+spread horizontally for legibility.}
+\label{fig:family}
 \end{figure}
 
-\subsection{The optimal horizon}
+\subsection{Real video}\label{sec:e11}
 
-\begin{proposition}[Quantile horizon]\label{prop:hor}
-With $n_o$ object stops of duration $D\sim F_D$ and $n_e$ ghosts per unit
-time, cost $c_a$ per unit time a stopped object is not protected and $c_e$
-per unit time a ghost is kept by protection, a time-based policy with
-horizon $T$ and a non-resettable clock costs
-$J(T)=c_an_o\E(D-T)_++c_en_eT$. $J$ is convex and minimised at
-\begin{equation}\label{eq:hor}
-\tcbhighmath{T^\star=F_D^{-1}(1-q),\qquad q=\frac{c_en_e}{c_an_o}\quad(T^\star=0\text{ if }q\ge1).}
-\end{equation}
-For errors whose source lasts $E\sim F_E$, the optimum solves
-$P(D>T)/P(E>T)=q$.
-\end{proposition}
+We reran the frozen front end without feedback on the six IOM videos,
+logging the leverage of every frame and, for every run of ground-truth
+foreground at a pixel lasting at least 3\,s, its contrast $\gamma_p$ (the
+median of $|e|/\hat s$ over ages of 16 to 30 frames); the masks equal the
+archived ones. The front end imputes outliers and learns them raw after
+$\Trel=90$ frames, so Theorem~\ref{thm:law}(a) predicts that a pixel stays
+detected until the age $\Trel+\ln(\gamma_p/\kdet)/(-\ln(1-\bar h))$, with
+$\bar h$ the video's mean leverage (\EelevenHbarLo{} to \EelevenHbarHi; mean
+counted rank \EelevenRank): a median of \EelevenApMed\,s. Fig.~\ref{fig:e11}
+compares this predicted survival with the measured recall by age over the
+\EelevenUnits{} pixel-runs whose contrast exceeds $\kdet$
+(\EelevenBelow{} runs with lower contrast are excluded, as declared).
 
-\begin{proof}
-$\frac{d}{dT}\E(D-T)_+=-P(D>T)$ and $\frac{d}{dT}\E\min(E,T)=P(E>T)$; for
-ghosts $E=\infty$ and $J''(T)=c_an_of_D(T)\ge0$.
-\end{proof}
+The law gets the collapse after release right: at ages of 3--5\,s the
+measured recall is \EelevenThreeMeas{} and the predicted survival
+\EelevenThreePred. It does not get the time before release right: at
+1--3\,s the measured recall is \EelevenOneMeas{} where the law predicts that
+every pixel is still detected, and \EelevenEarlyPct\,\% of the runs are lost
+for at least 5 consecutive frames before release. Outlier flicker (a dip
+below the cleaning threshold restarts the release clock and lets the pixel
+be learned raw), the majority filter and changes of the scores (A2) can each
+cause such losses; we did not separate them, so the share is an upper bound
+on flicker. Beyond 5\,s a residual recall of \EelevenTailLo{} to
+\EelevenTailHi{} remains that the law does not predict. On real video the
+law thus describes when the front end gives up on a stopped pixel, not when
+it first loses it. On LASIESTA, never used in the design, both readings
+recur under a test declared before the runs (Section~\ref{sec:clean}):
+\LasEthreeMeas{} measured against \LasEthreePred{} predicted at 3--5\,s,
+and \LasEoneMeas{} against \LasEonePred{} at 1--3\,s.
 
-In simulation with log-normal and bimodal (traffic light and parking) stop
-laws, the empirical minimiser of $J$ equals the quantile in
-\PsevenQuantAgree{} of \PsevenQuantCases{} cases to the resolution of the
-search grid (0.5\,s).
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.6\textwidth]{../figures/fig_e11.pdf}
+\caption{CDnet IOM without feedback: measured recall of stopped pixels by
+age (pooled; grey: per video) and the survival predicted by
+Theorem~\ref{thm:law}(a) with release.}
+\label{fig:e11}
+\end{figure}
 
-\subsection{Verification}
-
-A semantic verifier changes the problem. We use a pretrained detector
-(YOLOv10s \cite{wang2024yolov10} trained on COCO \cite{lin2014coco}, run
-from its ONNX export on one CPU core) under the system's token-bucket
-budget: each frame grants half of the frame period, and looks are chosen
-greedily by priority per millisecond, a first look at a new track
-(``verify'') having the highest priority, ahead of periodic refreshes and
-full-frame sweeps. A track counts as verified once a detection has matched
-it, and as rejected once a look has found nothing while none has matched it
-(after two such looks it is dropped as clutter). Verified tracks stay
-protected while the track lives, rejected ones lose protection at once, and
-only tracks not yet looked at are subject to $T_p$. In our CDnet runs every
-confirmed track was looked at long before the horizon (over the six IOM
-videos, the longest still time of a confirmed track not yet looked at was
-\VerifyStillMax\,s), so the horizon never bound: policies that
-differed only in $T_p$ produced identical masks. With a verifier, the
-operative bound is item~3 of Proposition~\ref{prop:pers}; the quantile
-horizon is the rule for operation without a verifier or without the budget
-for one.
-
-\subsection{The per-frame algorithm}
-
-Algorithm~\ref{alg:frame} summarises one frame of the system; all steps
-except the verifier cost $O(dr^2)$.
-
-\begin{algorithm}[t]
-\caption{One frame of the tracker-guided background model.}\label{alg:frame}
-\begin{algorithmic}[1]
-\State $M\gets$ boxes of confirmed tracks that are verified, or unverified with stillness below $T_p$
-\State fit scores $v$ on the pixels outside $M$ (robust masked least squares)
-\State residual $e\gets x-U_rv$; detect $|e|>\kappa_{\mathrm{det}}\,\hat s$ with per-pixel scale $\hat s$; majority filter
-\State screen detections for ghosts, illumination changes and scene changes
-\State schedule verifier looks within the token-bucket budget; update verdicts
-\State update the Kalman tracker (two-stage association, track life cycle, anchor stillness)
-\State cleaned column: impute outliers (with a one-cell halo) and $M$ by the fit; learn stale unprotected outliers raw
-\State incremental SVD update with forgetting $f$; re-orthonormalise every 64 updates
-\end{algorithmic}
-\end{algorithm}
-
-\section{Experiments on CDnet 2014}\label{sec:experiments}
+\section{CDnet 2014: validation of the design rules}\label{sec:experiments}
 
 \subsection{Protocol}
 
@@ -682,152 +1084,103 @@ neighbour; the frame rate is taken as 30 frames per second.
 \paragraph{Splits}
 The development split consists of the five 2012 categories other than
 intermittent object motion (IOM): baseline, dynamic background, camera
-jitter, shadow and thermal (25 videos). IOM (6 videos) is the test category for the
-claims about stopped objects. The 22 videos of the five categories added in
-2014 were held out and evaluated once, after the method was frozen.
+jitter, shadow and thermal (25 videos). IOM (6 videos) is a
+\emph{validation} category: it served to choose among protection policies,
+and earlier diagnostics of the loop were also run on it
+(Section~\ref{sec:diag}), so it is not a clean test of stopped-object
+retention. CDnet has no other stopped-object category; the clean tests are on
+LASIESTA and SBM-RGBD, never used in the design (Section~\ref{sec:clean}). The
+22 videos of the five categories added
+in 2014 were held out and evaluated once, after the method was frozen.
 
-\paragraph{Front end}
+\paragraph{Front end and frozen policy}
 The segmentation front end was selected on the development split only,
 among \JtwoConfigs{} configurations (work-grid budget, per-pixel false-alarm
 rate, majority filter, stabilisation), by a rule fixed before the runs (best
-development F-measure, ties within 0.005 broken by speed). The selected
-configuration raises the development mean F-measure from \JtwoRefDev{} to
-\JtwoSelDev; averaged over the grid, the $5\times5$ majority filter adds
-$\JtwoMedEffect$, full resolution $\JtwoResEffect$, and stabilisation
-$\JtwoStabEffect$.
+development F-measure, ties within 0.005 broken by speed); it raises the
+development mean F-measure from \JtwoRefDev{} to \JtwoSelDev. Averaged over
+the grid, the $5\times5$ majority filter alone adds $\JtwoMedEffect$, which
+is why the baselines are also scored with it (Section~\ref{sec:e14}).
+Five protection policies were then compared under a protocol fixed before
+the runs. V0 protects the tracks of the tracker that have travelled (the
+motion rule), for at most $T_p=15$\,s; V4 drops the motion rule and the
+horizon. V1, V2 and V3 add the verifier: a confirmed track is protected
+without expiry and a rejected one is released; tracks not yet looked at
+follow V0's rules in V1, V0's horizon without the motion rule in V2, and
+neither in V3. A policy was admissible if not worse than V0 on the
+development split (one-sided paired Wilcoxon test at level 0.05), and each
+IOM video was scored with the admissible policy best on the other five.
+Every fold chose V2 (tracker plus verifier, verify once), which we froze.
 
-\paragraph{Policies}
-Five protection policies were compared (Fig.~\ref{fig:policy}) under a
-protocol fixed before the
-runs (Table~\ref{tab:policy}): a policy is admissible if it is not worse than
-V0 on the development split (one-sided paired Wilcoxon signed-rank test over
-the 25 videos, $\alpha=0.05$), and the IOM result is leave-one-video-out:
-each IOM video is scored with the admissible policy that is best on the other
-five. All policies were admissible, and every fold chose V2, which we
-therefore froze.
+\paragraph{Post-freeze variants}
+Three variants were declared after the freeze, with their definitions and
+the reading of their results fixed before they ran, and are reported next
+to the frozen method without replacing it: V5, which revokes a verification
+after two consecutive empty looks (item~4 of Proposition~\ref{prop:pers});
+DO (detector only), which drops the tracker from the protection path and
+protects the boxes of the same detector, run on the full frame every 9
+frames (the verifier's budget at its nominal cost), until the next sweep;
+and a sweep of the horizon $T_p$ without a verifier
+(Section~\ref{sec:e13}). Rerunning V2 with logging reproduced the archived
+confusion matrices on all \ReproVideos{} videos and the archived IOM masks
+bit for bit (\ReproIomFrames{} frames).
 
-\paragraph{Baselines}
-Four online baselines ran in MATLAB on all 53 videos, streamed on the same
-frames and luminance as our method but box-filtered to at most 20\,000 cells
-(our front end uses up to 80\,000), each with its own foreground rule.
-GRASTA \cite{he2012grasta} (the LRSLibrary copy of the authors'
-implementation, all pixels observed) and NORST
-\cite{narayanamurthy2018norst} (the authors' code) used the parameters of
-the authors' video demonstrations. OR-PCA \cite{feng2013orpca} (the
-LRSLibrary copy of the authors' core) has a default sparsity weight
-$1/\sqrt d$ below the noise level, so that its sparse part absorbs whole
-frames. For incremental PCP \cite{rodriguez2016incpcp} no code was
-obtainable; we re-implemented its Algorithm~2 with the published defaults
-(rank~1, a 150-frame window, two inner loops) and its foreground rule, a
-per-frame unimodal threshold \cite{rosin2001unimodal} of $|S|$, omitting only
-the abrupt-change re-initialisation, whose threshold is not published. Its
-rank-1 SVD operations are exact to machine precision on matrices of exact
-rank, and on grayscale \emph{highway} at full resolution it reaches
-F~=~\IncpcpValF{}, against the published \IncpcpPaperF. The sparsity weights
-of OR-PCA and incremental PCP, which neither the defaults nor the paper fix,
-were selected on the development split under a rule fixed before the runs
-(Table~\ref{tab:tuning}): a grid of four values, extended by doubling
-because both methods first selected its upper edge. The official results of
-other methods are quoted from the benchmark's site (accessed on
-23~October~2026).
+\paragraph{Statistics}
+Paired comparisons use the exact Wilcoxon signed-rank test over videos
+(25 development, 6 IOM); with six videos the smallest attainable two-sided
+$p$ is $0.031$. Stop events are connected regions of ground-truth pixels
+that have been foreground for at least 3\,s, followed across frames by
+overlap; event recall is the detected share of an event's pixel-frames, with
+95\,\% intervals from a cluster bootstrap over videos and then events
+(5000 draws). The event list and metric are released as a separate
+benchmark.
+
+\subsection{Results on IOM and the development split}
+
+Table~\ref{tab:variants} and Table~\ref{tab:iom} report every protection
+setting. The frozen verified loop raises the IOM F-measure from \VzeroIOM{}
+(V0) and \OffIOM{} (no feedback) to \VtwoIOM, on \VtwoVsVzeroIomWins{} of 6
+videos against V0 (exact two-sided $p=\VtwoVsVzeroIomP$, one-sided
+$p=\VtwoVsVzeroIomPone$) and on \VtwoVsOffIomWins{} of 6 against no feedback
+($p=\VtwoVsOffIomP$). Six videos do not establish the IOM gain at the 5\,\%
+level. On the development split the gain over V0 is smaller but consistent
+(\VzeroDev{} to \VtwoDev, $p=\VtwoVsVzeroDevP$; over no feedback,
+\OffDev{} to \VtwoDev, $p\VtwoVsOffDevPRel$). At the level of stop events
+(\EventsN{} events, \EventsSofa{} of them in \emph{sofa}), mean event recall
+is \EvOff{} [\EvOffLo, \EvOffHi] without feedback, \EvVzero{}
+[\EvVzeroLo, \EvVzeroHi] for V0 and \EvVtwo{} [\EvVtwoLo, \EvVtwoHi] for
+V2; the difference V2$-$off is \EvDiffVtwoOff{} [\EvDiffVtwoOffLo,
+\EvDiffVtwoOffHi] and V2$-$V0 \EvDiffVtwoVzero{} [\EvDiffVtwoVzeroLo,
+\EvDiffVtwoVzeroHi]. Fig.~\ref{fig:ret} isolates absorption: without
+feedback, recall on pixels that have been foreground for 3--10\,s is
+\RetOffThree{} and for 10--30\,s \RetOffTen; V2 keeps \RetVtwoThree{} and
+\RetVtwoTen. The price is more ghosts: on static pixels vacated by a target
+10--30\,s earlier, the false-positive rate rises from \RetGhostOffTen{} to
+\RetGhostVtwoTen. Per-video curves are in \ref{app:videos}.
 
 \begin{table}[t]
 \centering
-\caption{Sparsity weight $\lambda$ of the two tuned baselines (frames in
-$[0,1]$): development mean F-measure, selected value in bold, ``--'': not
-run by the stopping rule; $^\ddagger$F-measure of the re-implemented
-incremental PCP on grayscale \emph{highway} at full resolution (published:
-\IncpcpPaperF).}
-\label{tab:tuning}
-\small
-\input{../generated/tab_tuning.tex}
+\caption{Protection settings on the frozen front end: development and IOM
+mean F-measure, exact two-sided Wilcoxon $p$ against V2 (25 and 6 videos),
+and the share of \emph{tramstop}'s false positives that lie inside
+protection boxes (``--'': no verifier logs). $^\ast$Post-freeze
+variants.}\label{tab:variants}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\input{../generated/tab_variants.tex}
 \end{table}
-
-\begin{table}[t]
-\centering
-\caption{Protection policies on the frozen front end: development mean
-F-measure, mean paired gain over V0 on the 25 development videos and the
-one-sided $p$-value for being worse than V0, and IOM F-measure.}
-\label{tab:policy}
-\small
-\input{../generated/tab_policy.tex}
-\end{table}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.62\textwidth]{../figures/fig_policy.pdf}
-\caption{Every protection policy and baseline on both splits: development
-mean F-measure (selection) against IOM F-measure (test). Blue: policies
-with the verifier; orange: without; green: online subspace baselines; grey:
-no feedback.}
-\label{fig:policy}
-\end{figure}
-
-\subsection{Results}
-
-\paragraph{Intermittent object motion}
-Table~\ref{tab:iom} reports the IOM videos and Fig.~\ref{fig:bars}
-compares every method. The verified loop raises the
-mean F-measure from \VzeroIOM{} (V0) and \OffIOM{} (no feedback) to
-\LovoIOM{} (leave-one-video-out), closing \GapClosed\,\% of the gap to the
-ground-truth masks (\OracleIOM). It exceeds the four online subspace
-baselines (NORST \NorstIOM, OR-PCA \OrpcaIOM, incremental PCP \IncpcpIOM,
-GRASTA \GrastaIOM) and, among official results
-(Table~\ref{tab:official}), pROST (\OffProst) and the mixture models
-(\OffGmmSG, \OffGmmZ), while SuBSENSE (\OffSubsense) and PAWCS (\OffPawcs)
-remain ahead. The verifier is a pretrained network; comparisons should
-account for that.
 
 \begin{table}[t]
 \centering
 \caption{CDnet IOM, F-measure per video. Off: no feedback; V0: tracker
-feedback without verifier; V2$^{\ast}$: verified loop, leave-one-video-out;
-Orc.$^\dagger$: boxes of ground-truth objects as protection masks, with the
-same front end (diagnostic reference, not a method).}
-\label{tab:iom}
+without verifier; V2: verified loop (frozen); V5$^\ast$: re-verifying loop;
+DO$^\ast$: detector boxes only ($^\ast$post-freeze); Orc.$^\dagger$: boxes
+of ground-truth objects as protection masks (diagnostic reference, not a
+method).}\label{tab:iom}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
 \input{../generated/tab_iom.tex}
 \end{table}
-
-\begin{table}[t]
-\centering
-\caption{Official CDnet results of other methods on IOM (changedetection.net,
-accessed 23~October~2026).}\label{tab:official}
-\input{../generated/tab_official.tex}
-\end{table}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.62\textwidth]{../figures/fig_iom_bars.pdf}
-\caption{IOM F-measure of every method. $^{\ast}$Official
-changedetection.net results (accessed 23 October 2026); the online subspace
-baselines ran on our frames and grid.}
-\label{fig:bars}
-\end{figure}
-
-\begin{figure}[p]
-\centering
-\includegraphics[width=\textwidth]{../figures/fig_qualitative.pdf}
-\caption{Error maps on the six IOM videos, each at the frame with the most
-ground-truth pixels stopped for at least 3\,s, chosen without looking at any
-output (frames \FrameAbandonedBox, \FrameParking, \FrameSofa,
-\FrameStreetLight, \FrameTramstop, \FrameWinterDriveway). Blue: detected;
-orange: missed; green: false alarm; grey in the ground truth: outside the
-region of interest or unknown.}
-\label{fig:qual}
-\end{figure}
-
-\paragraph{Retention and ghosts}
-Fig.~\ref{fig:qual} shows the effect on single frames, and
-Fig.~\ref{fig:ret} isolates absorption: recall of ground-truth foreground
-pixels as a function of the time since they became foreground. Without
-feedback, recall on pixels that have been foreground for 3--10\,s is
-\RetOffThree{} and for 10--30\,s \RetOffTen; the verified loop keeps
-\RetVtwoThree{} and \RetVtwoTen. The price is more ghosts: on static pixels
-vacated by a target 10--30\,s earlier, the false-positive rate rises from
-\RetGhostOffTen{} without feedback to \RetGhostVtwoTen{} with the verified
-loop.
 
 \begin{figure}[t]
 \centering
@@ -837,26 +1190,221 @@ the time since they became foreground, pooled over the 6 videos.}
 \label{fig:ret}
 \end{figure}
 
-\paragraph{Development split}
-The verified loop also improves the development split
-(Table~\ref{tab:dev}; \VzeroDev{} to \VtwoDev, two-sided paired Wilcoxon
-$p=\VtwoDevPtwo$), with the gains concentrated on the baseline and shadow
-categories. On single categories some baselines are ahead of it: NORST on
+\subsection{Detector-only protection}\label{sec:e12}
+
+Protecting the current boxes of the detector, without a tracker, reaches
+\DonlyIOM{} on IOM and \DonlyDev{} on the development split, against
+\VtwoIOM{} and \VtwoDev{} for the frozen loop (IOM: \DonlyVsVtwoIomWins{} of
+6 videos, $p=\DonlyVsVtwoIomP$; development: \DonlyVsVtwoDevWins{} of 25,
+$p=\DonlyVsVtwoDevP$). The reading declared before the run was that if the
+detector alone came within 0.02 of V2 on IOM, the loop's contribution would
+be reframed as avoiding lock-in rather than as retention. The data go
+further: the detector alone also locks in less. On \emph{tramstop} it
+produces \TramDonlyFP{} false-positive pixels, of which
+\TramDonlyProtected\,\% lie in protection boxes, against \TramVtwoFP{} and
+\TramVtwoProtected\,\% for V2. At the level of stop events the tracker
+retains slightly more: mean event recall is \EvDonly{} [\EvDonlyLo,
+\EvDonlyHi] for the detector alone, and V2 exceeds it by \EvDiffVtwoDonly{}
+[\EvDiffVtwoDonlyLo, \EvDiffVtwoDonlyHi]. On CDnet, then, the gain of the
+verified loop over V0 and over no feedback comes from the detector; the
+tracker adds a little retention and much lock-in.
+
+Proposition~\ref{prop:pers} accounts for the difference; we derived this
+explanation after seeing the result. A track of V2 is rejected for good
+after two empty looks and verified for life after one confirmation
+(item~3). The detector-only policy re-decides at every sweep, which is
+item~4 with revocation after one empty look; and because the release clock
+of the front end restarts whenever a pixel is protected, a stopped object is
+learned only after $\lceil\Trel/9\rceil=10$ consecutive empty sweeps. With
+independent sweeps that miss an object with probability $\alpha$, the
+expected number of sweeps until that happens is
+$(\alpha^{-\DonlyK}-1)/(1-\alpha)$: about \DonlyExpSweeps{} sweeps, or
+\DonlyExpSec\,s, even at the poor miss rate $\alpha=\AlphaIom$ we measure on
+IOM (Section~\ref{sec:p10}), longer than most IOM stops; correlated looks
+shorten it. An error confirmed at one sweep loses protection at the next
+empty one. Verify-once gives the object two chances
+and the error a lifetime.
+
+\subsection{Verifier error rates and re-verification}\label{sec:p10}
+
+We logged every look of the frozen V2 and classified it by the ground truth
+inside the track's box: a look at a stopped object (class O: at least half
+of the known pixels are foreground, with median foreground age at least
+3\,s) or at a model error (class E: at least 80\,\% static or shadow).
+Table~\ref{tab:verifier} gives the miss rate $\alpha$ on O and the
+confirmation rate $\beta$ on E. Over the development split
+$\alpha=\AlphaDev$ [\AlphaDevLo, \AlphaDevHi] (\LooksDevO{} looks, most of
+them at thermal videos, on which an RGB detector fails) and
+$\beta=\BetaDev$ [\BetaDevLo, \BetaDevHi] (\LooksDevE{} looks); on IOM
+$\alpha=\AlphaIom$ (\LooksIomO{} looks) and $\beta=\BetaIom$
+(\LooksIomE{} looks). Successive looks at the same track are far from
+independent: consecutive verdicts on stopped objects agree in
+\LagAgreeO{} of \LagPairsO{} pairs, against \LagIndepO{} expected under
+independence (on errors, \LagAgreeE{} against \LagIndepE). This is item~5
+of Proposition~\ref{prop:pers}: the miss and confirmation probabilities
+belong to regions more than to looks. On \emph{tramstop},
+\TramVtwoVerified\,\% of V2's false-positive pixels lie in boxes of
+\emph{verified} tracks: confirmed errors, locked in as item~3 predicts.
+
+The re-verifying variant V5 does not remove them. It scores \VfiveIOM{} on
+IOM ($p=\VfiveVsVtwoIomP$ against V2) and \VfiveDev{} on the development
+split ($p=\VfiveVsVtwoDevP$), and on \emph{tramstop} its false positives
+grow by a factor of \TramFiveOverTwo. With correlated looks, two
+consecutive empty looks rarely come for a region the detector keeps
+confirming, while a stopped object that the detector keeps missing loses
+its protection.
+
+The verifier also exceeds its budget: the loop's mean cost above V0,
+\BudgetUse\,ms per frame, is \BudgetRatio{} times the grant of
+\BudgetGrant\,ms, because looks are scheduled at their nominal cost of
+150\,ms and realised looks cost more.
+
+\begin{table}[t]
+\centering
+\caption{Verifier error rates of the frozen V2 from its logged looks
+(Wilson 95\,\% intervals). O: looks at stopped objects; E: looks at model
+errors.}\label{tab:verifier}
+\footnotesize
+\input{../generated/tab_verifier.tex}
+\end{table}
+
+\subsection{The horizon without a verifier}\label{sec:e13}
+
+Without a verifier (the structure of V4: tracker, no motion rule), the
+horizon trades retention against lock-in as Remark~\ref{rem:horizon}
+describes (Fig.~\ref{fig:horizon}; diagnostic). The IOM F-measure grows from
+\TpIomOne{} at $T_p=1$\,s to \TpIomInf{} without a horizon, while the
+development F-measure is highest at $T_p=\TpDevBest$\,s (\TpDevBestF) and
+falls to \TpDevInf{} without one. The IOM stop events last a median of
+\StopDurMed\,s (75th percentile \StopDurQthree\,s, 90th \StopDurPninety\,s;
+durations counted from the start of the stop and censored at the end of the
+video), and the time-weighted cost of Remark~\ref{rem:horizon} is dominated
+by the long ones. No horizon reaches the verified loop (\VtwoIOM) or the
+detector alone (\DonlyIOM) on IOM: a clock cannot tell a stopped object from
+a model error (Proposition~\ref{prop:resid}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.6\textwidth]{../figures/fig_horizon.pdf}
+\caption{CDnet, no verifier: F-measure against the protection horizon
+$T_p$ (development split and IOM); dotted: the verified loop on IOM.}
+\label{fig:horizon}
+\end{figure}
+
+\subsection{Baselines}\label{sec:e14}
+
+Four online baselines ran in MATLAB on the same frames and luminance as our
+method. GRASTA \cite{he2012grasta} (the LRSLibrary copy of the authors'
+implementation, all pixels observed) and NORST \cite{narayanamurthy2018norst}
+(the authors' code) used the parameters of the authors' video
+demonstrations; OR-PCA \cite{feng2013orpca} is the LRSLibrary copy of the
+authors' core. For incremental PCP \cite{rodriguez2016incpcp} no code was
+obtainable; we re-implemented its Algorithm~2 with the published defaults
+(rank~1, a 150-frame window, two inner loops) and its foreground rule, a
+per-frame unimodal threshold \cite{rosin2001unimodal} of $|S|$, omitting
+only the abrupt-change re-initialisation, whose threshold is not published;
+on grayscale \emph{highway} at full resolution it reaches
+F~=~\IncpcpValF{}, against the published \IncpcpPaperF. The sparsity weights
+of OR-PCA and incremental PCP, which neither the defaults nor the papers
+fix, were selected on the development split under a rule fixed before the
+runs (Table~\ref{tab:tuning}).
+
+In our first evaluation the baselines ran on at most 20\,000 cells with
+their authors' foreground rules, against our 80\,000 cells and $5\times5$
+majority filter. Because the filter alone is worth $\JtwoMedEffect$ on our
+development F-measure, we equalised the comparison (Table~\ref{tab:e14}):
+(a)~the same majority filter applied to each baseline's grid mask, and
+(b)~the same 80\,000-cell budget with the filter, the sparsity weights
+re-selected on the development split by the same rule with the filter on.
+GRASTA and NORST keep the authors' parameters. At 80\,000 cells NORST's
+CGLS step, which forms the matrix of its projection explicitly, is too slow;
+we run it through an operator form that applies the projection without
+forming it, after checking at 20\,000 cells that the masks are those of the
+authors' code bit for bit (\NorstEquivFrames{} frames of the six IOM videos;
+the criterion was declared before the run).
+
+The post-processing matters for the baselines as much as for us. With the
+majority filter, OR-PCA reaches a development F-measure of
+\EqOrpcaTwentyDev{}, above the verified loop's \VtwoDev, and NORST
+\EqNorstTwentyDev; on IOM they reach \EqOrpcaTwentyIOM{} and
+\EqNorstTwentyIOM. At our 80\,000-cell budget, with the filter and the
+sparsity weights re-selected on the development split
+($\lambda=\EqOrpcaLambda$ for OR-PCA and $\lambda=\EqIncpcpLambda$ for
+incremental PCP; Table~\ref{tab:tuning}), GRASTA reaches \EqGrastaEightyDev{}
+on the development split and \EqGrastaEightyIOM{} on IOM, OR-PCA
+\EqOrpcaEightyDev{} and \EqOrpcaEightyIOM, incremental PCP
+\EqIncpcpEightyDev{} and \EqIncpcpEightyIOM, and NORST \EqNorstEightyDev{}
+and \EqNorstEightyIOM. Against the filtered 20\,000-cell masks, the larger
+grid raises every baseline's IOM F-measure, but lowers the development
+F-measure of OR-PCA and NORST, which then fall below the verified loop's; on
+IOM no baseline reaches the verified loop in any of the three settings.
+The advantage of our system that survives equalisation is on stopped
+objects, and it is the pretrained detector's (Section~\ref{sec:e12}).
+Among official results (Table~\ref{tab:official}, Fig.~\ref{fig:bars}),
+FTSG (\OffFtsg), PAWCS (\OffPawcs) and the methods that use pretrained
+networks---SemanticBGS (\OffSemantic), BSUV-Net~2.0 (\OffBsuv), RT-SBS-v2
+(\OffRtsbs)---are ahead of every setting we ran on IOM.
+
+\begin{table}[t]
+\centering
+\caption{Sparsity weight $\lambda$ of the two tuned baselines (frames in
+$[0,1]$): development mean F-measure at 20\,000 cells with the authors'
+foreground rules (upper rows) and at 80\,000 cells with our $5\times5$
+majority filter (lower rows); selected value in bold, ``--'': not run,
+parentheses: run but not reached by the stopping rule;
+$^\ddagger$F-measure of the re-implemented incremental PCP on grayscale
+\emph{highway} at full resolution (published: \IncpcpPaperF).}
+\label{tab:tuning}
+\small
+\input{../generated/tab_tuning.tex}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Online subspace baselines, development and IOM mean F-measure:
+with the authors' foreground rules at 20\,000 cells (first evaluation), with
+our $5\times5$ majority filter, and at our 80\,000-cell budget with the
+filter and re-selected sparsity weights.}\label{tab:e14}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\input{../generated/tab_e14.tex}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Official CDnet results of other methods on IOM
+(changedetection.net, accessed 23~October~2026). $^\S$Uses a pretrained
+deep network without being labelled supervised on the site; supervised
+methods, trained on CDnet itself, are not listed.}\label{tab:official}
+\input{../generated/tab_official.tex}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{../figures/fig_iom_bars.pdf}
+\caption{IOM F-measure of every setting and method. $^{\ast}$Official
+changedetection.net results (accessed 23 October 2026; ``net.'': uses a
+pretrained network); the online subspace baselines ran on our frames with
+their authors' rules.}
+\label{fig:bars}
+\end{figure}
+
+\subsection{Development, held-out categories, failures and cost}
+
+On single development categories some baselines are ahead of V2: NORST on
 baseline, camera jitter and thermal, OR-PCA on baseline, camera jitter and
-shadow; over the split both remain behind (\NorstDev{} and \OrpcaDev).
+shadow (Table~\ref{tab:dev}). \HeldOutParagraph{} Table~\ref{tab:overall}
+gives every category.
 
 \begin{table}[t]
 \centering
 \caption{Development split (frozen front end), mean F-measure per
-category.}\label{tab:dev}
+category; V1: verified loop with the motion rule (Section~\ref{sec:experiments});
+baselines with their authors' foreground rules at 20\,000 cells.}\label{tab:dev}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
 \input{../generated/tab_dev.tex}
 \end{table}
-
-\HeldOutParagraph{} Table~\ref{tab:overall} gives every category and
-Fig.~\ref{fig:cats} compares the verified loop with no feedback and with the
-best online baseline in each.
 
 \begin{table}[t]
 \centering
@@ -868,135 +1416,368 @@ feedback.}\label{tab:overall}
 \input{../generated/tab_overall.tex}
 \end{table}
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.62\textwidth]{../figures/fig_categories.pdf}
-\caption{Per category: the verified loop (blue), no feedback (grey) and the
-best of the four online baselines (green, named).}
-\label{fig:cats}
-\end{figure}
-
-\paragraph{Where the loop fails}
-Two videos fail, for opposite reasons (probe P09 on the frozen method). In
+Two IOM videos fail, for opposite reasons (probe P09). In
 \emph{abandonedBox} the stopped object is a box, which has no class in the
 detector's vocabulary: only \PnineBoxCoverage\,\% of the pixels of objects
 stopped for 3\,s or more lie in protection boxes, against at least
-\PnineCovOtherMin\,\% in the other five videos, and the verified loop scores
-slightly below V0 there (Table~\ref{tab:iom}). This is consistent with the
-miss rate $\alpha$ of Proposition~\ref{prop:pers}: under the implemented
-rule, an object that the verifier cannot confirm loses its protection at
-the first empty look. In \emph{tramstop} the loop errs
-the other way: feedback multiplies false positives by \PnineTramFPx{}
-relative to no feedback, and \PnineTramLockin\,\% of them lie inside
-protection boxes, where the model does not learn. Protection keeps these
-errors alive, as in the lock-in of Section~\ref{sec:loop}; we did not
-measure how many of these regions the verifier confirmed.
+\PnineCovOtherMin\,\% in the other five videos. In \emph{tramstop} feedback
+multiplies false positives by \PnineTramFPx{} relative to no feedback, and
+most of them lie in boxes of verified tracks (Section~\ref{sec:p10}).
 
-\subsection{Diagnostics of the loop}
+\subsection{Diagnostics of the loop}\label{sec:diag}
 
 Before the front end was frozen, we decomposed the gap between the
-unverified loop and the oracle (Table~\ref{tab:j1}, diagnostic). Coverage is
-the share of ground-truth pixels of objects stopped for at least 3\,s that
-lie inside the protection mask; the lock-in share is the share of false
-positives that lie inside wrongly protected static regions. The motion
-requirement of the unverified loop (``protect only tracks that travelled'')
-removes most of the coverage, because tracks of cars that drove in fragment
-and are reborn while stopped; relaxing the rules restores coverage but turns
-almost all errors into protection-caused errors. The remaining gap is
-discrimination between stopped objects and model errors, which is what the
-verifier supplies.
+unverified loop and protection with ground-truth boxes on IOM
+(Table~\ref{tab:j1}, diagnostic). Coverage is the share of ground-truth
+pixels of objects stopped for at least 3\,s that lie inside the protection
+mask; the lock-in share is the share of false positives inside wrongly
+protected static regions. The motion requirement of the unverified loop
+(``protect only tracks that travelled'') removed most of the coverage;
+relaxing the rules restored coverage but turned almost all errors into
+protection-caused errors. These diagnostics, run on IOM, motivated the
+verifier; they are one reason why IOM is a validation category here.
 
 \begin{table}[t]
 \centering
 \caption{Diagnostic decomposition on IOM with the default front end, before
-it was frozen (Off, P0 = current loop, relaxed variants, oracle).}
+it was frozen (Off, P0 = loop of that time, relaxed variants, ground-truth
+boxes).}
 \label{tab:j1}
 \input{../generated/tab_j1.tex}
 \end{table}
 
+\section{Clean tests of stopped-object retention}\label{sec:clean}
+
+Two datasets that played no part in the design serve as clean tests. The first
+confirms the detector-only gain; the second does not, in its stopped-object
+category.
+
+\subsection{LASIESTA}\label{sec:lasiesta}
+
+\paragraph{Data and protocol}
+LASIESTA \cite{cuevas2016lasiesta} has 20 static-camera sequences of
+$352\times288$ pixels, indoor and outdoor, whose labels mark moving objects
+and, separately, objects that are temporarily static; in three of them a
+person stands still or a bag is left (I\_CA\_01: 68 static frames; I\_CA\_02:
+189; I\_MB\_01: 230). No part of it was used in the design. The protocol, the
+methods, the endpoints and four predictions were committed to the repository
+before any method was run on it, and nothing was changed afterwards: our
+variants keep the frozen CDnet configuration, the baselines the authors'
+rules at 20\,000 cells and our 80\,000-cell budget with the $5\times5$ filter
+and the sparsity weights selected on CDnet's development split. Labels map to
+CDnet semantics (object pixels, moving or static, are positives; the
+dataset's uncertain grey is ignored); the first 50 frames of every sequence
+are an unscored warm-up for every method, and the frame rate is taken as 30
+frames per second. The endpoints are, in order: recall on the static-object
+pixels over each static period and over its last third; the test of
+Section~\ref{sec:e11}, read as declared (the release prediction holds if
+measured and predicted recall at 3--5\,s differ by less than 0.1); the mean
+F-measure with exact paired Wilcoxon tests over the 20 sequences; and the
+recall of the stop events of Section~\ref{sec:experiments}.
+
+\paragraph{Our variants}
+Table~\ref{tab:clean} and Fig.~\ref{fig:lasiesta} give the results.
+Protecting the detector's boxes raises the F-measure above the frozen
+verified loop on \LasDonlyVsVtwoWins{} of 20 sequences (\LasFDonly{} against
+\LasFVtwo, $p\LasDonlyVsVtwoPRel$) and above no feedback (\LasFOff,
+$p\LasDonlyVsOffPRel$); the verified loop is not distinguishable from no
+feedback ($p\LasVtwoVsOffPRel$), and the unverified loop is below it
+(\LasFVzero, $p\LasVzeroVsOffPRel$). Pooled over the three stops, recall on
+static-object pixels is \LasStOff{} without feedback, \LasStVzero{} for V0,
+\LasStVtwo{} for V2 and \LasStDonly{} for DO, and over the last thirds
+\LasStLastOff, \LasStLastVzero, \LasStLastVtwo{} and \LasStLastDonly. Over the
+\LasEventsN{} stop events, mean event recall is \LasEvOff, \LasEvVzero,
+\LasEvVtwo{} and \LasEvDonly. V5's scores and logs equal V2's. The logs
+(read after scoring) show why the tracker loops fail here: the tracks on the
+standing person and on the bag fragment and die, and V2's verified boxes
+cover only \LasCovVtwoCa\,\% and \LasCovVtwoMb\,\% of the pixel-frames of
+foreground stopped for at least 3\,s in I\_CA\_02 and I\_MB\_01; DO's boxes
+cover all of them.
+
+\paragraph{The law}
+Over \LasEelevenUnits{} pixel-runs without feedback, the measured recall at
+3--5\,s is \LasEthreeMeas{} and the predicted survival \LasEthreePred: the
+release prediction holds by the declared rule. At 1--3\,s the measured recall
+is \LasEoneMeas{} where the law predicts \LasEonePred: the early losses of
+CDnet recur.
+
+\paragraph{Predictions}
+(a)~Without feedback the last-third recall on the two long stops is below
+0.5: it holds (\LasStOffCaTwo{} and \LasStOffMb{} over the periods,
+\LasStLastOff{} over the last thirds). (b)~Every protected variant retains
+more than no feedback on them: it holds for DO (\LasStDonlyCaTwo{} and \LasStDonlyMb) but not for
+V0 (\LasStVzeroCaTwo{} and \LasStVzeroMb) nor V2 (\LasStVtwoCaTwo{} and
+\LasStVtwoMb), and the reason we had anticipated, a detector that misses the
+bag, is not what happened. (c)~On the 68-frame stop of I\_CA\_01, shorter
+than $\Trel$, the variants differ by less than 0.1: it fails (no feedback
+\LasStOffCaOne, V2 \LasStVtwoCaOne, DO \LasStDonlyCaOne), because without
+feedback the person is lost before release, as in Section~\ref{sec:e11}.
+(d)~DO is not below V2 in F-measure: it holds.
+
+\paragraph{Baselines}
+OR-PCA and incremental PCP lead in F-measure (\LasFOrpcaEq{} and
+\LasFIncpcpEq{} at our budget with the filter, \LasFOrpcaAuth{} and
+\LasFIncpcpAuth{} with their authors' rules): DO is above OR-PCA on
+\LasDonlyVsOrpcaEqWins{} sequences ($p\LasDonlyVsOrpcaEqPRel$) and above
+incremental PCP on \LasDonlyVsIncpcpEqWins{} ($p\LasDonlyVsIncpcpEqPRel$). They
+retain \LasStOrpcaEq{} and \LasStIncpcpEq{} of the static-object pixels.
+NORST retains \LasStNorstEq{} with an F-measure of \LasFNorstEq{} (DO against
+NORST: $p\LasDonlyVsNorstEqPRel$), and GRASTA \LasStGrastaEq{} with
+\LasFGrastaEq{} ($p\LasDonlyVsGrastaEqPRel$). A diagnostic run after scoring
+locates the difference in false alarms: the false-positive rate is
+\LasFprOff\,\% without feedback and \LasFprDonly\,\% with DO, against
+\LasFprOrpca\,\% for OR-PCA, and \LasFpFarPct\,\% of our false positives
+without feedback lie more than 24 pixels from any object, so they are noise
+and background changes rather than halos. The front end chosen on CDnet does
+not transfer to this data; we did not retune it.
+
+\begin{table}[t]
+\centering
+\caption{CDnet, LASIESTA and SBM-RGBD: mean F-measure; on LASIESTA also recall on
+static-object pixels (pooled over its three stops) and mean event recall; on
+SBM-RGBD the stopped-object category, \emph{IntermittentMotion} (IM).
+$^\dagger$80\,000 cells and $5\times5$ majority filter, sparsity weights
+selected on CDnet's development split.}\label{tab:clean}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\input{../generated/tab_clean.tex}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{../figures/fig_lasiesta.pdf}
+\caption{LASIESTA: recall on the static-object pixels during the two long
+stops, by time since the stop, for our variants and the baseline that
+retains most (NORST$^\dagger$).}
+\label{fig:lasiesta}
+\end{figure}
+
+\subsection{SBM-RGBD}\label{sec:sbm}
+
+\paragraph{Data and protocol}
+SBM-RGBD \cite{camplani2017sbm} has \SbmVideos{} short indoor videos of
+$640\times480$ pixels in \SbmCats{} categories, labelled on a subset of
+their frames; we use the colour channel only, as every method compared does.
+The primary set is its stopped- and moved-object category,
+\emph{IntermittentMotion}: six videos of 250--554 frames, with 9--134 labelled
+frames each. The protocol, the endpoints and three directional predictions
+were committed before any method was run on it. The other six categories
+(\SbmSecVideos{} videos) are secondary: F-measure only, no prediction; we fixed
+how to run them after seeing our variants' scores on the primary set, and
+before running anything on them. The settings are those of the LASIESTA test.
+Scoring follows the dataset's script: labelled frames inside the temporal
+region of interest, with earlier frames an unscored warm-up.
+\emph{Bootstrapping} has no such frames, and NORST and incremental PCP cannot
+be initialised without them, so they are not run there; methods are compared
+over the remaining five secondary categories (\SbmFcVideos{} videos).
+
+\paragraph{Stopped and moved objects}
+The detector-only gain does not recur (Table~\ref{tab:sbm}): the mean F-measure
+is \SbmImOff{} without feedback, \SbmImVzero{} for V0, \SbmImVtwo{} for V2 and
+\SbmImDonly{} for DO. None of the registered tests is significant: with six
+videos the smallest attainable $p$ is 0.031, and DO against V2 gives
+$p\SbmImDonlyVsVtwoPRel$. All three predictions fail. (a)~DO is not below V2:
+it is. (b)~On the two videos in which an object is moved, where adapting is
+right, no protected variant exceeds no feedback by more than 0.05: DO does on
+the second (\SbmMovedTwoDonly{} against \SbmMovedTwoOff). (c)~DO exceeds no
+feedback on the backpack left on the floor (\emph{abandoned2}): it is below it
+(\SbmAbandonedTwoDonly{} against \SbmAbandonedTwoOff).
+
+\paragraph{One cause, found afterwards}
+On \emph{Shelves} there are \SbmShelvesFpDonly{} false-positive pixels with DO
+and \SbmShelvesFpOff{} without feedback. Fig.~\ref{fig:exposure} shows why.
+As the person approaches, the camera's automatic exposure moves the grey level
+of an unoccluded patch of background between \SbmExpMin{} and \SbmExpMax. The
+pixels under the person's box, protected again at every sweep, cannot follow;
+when the person leaves, the stale background is foreground. The conflict of
+Proposition~\ref{prop:resid} between retaining and adapting persists under the
+box: the detector reports the person, not the background behind. We chose the patch and made
+the measurement after scoring, on this video only. It does not explain the
+whole loss: without \emph{Shelves} DO is above no feedback (\SbmImRestDonly{}
+against \SbmImRestOff) and still below V2 (\SbmImRestVtwo).
+
+\paragraph{The other categories}
+Over the five secondary categories that every method runs on, the order of our
+variants is that of CDnet: \SbmFcOff{} without feedback, \SbmFcVzero{} for V0,
+\SbmFcVtwo{} for V2 and \SbmFcDonly{} for DO.
+
+\paragraph{Baselines}
+NORST leads on these categories (\SbmFcNorstEq{} at our budget with the filter,
+\SbmFcNorstAuth{} with its authors' rule), followed by incremental PCP
+(\SbmFcIncpcpEq). On \emph{IntermittentMotion} the two are level
+(\SbmImIncpcpEq{} and \SbmImNorstEq), each with a recall of \SbmImRecNorstEq{}
+where V2 has \SbmImRecVtwo{} and DO \SbmImRecDonly. No difference between DO and
+a baseline is significant there (the smallest $p$, against incremental PCP, is
+\SbmImDonlyVsIncpcpEqP).
+
+\begin{table}[t]
+\centering
+\caption{SBM-RGBD: F-measure per category (IM: \emph{IntermittentMotion}, the
+primary category). $^\ddagger$Authors' rule, at most 20\,000 cells;
+$^\dagger$80\,000 cells and $5\times5$ majority filter. $^\ast$Mean over the five
+secondary categories that every method runs on (neither IM nor
+\emph{Bootstrapping}).}\label{tab:sbm}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\input{../generated/tab_sbm.tex}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.55\textwidth]{../figures/fig_sbm_exposure.pdf}
+\caption{SBM-RGBD \emph{Shelves}, measured after scoring. Top: mean grey level
+of a background patch that nothing occludes. Bottom: false-positive pixels on
+each labelled frame. Zeros are drawn at one; the dashed line marks the first
+labelled frame.}
+\label{fig:exposure}
+\end{figure}
+
 \section{Discussion and limitations}\label{sec:discussion}
 
-Proposition~\ref{prop:abs}(b) is a calibrated approximation: its noise term
-was verified on the estimator, not derived; a random-matrix treatment of
-exponentially weighted windows would make it a theorem. The synthetic
-generator has a mean image and smooth drifting patterns; scenes whose
-background is not well described by a few components may absorb through
-mechanisms we did not model, such as the flicker of a pixel's outlier status
-that lets it be learned before release, which we observed on real video. The
-real-data front end trails the best per-pixel methods; the verifier is a
-pretrained network, and objects outside its vocabulary are absorbed; the
-frame rate of CDnet videos was taken as 30 per second for the seconds-based
-horizons. Incremental PCP is our re-implementation, validated against one
-published result, and two baselines needed their sparsity weight tuned on
-the development split, which GRASTA and NORST did not. Timings were measured on a desktop core, not on an embedded board, and the
-synchronous verifier stalls the frames on which it runs (95th percentile
-\TimeVtwoPninetyfive\,ms); running it asynchronously would avoid the stall
-but was not evaluated.
+\paragraph{The law}
+Theorem~\ref{thm:law}(b) is a statement about the top eigenvalue of the
+uncounted part of an exactly weighted window with Gaussian noise. Its
+transfer to the truncated estimator is empirical, and partial: the bracket
+covers \EoneBracketPct\,\% of the synthetic runs, and a bound on the
+coupling between the counted and uncounted blocks would be needed to make
+it a statement about $s_{r+1}$ from both sides. Leaks spread over more than
+one direction, heavy-tailed noise and backgrounds that the counted span does
+not contain are outside the analysis. The pathwise law has a real tail
+(\EoneOffTwoPct\,\% of runs off by more than a factor of two); a cluster of
+release runs remains unexplained, and the refinement we derived for it
+failed. Across estimators the generic gain predicts the direction of the
+onset-time effect, not its size, and incremental PCP's gain is a heuristic.
+An open question, with E10 as its only evidence, is whether every estimator
+whose fit follows its innovation with a gain $g_t$ absorbs at the first time
+its cumulative gain exceeds $(\gamma-\kdet)/\kappa$ (soft cleaning), with
+the estimator entering only through $g_t$.
+
+\paragraph{Real video}
+On real video the law predicts when the front end gives up on a stopped
+pixel, after its release delay, but most stopped pixels are lost earlier,
+through flicker, filtering or changes of the scores, and a small residual
+recall persists; neither is modelled. Both observations recur on LASIESTA.
+
+\paragraph{Feedback}
+The verified loop we froze in our first version is not the best use of its
+detector: protecting the detector's boxes without a tracker does at least as
+well on CDnet and locks in less, and revoking verification after two empty
+looks does not cure the lock-in, because the verifier's errors are
+correlated across looks. The design rules of Section~\ref{sec:loop} explain
+both observations; we derived the explanation of the first after seeing it.
+The verifier is a pretrained COCO detector run on RGB frames: objects
+outside its vocabulary (\emph{abandonedBox}) and thermal frames defeat it,
+and comparisons should account for its training data. It exceeds its
+budget by a factor of \BudgetRatio{} and stalls the frames on which it runs;
+timings are from a desktop core, not an embedded board.
+
+\paragraph{Evaluation}
+IOM, the only stopped-object category of CDnet, served as a validation
+category and has six videos: the smallest attainable two-sided $p$ is
+0.031, and the event list is dominated by \emph{sofa}. The clean test on
+LASIESTA (Section~\ref{sec:clean}) confirms the detector-only gain and does
+not reproduce the verified loop's, but it has three stops only, and there two
+baselines that retain far fewer of the stopped pixels lead in F-measure,
+because the front end selected on CDnet raises many more false alarms on
+that data; a front end that adapts to the scene is the missing piece. In the
+stopped-object category of SBM-RGBD the detector-only gain does not recur: six
+short videos cannot order the methods, but all three predictions we had
+declared fail, and in one video re-protecting a box at every sweep demonstrably
+stops the background under it from following the camera's exposure. Protection
+should therefore also end when the scene around the box changes, which our
+rules do not provide. NORST leads on that dataset. With our
+post-processing on its own 20\,000-cell grid, OR-PCA is ahead of the frozen
+loop on the development split; at our grid budget it is not, and it is not
+ahead of the detector-only variant in either setting. Incremental PCP is a
+re-implementation, and NORST runs at our grid size through an operator form
+of its CGLS step that we checked against the authors' code.
 
 \section{Conclusion}\label{sec:conclusion}
 
-A forgetting subspace background model learns each pixel by recursive least
-squares on its own scores. Absorption of a stopped target is therefore a
-leverage ramp, independent of the target's size, unless a rank-crossing
-event comes first, and its time can be predicted from the background alone.
-Tracker feedback removes absorption but must be designed as a closed loop:
-an expiry clock that the protected error can reset makes the error's
-persistence exponential in the horizon, the optimal horizon without
-verification is a quantile of the stop durations, and a budgeted verifier
-replaces the horizon by a classification with known error rates. On CDnet,
-these choices raise the F-measure on intermittent object motion from
-\VzeroIOM{} to \LovoIOM{} at a mean cost of \TimeVtwoMean\,ms per frame on
-one CPU core.
+Under the projection approximation, a forgetting subspace background model
+learns each pixel by recursive least squares on its own scores, so a stopped
+target is absorbed by a ramp whose gain is the leverage, independently of
+its size, unless its leak first lifts the top uncounted eigenvalue of the
+weighted window over the rank threshold, an event that a secular equation
+brackets. With a generic gain, the same reasoning separates estimators
+whose absorption slows as the stream grows from those whose absorption does
+not. For feedback that protects stopped targets, residuals alone cannot
+separate retention from failed adaptation, a resettable clock makes errors
+persist exponentially long, and verifying once makes false confirmations
+permanent; protection should be re-decided often from information outside
+the residuals. On CDnet that is what a pretrained detector, re-run every few
+frames, does better than the tracker loop we had built around it, and on
+LASIESTA, a dataset never used in the design and tested under a protocol
+declared before the runs, it is the only one of our variants that retains
+stopped objects. On the stopped-object category of SBM-RGBD, tested in the same
+way, its gain does not recur: protecting a box also stops adaptation beneath it.
 
 \appendix
 
 \section{Reproducibility}\label{app:repro}
 
-Every number in this article is produced by the script
+Every number in this article is produced by
 \path{paper/scripts/make_artifacts.py} from raw results listed in the
 experiment registry of the accompanying repository, which records for each
-experiment the command, the code version and the outputs.
+experiment the command, the code version and the outputs; protocols were
+written before the runs they govern (\path{paper/steps/}).
 Table~\ref{tab:repro} lists the scripts behind each part of the article.
-The frozen configuration is \path{configs/paper.toml}, with the verifier
-configuration \path{configs/paper_verifier.toml}.
+The frozen configuration is
+\path{code/abksvd-rpca/configs/paper.toml}, with the verifier configuration
+\path{paper_verifier.toml} in the same folder.
 
 \begin{table}[t]
 \centering
 \caption{Scripts behind the results (paths relative to the folder
 \texttt{experiments/} of the repository).}
 \label{tab:repro}
-\small
-\begin{tabular}{@{}ll@{}}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.55\textwidth}@{}}
 \toprule
 Result & Script \\
 \midrule
-Absorption law (Table~\ref{tab:e1}, Fig.~\ref{fig:abs}) & \path{e01_absorption_law.py} \\
- & \path{e01_analyse.py} \\
+Law on the estimator (Table~\ref{tab:e1}, Fig.~\ref{fig:abs}) & \path{e01_absorption_law.py}, \path{e01s_rescore.py} \\
+Pre-onset leverages & \path{probes/p11_apriori_clean.py} \\
 Exact vs.\ truncated SVD & \path{probes/p02_idealised.py} \\
-Masked coefficients (Table~\ref{tab:mask}) & \path{probes/p06_masked_precheck.py} \\
+Estimator family (Fig.~\ref{fig:family}) & \path{baselines/e10_family.m} \\
+Masked coefficients & \path{probes/p06_masked_precheck.py} \\
 Persistence, horizon (Fig.~\ref{fig:pers}) & \path{probes/p07_loop_precheck.py} \\
 Lock-in on \emph{parking} & \path{probes/p03_lockin_diagnosis.py} \\
 CDnet evaluator check & \path{validate_cdnet.py} \\
 Front-end selection & \path{j2_frontend_grid.py} \\
-Policies (Table~\ref{tab:policy}) & \path{j4_policy_runs.py} \\
- & \path{j4_policy_analyse.py} \\
-Verifier latency & \path{probes/p08_verifier_latency.py} \\
+Frozen policies & \path{j4_policy_runs.py}, \path{j4_policy_analyse.py} \\
+Variants, verifier logs, horizon, real video & \path{j11_runs.py}, \path{j11_analyse.py} \\
+Exact tests, stop events & \path{j11_events.py} \\
 Retention (Fig.~\ref{fig:ret}) & \path{cdnet_retention.py} \\
 Failure diagnostics & \path{probes/p09_frozen_loop_failures.py} \\
 Loop diagnostics (Table~\ref{tab:j1}) & \path{probes/p05_protection_coverage.py} \\
-Baselines & \path{baselines/run_all.m} \\
-Baseline tuning (Table~\ref{tab:tuning}) & \path{baselines/select_lambda.py} \\
+Baselines & \path{baselines/run_all.m}, \path{baselines/e14_queue.sh} \\
+Baseline tuning & \path{baselines/select_lambda.py}, \path{e14_select.py} \\
+Equalised scoring & \path{e14_equalise.py} \\
+Clean tests (Section~\ref{sec:clean}) & \path{j12_prepare.py}, \path{j12_clean_runs.py},
+\path{baselines/j12_clean_queue.sh}, \path{j12_clean_analyse.py} \\
+Exposure diagnostic (Fig.~\ref{fig:exposure}) & \path{j12_exposure.py} \\
 incPCP validation & \path{baselines/incpcp_validate.py} \\
 Held-out evaluation & \path{heldout_runs.py} \\
-Cost & \path{timing_idle.py} \\
- & \path{baselines/timing_idle.m} \\
+Cost & \path{timing_idle.py}, \path{baselines/timing_idle.m} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\noindent Experiments used Python~3.13, NumPy~2.2,
-SciPy~1.17, ONNX Runtime~1.20 and MATLAB R2024a, one thread per process.
+\noindent Experiments used Python~3.13, NumPy~2.2, SciPy~1.17, ONNX
+Runtime~1.20 and MATLAB R2024a, one thread per process.
 
+\section{Retention per video}\label{app:videos}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig_retention_videos.pdf}
+\caption{CDnet IOM: recall of ground-truth foreground pixels by the time
+since they became foreground, per video.}
+\label{fig:retvideos}
+\end{figure}
+
+\clearpage
 \renewcommand{\bibfont}{\raggedright}
 \bibliographystyle{elsarticle-num}
 \bibliography{../refs}

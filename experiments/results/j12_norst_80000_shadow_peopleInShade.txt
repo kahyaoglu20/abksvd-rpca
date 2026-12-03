@@ -1,0 +1,41 @@
+[Warning: Invariant subspace of dimension 34 found.] 
+[> In lansvd (line 255)
+In ncrpca (line 59)
+In run_baseline (line 125)] 
+[Warning: Invariant subspace of dimension 34 found.] 
+[> In lansvd (line 255)
+In ncrpca (line 59)
+In run_baseline (line 125)] 
+[Warning: Invariant subspace of dimension 34 found.] 
+[> In lansvd (line 255)
+In ncrpca (line 59)
+In run_baseline (line 125)] 
+[Warning: Invariant subspace of dimension 34 found.] 
+[> In lansvd (line 255)
+In ncrpca (line 59)
+In run_baseline (line 125)] 
+[Warning: Invariant subspace of dimension 34 found.] 
+[> In lansvd (line 255)
+In ncrpca (line 59)
+In run_baseline (line 125)] 
+[Warning: Invariant subspace of dimension 34 found.] 
+[> In lansvd (line 255)
+In ncrpca (line 59)
+In run_baseline (line 125)] 
+[Warning: Invariant subspace of dimension 34 found.] 
+[> In lansvd (line 255)
+In ncrpca (line 59)
+In run_baseline (line 125)] 
+[Warning: Invariant subspace of dimension 34 found.] 
+[> In lansvd (line 255)
+In ncrpca (line 59)
+In run_baseline (line 125)] 
+[Warning: Invariant subspace of dimension 34 found.] 
+[> In lansvd (line 255)
+In ncrpca (line 59)
+In run_baseline (line 125)] 
+[Warning: Invariant subspace of dimension 34 found.] 
+[> In lansvd (line 255)
+In ncrpca (line 59)
+In run_baseline (line 125)] 
+done in 88 s

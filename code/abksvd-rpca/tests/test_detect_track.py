@@ -138,6 +138,32 @@ def test_model_verdicts_reject_clutter_and_label_targets():
     assert any(v.id == a.id for v in trk.views(include_rejected=True))
 
 
+def test_verification_is_kept_by_default_and_revoked_after_consecutive_misses():
+    # Verify-once (default): one confirming look keeps a track verified whatever later looks say.
+    # Re-verifying (revoke_after = k): k consecutive empty looks revoke it; a later hit restores it.
+    for revoke, expect in ((0, [True, True, True, True]), (2, [True, True, False, True])):
+        trk = Tracker(TrackerConfig(n_init=1, reject_after=2, revoke_after=revoke))
+        (v,) = trk.update([det(50, 50)], 0.0)
+        seen = []
+        for t, found in ((0.04, True), (0.08, False), (0.12, False), (0.16, True)):
+            trk.verify(v.id, found)
+            (view,) = trk.update([det(50, 50)], t)
+            seen.append(view.verified)
+        assert seen == expect, (revoke, seen)
+        assert view.state is TrackState.CONFIRMED          # revocation never rejects a confirmed object
+
+
+def test_revocation_counts_only_consecutive_misses_and_sweep_hits_reset_it():
+    trk = Tracker(TrackerConfig(n_init=1, revoke_after=2))
+    (v,) = trk.update([det(50, 50)], 0.0)
+    trk.verify(v.id, True)
+    trk.verify(v.id, False)
+    trk.update([det(50, 50, source=DetectionSource.AI)], 0.04)      # a sweep sees it again
+    trk.verify(v.id, False)
+    (view,) = trk.update([det(50, 50)], 0.08)
+    assert view.verified is True                         # misses were not consecutive
+
+
 def test_stillness_clock_ignores_jitter_but_restarts_on_travel():
     # A model error's blob jitters in place; its speed estimate spikes, but it goes nowhere.
     # The stillness clock (which ends unverified protection) must keep running for it, or

@@ -1,0 +1,11 @@
+{
+ "roundtrip_bad_frames": 0,
+ "videos": 53,
+ "factors": [
+  2,
+  3,
+  4,
+  5
+ ],
+ "raw_equals_archived_cm": true
+}

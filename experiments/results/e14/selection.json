@@ -1,0 +1,80 @@
+{
+ "rule": "J3 (J03 amendments 3-4) on the development split, scores after the 5x5 majority filter",
+ "cells": 80000,
+ "moved": [
+  "..\\data\\cdnet2014\\tune80k${method}_lam0.01\\incpcp_native -> ..\\data\\cdnet2014\\tune80k\\incpcp_lam0.01\\incpcp_native",
+  "..\\data\\cdnet2014\\tune80k${method}_lam0.01\\incpcp_timing -> ..\\data\\cdnet2014\\tune80k\\incpcp_lam0.01\\incpcp_timing",
+  "..\\data\\cdnet2014\\tune80k${method}_lam0.01\\orpca_native -> ..\\data\\cdnet2014\\tune80k\\orpca_lam0.01\\orpca_native",
+  "..\\data\\cdnet2014\\tune80k${method}_lam0.01\\orpca_timing -> ..\\data\\cdnet2014\\tune80k\\orpca_lam0.01\\orpca_timing",
+  "..\\data\\cdnet2014\\tune80k${method}_lam0.02\\incpcp_native -> ..\\data\\cdnet2014\\tune80k\\incpcp_lam0.02\\incpcp_native",
+  "..\\data\\cdnet2014\\tune80k${method}_lam0.02\\incpcp_timing -> ..\\data\\cdnet2014\\tune80k\\incpcp_lam0.02\\incpcp_timing",
+  "..\\data\\cdnet2014\\tune80k${method}_lam0.02\\orpca_native -> ..\\data\\cdnet2014\\tune80k\\orpca_lam0.02\\orpca_native",
+  "..\\data\\cdnet2014\\tune80k${method}_lam0.02\\orpca_timing -> ..\\data\\cdnet2014\\tune80k\\orpca_lam0.02\\orpca_timing",
+  "..\\data\\cdnet2014\\tune80k${method}_lam0.04\\incpcp_native -> ..\\data\\cdnet2014\\tune80k\\incpcp_lam0.04\\incpcp_native",
+  "..\\data\\cdnet2014\\tune80k${method}_lam0.04\\incpcp_timing -> ..\\data\\cdnet2014\\tune80k\\incpcp_lam0.04\\incpcp_timing",
+  "..\\data\\cdnet2014\\tune80k${method}_lam0.04\\orpca_native -> ..\\data\\cdnet2014\\tune80k\\orpca_lam0.04\\orpca_native",
+  "..\\data\\cdnet2014\\tune80k${method}_lam0.04\\orpca_timing -> ..\\data\\cdnet2014\\tune80k\\orpca_lam0.04\\orpca_timing",
+  "..\\data\\cdnet2014\\tune80k${method}_lam0.08\\incpcp_native -> ..\\data\\cdnet2014\\tune80k\\incpcp_lam0.08\\incpcp_native",
+  "..\\data\\cdnet2014\\tune80k${method}_lam0.08\\incpcp_timing -> ..\\data\\cdnet2014\\tune80k\\incpcp_lam0.08\\incpcp_timing",
+  "..\\data\\cdnet2014\\tune80k${method}_lam0.08\\orpca_native -> ..\\data\\cdnet2014\\tune80k\\orpca_lam0.08\\orpca_native",
+  "..\\data\\cdnet2014\\tune80k${method}_lam0.08\\orpca_timing -> ..\\data\\cdnet2014\\tune80k\\orpca_lam0.08\\orpca_timing",
+  "..\\data\\cdnet2014\\tune80k${method}_lam0.16\\incpcp_native -> ..\\data\\cdnet2014\\tune80k\\incpcp_lam0.16\\incpcp_native",
+  "..\\data\\cdnet2014\\tune80k${method}_lam0.16\\incpcp_timing -> ..\\data\\cdnet2014\\tune80k\\incpcp_lam0.16\\incpcp_timing",
+  "..\\data\\cdnet2014\\tune80k${method}_lam0.16\\orpca_native -> ..\\data\\cdnet2014\\tune80k\\orpca_lam0.16\\orpca_native",
+  "..\\data\\cdnet2014\\tune80k${method}_lam0.16\\orpca_timing -> ..\\data\\cdnet2014\\tune80k\\orpca_lam0.16\\orpca_timing",
+  "..\\data\\cdnet2014\\tune80k${method}_lam0.32\\incpcp_native -> ..\\data\\cdnet2014\\tune80k\\incpcp_lam0.32\\incpcp_native",
+  "..\\data\\cdnet2014\\tune80k${method}_lam0.32\\incpcp_timing -> ..\\data\\cdnet2014\\tune80k\\incpcp_lam0.32\\incpcp_timing"
+ ],
+ "orpca": {
+  "dev_F_post": {
+   "0.01": 0.25000769974629866,
+   "0.02": 0.4433586685248949,
+   "0.04": 0.5961836819190334,
+   "0.08": 0.6366010856091382,
+   "0.16": 0.5378580960496393
+  },
+  "dev_F_raw": {
+   "0.01": 0.18604492604494988,
+   "0.02": 0.3580885963411572,
+   "0.04": 0.5105177465791944,
+   "0.08": 0.5703069051431033,
+   "0.16": 0.5070518110181632
+  },
+  "evaluated_by_rule": [
+   "0.01",
+   "0.02",
+   "0.04",
+   "0.08",
+   "0.16"
+  ],
+  "selected": 0.08,
+  "needs": []
+ },
+ "incpcp": {
+  "dev_F_post": {
+   "0.01": 0.30528200668255545,
+   "0.02": 0.34254704320122664,
+   "0.04": 0.4458177833429473,
+   "0.08": 0.5647605117432398,
+   "0.16": 0.5516627378441932,
+   "0.32": 0.2988705252412208
+  },
+  "dev_F_raw": {
+   "0.01": 0.2596730972973955,
+   "0.02": 0.3025113291178223,
+   "0.04": 0.4006683751106621,
+   "0.08": 0.4891132339686736,
+   "0.16": 0.504463714385818,
+   "0.32": 0.3335048886542847
+  },
+  "evaluated_by_rule": [
+   "0.01",
+   "0.02",
+   "0.04",
+   "0.08",
+   "0.16"
+  ],
+  "selected": 0.08,
+  "needs": []
+ }
+}

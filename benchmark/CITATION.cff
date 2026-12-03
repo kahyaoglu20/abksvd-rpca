@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, please cite it as below."
+title: "Stopped-target benchmark: synthetic stop episodes and CDnet 2014 stop events"
+abstract: >-
+  A generator of synthetic stopped-target episodes with their clean counterparts, the list of
+  stopped-object events of the CDnet 2014 intermittent-object-motion videos derived from the
+  ground truth, and an event-level recall with a cluster bootstrap, for measuring absorption of
+  stopped targets by background models.
+type: dataset
+authors:
+  - family-names: "Kahyaoğlu"
+    given-names: "Ömer"
+    email: "kahyaoglu20@itu.edu.tr"
+    affiliation: "Mathematical Engineering Department, Faculty of Science and Letters, İstanbul Teknik Üniversitesi"
+version: "1.0.0"
+date-released: "2026-12-03"
+license: Apache-2.0
+keywords:
+  - background subtraction
+  - stopped objects
+  - absorption
+  - CDnet 2014
+  - benchmark

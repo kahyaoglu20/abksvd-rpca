@@ -255,3 +255,132 @@ ONNX Runtime 1.20.1; BLAS threads pinned to 1.
 - Result (category F, OR-PCA / incPCP): baseline 0.765 / 0.681, dynamicBackground 0.230 / 0.399, cameraJitter 0.732 / 0.515, shadow 0.683 / 0.617, thermal 0.560 / 0.391, **IOM 0.439 / 0.331**, badWeather 0.660 / 0.566, lowFramerate 0.499 / 0.432, nightVideos 0.445 / 0.377, PTZ 0.218 / 0.156, turbulence 0.265 / 0.646; held-out mean 0.417 / 0.435; all 11 categories 0.500 / 0.465. Cost (idle core, 160×120 grid): OR-PCA 2.6 ms, incPCP 0.3 ms per frame.
 - Conclusion: on IOM the verified loop (0.614) is ahead of all four online baselines (NORST 0.458, OR-PCA 0.439, incPCP 0.331, GRASTA 0.241) and over all 11 categories (0.603 vs 0.500 best baseline). On single development categories NORST and OR-PCA are ahead of it (baseline, camera jitter; NORST thermal; OR-PCA shadow by 0.002) — stated in the extended paper.
 - Status: confirmatory (λ fixed on the development split before these runs)
+
+---
+
+## Release 2.0.0 (J11: response to the external review)
+
+Protocol: `paper/steps/J11_v2_review_response.md`, committed `7fa4c72` before any of the runs
+below; amendments 1–5 (§6 of that file) are dated and say what they precede. Machine as above.
+"Code version" below: the source tree and runner as committed in `6fe8e3d` (the files were not
+modified between the start of the runs and that commit, except where stated).
+
+### P11 — Pre-onset leverages for the a-priori predictors (J11 §3.1)
+- Command: `python experiments/probes/p11_apriori_clean.py --workers 4`
+- Code version: git `6fe8e3d`   Date: 2026-12-03
+- Outputs: `experiments/results/p11/` (120 `pre_*.npz`, `reproduction.json`)
+- Determinism check: the 120 re-run clean passes reproduce the archived post-onset scores and leverages bit for bit (120/120).
+- Status: confirmatory (input of E1-S)
+
+### E1-S — E1 re-scored: secular crossing, partial capture, bracket coverage, a-priori predictors (J11 §3.1)
+- Plan: J11 §3.1 (rules declared before scoring; nothing fitted). Amendment 1 corrects the stated probability of the bracket (≥ 1 − 4/60 ≈ 0.933, not "joint 95 %"); x = ln 60 as declared.
+- Command: `python experiments/e01s_rescore.py` (reads the archived E1 runs and P11)
+- Code version: git `6fe8e3d` (the docstring was corrected after the run, amendment 1; a rerun after the correction gives byte-identical outputs)   Date: 2026-12-03
+- Outputs: `experiments/results/e01s/` (`rescored.csv`, `analysis.json`, `analysis.txt`)
+- Result (2 880 runs with contrast ≥ 10σ): Weyl-bound crossing (the 1.0.0 rule): median |error| 2 frames, 89 % within ×2, median relative error 0.130 [0.114, 0.143], p90 0.75 (soft 1.09, release 0.60); 11 % off by more than ×2. Secular crossing: crossing-time error median 0, IQR [0, +1] (Weyl [−1, 0]); absorption 89 % within ×2, p90 1.00. Partial capture (cos²θ): worse, 80 % within ×2, p90 2.34; release cluster (side 14, f = 0.90, contrast 10, 30 runs) 37 % → 17 % within ×2. Bracket at x = ln 60 contains the measured crossing (or correctly excludes one) in 75 % of runs. A priori: h̄ = r₀(1 − f) 86 % within ×2 (median rel. 0.267), pre-onset mean leverage 83 % (0.240). Spearman ρ of measured D with (γ − κ_det)/(κ h̄) on soft-cleaning ramp runs: 0.78 (n = 809).
+- Conclusion: the secular rule fixes the bias of the crossing time but not the absorption time; the capture refinement failed and is reported as such; the bracket transfers to the truncated estimator only partly.
+- Status: confirmatory
+
+### E10 — Estimator family on synthetic scenes, authors' code (J11 §3.2)
+- Command: `matlab -batch "maxNumCompThreads(1); addpath('experiments/baselines'); e10_family('<baselines>', 'experiments/results/e10/raw.csv')"` (log `experiments/results/e10_log.txt`)
+- Code version: git `6fe8e3d`   Date: 2026-12-03
+- Acceptance (declared): OR-PCA median ratios D(400)/D(200), D(800)/D(400) in [1.6, 2.4]; GRASTA in [0.8, 1.25].
+- Result (5 seeds): GRASTA 1.10, 0.91 (median D 31 frames) — met. OR-PCA 1.26 (outside), 1.91 (inside); median D 41 → 118 frames from t₀ = 200 to 800; line D ≈ 14 + 0.126 t₀. A-priori absolute form over-predicts by ≈ 2.7×; pathwise gain under-predicts (median ratio 0.70).
+- Conclusion: direction confirmed, proportionality not; the family statement is weakened in the papers to what holds (as declared).
+- Status: confirmatory
+
+### P10 — Verifier error rates and correlation of looks (frozen V2 rerun with logging; J11 §3.3)
+- Command: `python experiments/j11_runs.py --dataset <cdnet>/dataset --model <yolov10s.onnx> --out <cdnet>/runs --workers 8 --variants V2log V5 DONLY TP1 TP2 TP5 TP10 TP15 TP30 TP60 TPinf OFFlog` (all J11 CDnet variants in one queue, 347 jobs, 7 340 s); `python experiments/j11_analyse.py --dataset <cdnet>/dataset --runs <cdnet>/runs`
+- Code version: git `6fe8e3d`   Date: 2026-12-03
+- Determinism check: V2log reproduces the J4 V2 confusion matrices on 31/31 videos and its IOM masks bit for bit (12 111 frames); TPinf reproduces J4 V4 (31/31); OFFlog reproduces the archived no-feedback IOM masks (12 111 frames).
+- Result: development α (miss on stopped objects) 0.62 [0.58, 0.65] (717 looks), β (confirm on model errors) 0.05 [0.05, 0.06] (4 107); IOM α 0.80 [0.64, 0.90] (35), β 0.10 [0.07, 0.14] (319). Lag-1 agreement of successive looks: objects 0.79 (154 pairs) vs 0.53 under independence; errors 0.92 (268) vs 0.89. Tramstop: 84 % of V2's false-positive pixels inside verified-track boxes, 88 % inside any protection box. Verifier cost above V0: 19.1 ms/frame against a grant of 16.7 ms (×1.15).
+- Status: confirmatory (measurement on the frozen method)
+
+### V5 — Re-verifying policy, post-freeze variant (J11 §3.4)
+- Code: option `track.revoke_after` (default 0 = never; V2 unchanged; tests added). V5 = V2 with `revoke_after = 2`. Run in the J11 queue above.
+- Result: IOM 0.593 (V2 0.614; exact two-sided p = 0.312, 2 of 6 videos better), development 0.659 (V2 0.651; p = 0.0547). Tramstop false positives ×1.70 (763 560 vs 447 861), 90 % inside protection boxes. Event recall 0.68 [0.48, 0.90] (V2 − V5 +0.069 [−0.004, +0.152]).
+- Conclusion: revocation does not cure lock-in when looks are correlated; V2 stays the frozen method.
+- Status: confirmatory (post-freeze variant, reported next to V2, not replacing it)
+
+### E12 — Detector-only protection (DONLY), post-freeze ablation (J11 §3.7)
+- Definition: no tracker in the protection path; the same ONNX detector (score ≥ 0.3, class-agnostic) on the full frame every 9 frames; its boxes (20 % margin) protected until the next sweep. Run in the J11 queue above (9 796 sweeps).
+- Reading declared before the run: if DONLY ≥ V2 − 0.02 on IOM, the loop's contribution is reframed as avoiding lock-in, not retention.
+- Result: IOM 0.646 (V2 0.614; p = 0.438, 3 of 6), development 0.706 (V2 0.651; p = 0.00342, 20 of 25). Tramstop: 62 164 false-positive pixels, 53 % in protection boxes (V2 447 861, 88 %). Event recall 0.73 [0.51, 0.89]; V2 − DONLY +0.019 [+0.005, +0.035].
+- Conclusion: the reading rule is met and the data go further: the detector carries the gain; the tracker adds a little event-level retention and much lock-in. The explanation through Proposition 3 (re-decision at every sweep; ⌈T_rel/9⌉ = 10 empty sweeps before a stopped object is learned) was derived after seeing the result and is labelled so in the paper.
+- Status: confirmatory (post-freeze ablation; does not replace V2)
+
+### E13 — Protection horizon without a verifier (J11 §3.8)
+- Runs: TP1 … TP60, TPinf (V4 structure) in the J11 queue above.
+- Result: IOM F from 0.466 (T_p = 1 s) to 0.577 (no horizon; best 0.577); development best at T_p = 2 s (0.620), 0.604 without a horizon. IOM stop events: median 3.4 s, 75th percentile 4.6 s, 90th 14.4 s (censored at the end of the video).
+- Status: diagnostic
+
+### E11 — The law on real video (no-feedback IOM runs with logging; J11 §3.5, amendment 2)
+- Runs: OFFlog in the J11 queue above; analysis in `j11_analyse.py` (`experiments/results/j11/e11/`, `e11_curves.csv`).
+- Result: mean leverage per video 0.107–0.117 (mean counted rank 5.7); predicted median absorption age 3.3 s. 6 315 pixel-runs with γ_p > κ_det (6 770 excluded, amendment 2). Ages 3–5 s: measured recall 0.16, predicted survival 0.17; 1–3 s: 0.64 vs 1.00; 77 % of runs lost for ≥ 5 consecutive frames before release (upper bound on flicker); recall 0.04–0.12 beyond 5 s, predicted 0.
+- Conclusion: the law predicts when the front end gives up on a stopped pixel, not its earlier losses.
+- Status: confirmatory (prediction declared before the analysis)
+
+### S1 — Exact paired tests and event-level retention (J11 §3.6)
+- Command: `python experiments/j11_events.py --dataset <cdnet>/dataset --runs <cdnet>/runs --tags paper_off j4_V0 j4_V2 j11_DONLY j11_V5` (`experiments/results/j11_events/`; `j11_events_prelim/` is the first pass on the archived masks only, before the J11 variants existed — same events, kept for the record)
+- Result: exact Wilcoxon, IOM: V2 vs V0 p = 0.0625 two-sided (0.0312 one-sided, 5 of 6), V2 vs no feedback p = 0.156; development: V2 vs V0 p = 0.0296, V2 vs no feedback p < 0.001. 56 stop events (30 in sofa); mean event recall Off 0.33 [0.16, 0.61], V0 0.54 [0.40, 0.78], V2 0.75 [0.53, 0.91] (cluster bootstrap, 5 000 draws); V2 − Off +0.423 [+0.064, +0.569], V2 − V0 +0.212 [−0.163, +0.337].
+- Conclusion: six videos cannot establish the IOM gain at the 5 % level (smallest attainable two-sided p 0.031); stated in both the abstract and the results.
+- Status: confirmatory (re-analysis of existing masks)
+
+### E14a — Baselines with our post-processing (J11 §3.9 a)
+- Command: `python experiments/e14_equalise.py --masks <cdnet>/baselines/<method>_native --cells 20000 --dataset <cdnet>/dataset --out experiments/results/e14/post20k_<method>` for grasta, norst, orpca, incpcp
+- Code version: git `6fe8e3d`   Date: 2026-12-03
+- Determinism check: the grid round trip is exact on every frame; raw re-scoring equals the archived `cm.csv`.
+- Result (development / IOM, with the 5×5 majority filter): GRASTA 0.434 / 0.199, NORST 0.639 / 0.491, OR-PCA 0.665 / 0.463, incPCP 0.529 / 0.279 (authors' rules: 0.462 / 0.241, 0.555 / 0.458, 0.594 / 0.439, 0.521 / 0.331).
+- Conclusion: with our post-processing on its own 20 000-cell grid, OR-PCA is ahead of the frozen loop on the development split (0.665 vs 0.651; at 80 000 cells it is behind, E14b); our advantage on IOM remains and is the detector's.
+- Status: confirmatory
+
+### E14b — Baselines at our grid budget (≤ 80 000 cells) with the filter (J11 §3.9 b, amendments 3–5)
+- Plan: J11 §3.9 (b); amendments 3 (development + IOM only), 4 (path slip) and 5 (GRASTA scope; IOM-only final runs), each before any E14(b) score.
+- Commands: `bash experiments/baselines/e14_queue.sh 3 <method>:<λ>:dev ...` for OR-PCA and incPCP at λ ∈ {0.01, …, 0.32} (queues 1–3, logs `experiments/results/e14_log_*`, `e14_queue*.txt`); `bash experiments/baselines/e14_queue.sh 1 grasta:-:val`; `python experiments/e14_select.py --tune <cdnet>/tune80k --dataset <cdnet>/dataset --fix-paths`; `bash experiments/baselines/e14_queue.sh 2 orpca:0.08:iom incpcp:0.08:iom`; `python experiments/e14_equalise.py --masks <dev root> [<IOM root>] --cells 80000 --dataset <cdnet>/dataset --out experiments/results/e14/post80k_<method> --categories <development + IOM>`
+- Code version: harness git `7243f6d` (MATLAB code unchanged since `6fe8e3d`), scorer git `577dbad`   Date: 2026-12-03
+- Checks: grid round trip exact on every frame of the 31 videos; the development scores of the selected λ reproduce the selection run (incPCP 0.5648 both ways); the stopped `grasta:-:all` job wrote no file (amendment 5).
+- Selection (development F with the 5×5 filter, 80 000 cells; J3 rule): OR-PCA 0.01 0.250, 0.02 0.443, 0.04 0.596, **0.08 0.637**, 0.16 0.538 → λ₂ = 0.08; incPCP 0.01 0.305, 0.02 0.343, 0.04 0.446, **0.08 0.565**, 0.16 0.552 (0.32 0.299, run but not reached by the rule) → λ = 0.08. Both interior.
+- Result (development / IOM, 80 000 cells + filter): GRASTA 0.478 / 0.234, OR-PCA 0.637 / 0.501, incPCP 0.565 / 0.420 (V2 0.651 / 0.614; DONLY 0.706 / 0.646). Against the filtered 20 000-cell masks the larger grid raises every IOM F-measure (GRASTA 0.199, OR-PCA 0.463, incPCP 0.279) and lowers OR-PCA's development F (0.665 → 0.637).
+- Conclusion: at equal grid budget and post-processing, no baseline reaches the frozen loop on IOM or on the development split; with the filter on its own 20 000-cell grid OR-PCA is ahead of it on the development split (E14a). NORST was not run at 80 000 cells.
+- Status: confirmatory (λ selected on the development split before the IOM runs)
+
+### BM — Stopped-object benchmark folder
+- `benchmark/`: the stop-event definition and scorer (`stop_events.py`, wrapping `experiments/j11_events.py`) and the synthetic stopped-target generator (`synthetic_stop.py`, wrapping `experiments/absorption_lib.py`), with README and CITATION, and the event list `iom_stop_events.csv` (`python benchmark/stop_events.py list --dataset <cdnet>/dataset --out benchmark/iom_stop_events.csv`: 56 events, 30 in sofa, as in S1). Smoke tests: `stop_events.py score --tags j4_V2 --draws 200` gives mean event recall 0.751 (S1: 0.75); one synthetic scene generated. No new numbers.
+- Status: tooling
+
+## Release 2.0.0, completion (J12: NORST at our grid budget and clean stopped-object tests)
+
+### E15 — LASIESTA: clean stopped-object test (J12 §3)
+- Plan: J12 §3 — data, protocol, methods, endpoints and predictions (a)–(d) committed in `352f0e0` before any method ran on LASIESTA.
+- Data: 20 static-camera LASIESTA sequences (archives over HTTPS with `curl --ssl-no-revoke`: the "TLS failure" of D32 was Windows' certificate-revocation check being offline); converted by `python experiments/j12_prepare.py lasiesta --raw <lasiesta>/raw --out <lasiesta>/dataset --first 51` (`experiments/results/j12/lasiesta_summary.json`; white labels match the XML periods frame for frame).
+- Commands: `python experiments/j12_clean_runs.py --dataset <lasiesta>/dataset --model <data>/models/yolov10s/model.onnx --out <lasiesta>/runs --results experiments/results/j12/lasiesta --workers 6 --variants OFFlog V0 V2log DONLY V5` (100 jobs, 366 s); `bash experiments/baselines/j12_clean_queue.sh <N> <lasiesta>/dataset <lasiesta>/baselines grasta:-:20000 norst:-:20000 orpca:0.08:20000 incpcp:0.16:20000 grasta:-:80000 norst:-:80000 orpca:0.08:80000 incpcp:0.08:80000` (8 jobs × 20 sequences, 0 errors); `python experiments/j12_clean_analyse.py --root <lasiesta> --results experiments/results/j12/lasiesta`; post hoc `python experiments/j12_fp_location.py --root <lasiesta> --out experiments/results/j12/lasiesta/fp_location.json`.
+- Code version: runner `352f0e0`, analysis `cb1bc4f`   Date: 2026-12-03
+- Checks: grid round trip exact on every frame (0 bad frames); every method complete on all 20 sequences.
+- Result (mean F; static-object recall pooled over the three stops; event recall over 82 events): no feedback 0.504 / 0.01 / 0.21; V0 0.475 / 0.04 / 0.30; V2 0.502 / 0.19 / 0.51; DONLY 0.603 / 0.83 / 0.75; V5 = V2. Baselines, authors' rule / equalised: GRASTA 0.605 / 0.579 (static 0.03 / 0.02), NORST 0.397 / 0.526 (0.68 / 0.67), OR-PCA 0.711 / 0.746 (0.08 / 0.07), incPCP 0.688 / 0.734 (0.10 / 0.30). Exact two-sided Wilcoxon, n = 20: DONLY vs V2 18/20, p = 0.00032; DONLY vs off 15/20, p = 0.0012; V2 vs off p = 0.898; V0 vs off 6/20, p = 0.0056; DONLY vs OR-PCA (eq.) 5/20, p = 0.0153; vs incPCP (eq.) p = 0.017; vs NORST (eq.) p = 0.23. Law (8 330 pixel-runs): 3–5 s measured 0.05, predicted 0.10 (supported by the declared rule); 1–3 s measured 0.38, predicted 1.00.
+- Predictions: (a) holds; (b) holds for DONLY only (V0, V2 at the level of no feedback; the declared reason, a detector miss, is not what happened); (c) fails (no feedback loses the person before release); (d) holds.
+- Diagnostics (post hoc, labelled so): V2's verified boxes cover 13 % (I_CA_02) and 6 % (I_MB_01) of the foreground stopped ≥ 3 s, DONLY's 100 %; tracks fragment. False-positive rate: off 2.0 %, V2 2.8 %, DONLY 1.9 %, OR-PCA (eq.) 0.37 %, incPCP (eq.) 0.92 %; 53 % of off's false positives lie > 24 px from any object.
+- Conclusion: on data never used in the design, detector-only protection retains stopped objects and raises F; the verified loop's CDnet gain does not transfer; the law's release prediction holds again. Two baselines that retain far fewer stopped pixels (OR-PCA 0.07, incPCP 0.30) lead in overall F because the CDnet-selected front end raises many more false alarms here; nothing was retuned.
+- Status: confirmatory (preregistered)
+
+### E14c — NORST at our grid budget through the operator form of its CGLS step (J12 §2)
+- Plan: J12 §2 (`dba5d97`): the projection of NORST's CGLS step applied as a function handle instead of a formed matrix (`run_baseline.m`, option `cgls_operator`), with an equivalence criterion (≤ 0.1 % of ROI pixels, IOM F within 0.005) declared before any run.
+- Check: `bash experiments/baselines/j12_norst_queue.sh <N> 20000 <cdnet>/norst_op20k <the six IOM videos>`; `python experiments/j12_norst_equiv.py --dataset <cdnet>/dataset --dense <cdnet>/baselines/norst_native --operator <cdnet>/norst_op20k/norst_native --out experiments/results/j12/norst_equiv.json`: no pixel differs on any of 12 111 frames; IOM F 0.4581 both ways. Pass.
+- Commands: `bash experiments/baselines/j12_norst_queue.sh 3 80000 <cdnet>/baselines80k <the 25 development and 6 IOM videos>` (logs `experiments/results/j12_norst_80000_*.txt`); `python experiments/e14_equalise.py --masks <cdnet>/baselines80k/norst_native --cells 80000 --dataset <cdnet>/dataset --out experiments/results/e14/post80k_norst --categories baseline dynamicBackground cameraJitter shadow thermal intermittentObjectMotion`.
+- Code version: harness `3dfb68c` (MATLAB code unchanged since `dba5d97`)   Date: 2026-12-03
+- Checks: grid round trip exact on every frame of the 31 videos. A queue controller stopped earlier had survived and re-ran some videos in parallel with the queue; the method is deterministic, so the masks are the same, and scoring waited until every MATLAB process had ended.
+- Result (development / IOM, 80 000 cells + 5×5 filter): 0.627 / 0.494 (20 000 cells + filter 0.639 / 0.491; authors' rule 0.555 / 0.458). V2: 0.651 / 0.614; DONLY 0.706 / 0.646.
+- Conclusion: as for OR-PCA, the larger grid lowers NORST's development F-measure and raises its IOM F-measure slightly; at equal grid budget and post-processing no baseline reaches the frozen loop on IOM or on the development split. E14's table is complete.
+- Status: confirmatory (settings fixed before the run)
+
+### E16 — SBM-RGBD: a second clean stopped-object test (J12 §4)
+- Plan: J12 §4 — data, protocol, methods, endpoints and predictions (a)–(d) committed in `d3d4608` before any method ran on SBM-RGBD; amendment 1 (secondary categories, `10d0194`, `ec3c9ea`) before any secondary run, with our variants' IntermittentMotion scores already seen; amendment 2 (NORST and incPCP not on Bootstrapping, `0e8c698`) before any secondary baseline result.
+- Data: RGB channel only, 33 videos of 640 × 480; `python experiments/j12_prepare.py sbmrgbd --raw <sbmrgbd>/raw --out <sbmrgbd>/dataset` (frames without ground truth are filled with 170, ignored by the official rule); summaries `experiments/results/j12/sbmrgbd_summary.json`, `sbmrgbd2_summary.json`. The secondary categories were converted and run in separate folders and merged before scoring.
+- Commands: `python experiments/j12_clean_runs.py --dataset <sbmrgbd>/dataset --model <data>/models/yolov10s/model.onnx --out <sbmrgbd>/runs --results experiments/results/j12/sbmrgbd --workers 6 --variants OFFlog V0 V2log DONLY V5` (secondary: the same on `dataset2`, results in `sbmrgbd2/`, 135 jobs); `bash experiments/baselines/j12_clean_queue.sh 4 <dataset> <baselines> norst:-:80000:Bootstrapping norst:-:20000:Bootstrapping incpcp:0.16:20000:Bootstrapping incpcp:0.08:80000:Bootstrapping grasta:-:20000 orpca:0.08:20000 grasta:-:80000 orpca:0.08:80000`; `python experiments/j12_clean_analyse.py --root <sbmrgbd> --results experiments/results/j12/sbmrgbd --no-events --skip norst:Bootstrapping incpcp:Bootstrapping`; primary endpoints alone: the same with `--results experiments/results/j12/sbmrgbd_im --categories IntermittentMotion`; post hoc `python experiments/j12_exposure.py --root <sbmrgbd> --out experiments/results/j12/sbmrgbd/exposure_shelves.json`.
+- Code version: protocol `0e8c698`, analysis `8918c4e`   Date: 2026-12-03
+- Checks: every method complete on every video it is run on (33; NORST and incPCP 28); grid round trip exact on every frame; the IntermittentMotion scores are the same from the merged root as before the merge. A first baseline launch stalled on Bootstrapping (NORST's initialisation received no frames) and was stopped, its partial output deleted unscored.
+- Result, IntermittentMotion (six videos, mean F): no feedback 0.310, V0 0.301, V2 0.410, DONLY 0.316, V5 = V2; authors' rule / equalised: GRASTA 0.360 / 0.362, NORST 0.512 / 0.532, OR-PCA 0.407 / 0.440, incPCP 0.474 / 0.536. Exact two-sided Wilcoxon, n = 6: DONLY vs V2 p = 0.438, V2 vs off p = 0.156, DONLY vs off p = 1; no comparison with a baseline is significant (smallest p = 0.094, DONLY vs incPCP).
+- Predictions: (a) DONLY not below V2: fails. (b) no protected variant above no feedback by more than 0.05 where an object is moved: fails (DONLY +0.090 on movedBackground2). (c) DONLY above no feedback on abandoned2: fails (0.156 vs 0.237). (d) no direction was predicted.
+- Result, secondary (mean F over the five categories every method runs on, 22 videos): no feedback 0.469, V0 0.490, V2 0.540, DONLY 0.567; NORST 0.648 / 0.673, incPCP 0.510 / 0.624, OR-PCA 0.543 / 0.552, GRASTA 0.402 / 0.398. Ours over all six secondary categories: 0.477, 0.496, 0.542, 0.572.
+- Diagnostic (post hoc, one video, patch chosen by eye): on Shelves the grey level of an unoccluded background patch moves between 71 and 119 as the camera's exposure follows the person; DONLY has 3 236 700 false-positive pixels there against 186 887 without feedback. Without Shelves the IntermittentMotion means are 0.282 (off), 0.375 (V2), 0.352 (DONLY): the exposure explains DONLY's loss against no feedback, not all of its loss against V2.
+- Conclusion: the detector-only gain of CDnet and LASIESTA does not recur on this stopped-object category; re-protecting a box at every sweep also stops adaptation beneath it. Baselines lead on this dataset.
+- Status: confirmatory (preregistered; the diagnostic is post hoc)

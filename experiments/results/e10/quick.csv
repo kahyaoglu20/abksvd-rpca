@@ -1,0 +1,3 @@
+method,seed,t0,measured,pred_apriori,pred_path
+orpca,1,200,32,83.8,19
+grasta,1,200,30,NaN,-1

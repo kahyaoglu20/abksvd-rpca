@@ -48,6 +48,7 @@ class TrackerConfig:
     reject_after: int = 2          # vision-model misses (without any hit) before rejecting
     label_decay: float = 0.9
     still_radius: float = 1.0      # body sizes the centre must leave its anchor by to count as travelling
+    revoke_after: int = 0          # consecutive vision-model misses that revoke a verification; 0: never
 
     def validate(self) -> None:
         if not 0.0 <= self.low_score <= self.high_score <= 1.0:
@@ -56,11 +57,14 @@ class TrackerConfig:
             raise ValueError("track.n_init, track.max_coast_s and track.gate_chi2 must be positive")
         if self.still_radius <= 0:
             raise ValueError("track.still_radius must be positive")
+        if self.revoke_after < 0:
+            raise ValueError("track.revoke_after must be >= 0")
 
 
 class _Track:
     __slots__ = ("id", "kf", "w", "h", "state", "hits", "misses", "born", "last_seen", "score",
-                 "labels", "ai_hits", "ai_misses", "last_verified", "origin", "moved", "still_since", "anchor")
+                 "labels", "ai_hits", "ai_misses", "ai_miss_run", "last_verified", "origin", "moved",
+                 "still_since", "anchor")
 
     def __init__(self, tid: int, det: Detection, t: float, cfg: TrackerConfig, R: np.ndarray) -> None:
         self.id = tid
@@ -72,6 +76,7 @@ class _Track:
         self.score = det.score
         self.labels: dict[str, float] = {}
         self.ai_hits = self.ai_misses = 0
+        self.ai_miss_run = 0           # vision-model misses since the last hit
         self.last_verified = -np.inf
         self.origin = det.center
         self.moved = False             # travelled more than twice its own size since birth
@@ -92,9 +97,14 @@ class _Track:
         name = max(self.labels, key=self.labels.get)
         return name, self.labels[name] / max(sum(self.labels.values()), 1e-9)
 
-    def view(self, t: float) -> TrackView:
+    def view(self, t: float, revoke_after: int = 0) -> TrackView:
         name, conf = self.label
         verified = None if self.ai_hits + self.ai_misses == 0 else self.ai_hits > 0
+        if verified and revoke_after and self.ai_miss_run >= revoke_after:
+            # Re-verifying policy: a verification lapses after ``revoke_after`` consecutive empty
+            # looks, so a region the model confirmed once cannot stay protected for the life of
+            # the track on the strength of that one look. 0 keeps the verify-once rule.
+            verified = False
         return TrackView(self.id, self.state, self.bbox, self.kf.velocity, float(self.score), name,
                          float(conf), float(t - self.born), self.hits, self.misses, verified, self.moved,
                          float(t - self.still_since) if self.still_since is not None else 0.0)
@@ -153,7 +163,7 @@ class Tracker:
 
     def views(self, include_rejected: bool = False) -> list[TrackView]:
         t = self._t or 0.0
-        return [tr.view(t) for tr in self._tracks
+        return [tr.view(t, self.config.revoke_after) for tr in self._tracks
                 if include_rejected or tr.state is not TrackState.REJECTED]
 
     def verify(self, track_id: int, found: bool, label: str | None = None, score: float = 0.0,
@@ -165,6 +175,7 @@ class Tracker:
         tr.last_verified = self._t or 0.0
         if found:
             tr.ai_hits += 1
+            tr.ai_miss_run = 0
             if label:
                 self._vote(tr, label, score)
             if bbox is not None:                      # models give better extents than blobs
@@ -173,6 +184,7 @@ class Tracker:
                 tr.state = TrackState.CONFIRMED
         else:
             tr.ai_misses += 1
+            tr.ai_miss_run += 1
             if tr.ai_hits == 0 and tr.ai_misses >= self.config.reject_after \
                     and tr.state is not TrackState.REJECTED:
                 tr.state = TrackState.REJECTED
@@ -238,6 +250,7 @@ class Tracker:
             self._vote(tr, det.label, det.label_score or det.score)
         if det.source is not DetectionSource.MOTION:   # a model saw it (sweep or fused look)
             tr.ai_hits += 1
+            tr.ai_miss_run = 0
             tr.last_verified = t
         if tr.state is TrackState.TENTATIVE and tr.hits >= self.config.n_init:
             tr.state = TrackState.CONFIRMED
