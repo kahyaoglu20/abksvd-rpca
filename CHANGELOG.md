@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.1.0 — 2026-12-03
+
+No result or number changes.
+
+- The letter now fills its four pages: a figure of the two absorption mechanisms, and a section on
+  what the law implies for protecting stopped targets, with a proposition, the lock-in rule, a figure
+  and the table of the clean tests (decision D53).
+- The frames of the key formulas use the papers' own colours; they had fallen back to the defaults of
+  the box package. The tables mark the best value of each column.
+- Journal and proceedings names are abbreviated.
+- The README opens with the two papers.
+
 ## 2.0.2 — 2026-12-03
 
 - The AI-use statements say who the author is and how the assistant was used (decision D52). No

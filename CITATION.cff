@@ -15,7 +15,7 @@ authors:
     email: "kahyaoglu20@itu.edu.tr"
     affiliation: "Mathematical Engineering Department, Faculty of Science and Letters, İstanbul Teknik Üniversitesi"
 repository-code: "https://github.com/kahyaoglu20/abksvd-rpca"
-version: "2.0.2"
+version: "2.1.0"
 date-released: "2026-12-03"
 license: Apache-2.0
 keywords:

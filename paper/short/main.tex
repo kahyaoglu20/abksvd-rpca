@@ -1,5 +1,5 @@
-% Letter version (IEEE Signal Processing Letters format), release 2.0.0: the absorption law only.
-% The feedback loop and the CDnet evaluation are in the extended paper (paper/extended).
+% Letter version (IEEE Signal Processing Letters format), release 2.1.0: the absorption law and
+% what it implies for protection. The feedback loop is studied in the extended paper (paper/extended).
 % Every number is a macro from ../generated/numbers.tex or a table from ../generated/,
 % every plot a PDF from ../figures/, all written by ../scripts/make_artifacts.py from the raw
 % results in experiments/.
@@ -20,6 +20,7 @@
 \newtheorem{lemma}{Lemma}
 \newtheorem{theorem}{Theorem}
 \newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
 
 % results in tinted boxes with an accent rule; proofs behind a thin rule; key formulas framed
 \tcbset{
@@ -28,11 +29,13 @@
     before skip=5pt plus 6pt minus 1pt, after skip=4pt plus 6pt minus 1pt},
   proofbox/.style={blanker, breakable, borderline west={0.6pt}{0pt}{vizink!40}, left=5pt,
     before skip=2pt plus 3pt, after skip=5pt plus 6pt minus 1pt},
-  highlight math style={enhanced, colback=vizorange!7, colframe=vizorange!80, boxrule=0.4pt,
-    arc=1pt, left=2pt, right=2pt, top=1pt, bottom=1pt}}
+  rulebox/.style={resultbox, colback=vizaqua!6, colframe=vizaqua}}
+\tcbsetforeverylayer{highlight math style={enhanced, colback=vizorange!7, colframe=vizorange!80,
+    boxrule=0.4pt, arc=1pt, left=2pt, right=2pt, top=1pt, bottom=1pt, boxsep=1pt}}
 \tcolorboxenvironment{lemma}{resultbox}
 \tcolorboxenvironment{theorem}{resultbox}
 \tcolorboxenvironment{corollary}{resultbox}
+\tcolorboxenvironment{proposition}{rulebox}
 \tcolorboxenvironment{IEEEproof}{proofbox}
 
 \newcommand{\R}{\mathbb{R}}
@@ -74,7 +77,8 @@ size. On the implemented estimator the law predicts \EoneWithinTwoPct\,\% of
 \EoneHead{} synthetic absorption times within a factor of two; on real video
 it predicts when a stopped pixel is given up, not its earlier losses, on
 CDnet~2014 and, under a test declared before the runs, on a dataset never
-used in the design.
+used in the design. Masking a stopped target prevents its absorption, but
+residuals alone cannot tell it from a permanent change of the background.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -100,9 +104,10 @@ streaming subspace models: a per-pixel recursive least-squares ramp whose
 gain is the leverage of the current frame (Section~\ref{sec:reg}), a
 high-probability bracket for the competing rank-crossing event
 (Section~\ref{sec:law}), a generic-gain form that covers several trackers,
-and tests on the implemented estimator, across estimators and on real video
-(Section~\ref{sec:tests}). How a tracker can protect stopped targets, and
-what that costs, is the subject of a companion paper.
+tests on the implemented estimator, across estimators and on real video
+(Section~\ref{sec:tests}), and what the law implies for protecting stopped
+targets (Section~\ref{sec:protect}); a companion paper treats such feedback
+in full.
 
 \section{Each Pixel Is a Regression on the Scores}\label{sec:reg}
 
@@ -141,7 +146,7 @@ $w_{p,t}=w_{p,t-1}+R_t^{-1}z_t\iota_{t,p}$, with innovation
 $\iota_{t,p}=c_{t,p}-w_{p,t-1}^\top z_t$, and the fit of frame $t$ moves by
 $h_t\iota_{t,p}$ with the leverage
 \begin{equation}\label{eq:lev}
-\tcbhighmath{h_t=z_t^\top R_t^{-1}z_t=\frac{\eta_t}{f+\eta_t},\qquad\eta_t=z_t^\top R_{t-1}^{-1}z_t.}
+\tcbhighmath{h_t=z_t^\top R_t^{-1}z_t=\frac{\eta_t}{f+\eta_t},\quad\eta_t=z_t^\top R_{t-1}^{-1}z_t.}
 \end{equation}
 Under (A2), the leverages are those of the background without the target.
 \end{lemma}
@@ -231,7 +236,19 @@ $A\sum_jf^j\iota_{t-j}^2/(\tau/\hat\sigma^2-d'f^j)\ge1$ discounts old
 innovations. Part~(b) bounds $T$; it bounds $s_{r+1}^2$ from above exactly
 and from below only up to the coupling of the counted and uncounted blocks.
 We take the absorption time as $\min(\Dlev,D_{\mathrm{rank}})$, assuming that
-a counted component absorbs the target at once.
+a counted component absorbs the target at once. Fig.~\ref{fig:mech} shows both
+mechanisms: the small target goes by the ramp (predicted \TraceSmallPred,
+measured \TraceSmallMeas{} frames), the large one at the predicted crossing.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../figures/fig_mechanism.pdf}
+\caption{The two mechanisms on the implemented estimator (synthetic, $f=0.97$,
+contrast $10\sigma$, soft cleaning). Top: residual of the stopped target and the
+ramp predicted from the clean background. Bottom: counted rank with and without
+the target.}
+\label{fig:mech}
+\end{figure}
 
 \begin{corollary}[Estimator family]\label{cor:family}
 (i)~Weighted RLS (forgetting iSVD under (A1)--(A2), PAST, PETRELS):
@@ -335,6 +352,74 @@ release.}
 \label{fig:e11}
 \end{figure}
 
+\section{What the Law Implies for Protection}\label{sec:protect}
+
+By Theorem~\ref{thm:law}(a), a pixel whose innovation is withheld ($\iota_t=0$)
+is never absorbed, so a tracker or an object detector can keep a stopped target
+by masking its box. The same mask also keeps an error of the model alive, such as
+the ghost of an object that has left, and residuals cannot separate the two.
+
+\begin{proposition}[Residuals are not enough]\label{prop:resid}
+Let an operator depend on the data only through the residuals of the model, and
+let a target that stops on $\Omega$ at $t_0$ and a permanent change of the
+background on $\Omega$ at $t_0$ produce the same residuals. Then, at every age
+$a$ after $t_0$,
+\begin{equation}\label{eq:resid}
+\tcbhighmath{\mathrm{recall}_{\text{target}}(a)=\text{false-alarm rate}_{\text{change}}(a).}
+\end{equation}
+\end{proposition}
+\begin{IEEEproof}
+The decisions are one measurable function of the residuals and of internal
+randomness, so they have the same law in both cases.
+\end{IEEEproof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../figures/fig_lasiesta.pdf}
+\caption{LASIESTA: recall on the pixels of two stopped objects. NORST: the
+baseline that keeps stopped objects best.}
+\label{fig:las}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{F-measure, and recall on stopped objects.}\label{tab:clean}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\input{../generated/tab_clean.tex}\\[2pt]
+IOM, IM: categories with stopped objects. Dev.: development set. Stopped: recall on
+stopped pixels. Events: mean recall per stop. $^\dagger$Our runs, authors' rule,
+same grid budget and filter.
+\end{table}
+
+Protection therefore needs evidence from outside the residuals. We compare three
+sources on a front end fixed on 25 CDnet videos (Table~\ref{tab:clean}): V0 masks
+the tracks that have moved, for at most 15\,s; V2 also lets an object detector
+\cite{wang2024yolov10} confirm each track, once; DO drops the tracker, runs the
+detector on every ninth frame and masks its boxes until the next sweep. On
+LASIESTA, with the protocol and the predictions declared before any run, recall on
+stopped objects is \LasStOff{} without feedback, \LasStVtwo{} with V2 and
+\LasStDonly{} with DO (Fig.~\ref{fig:las}); DO beats V2 in
+\LasDonlyVsVtwoWins{} of 20 sequences ($p\LasDonlyVsVtwoPRel$, Wilcoxon).
+
+Counting confirmations explains the difference (we derived this after the result).
+If each look confirms an error of the model with probability $\beta$, independently,
+then
+\begin{equation}\label{eq:lock}
+\tcbhighmath{\begin{aligned}
+&\text{confirm once:}&&P(\text{lock-in})=1-(1-\beta)^{k_r}\\
+&\text{revoke at $k$ misses:}&&\E[\text{looks}]=\frac{(1-\beta)^{-k}-1}{\beta}
+\end{aligned}}
+\end{equation}
+V2 takes the first line: one false confirmation in the $k_r$ looks at a track
+protects the error for the life of the track. DO takes the second with $k=1$: a
+confirmed error loses its protection at the next empty sweep.
+
+The gain is not general. OR-PCA and incremental PCP lead in overall F-measure, and in the
+stopped-object category of SBM-RGBD \cite{camplani2017sbm}, tested the same way,
+DO falls below V2 and no difference is significant: in the video we examined, the
+exposure of the camera changes while the masked background cannot follow.
+
 \section{Conclusion}
 
 Under the projection approximation, a forgetting subspace model learns each
@@ -343,7 +428,8 @@ absorbed by a ramp whose gain is the leverage, independently of its size,
 unless its leak first lifts the top uncounted eigenvalue of the window over
 the rank threshold, which a secular equation brackets. The same reasoning
 with a generic gain separates estimators whose absorption slows as the
-stream grows from those whose absorption does not. Open are a bound on the
+stream grows from those whose absorption does not. Withholding the
+innovation protects a stopped target and stops adaptation in the same place. Open are a bound on the
 coupling between counted and uncounted blocks, which would make the
 crossing bracket a statement about the estimator, and the release cluster of
 our synthetic runs.

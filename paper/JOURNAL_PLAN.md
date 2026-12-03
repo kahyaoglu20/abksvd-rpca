@@ -14,7 +14,7 @@ Tracker-Guided Streaming Subspace Background Models** (working title).
 
 Target venue (to confirm with the user): *Signal Processing* (Elsevier) —
 analysis plus validated experiments on public benchmarks; alternative
-*IEEE Transactions on Circuits and Systems for Video Technology*.
+*IEEE Transactions on Circuits and Systems for Video Technology*. 
 
 ## 2. Claims ledger
 

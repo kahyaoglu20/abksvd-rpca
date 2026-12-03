@@ -620,46 +620,50 @@ def fig_mechanism() -> None:
     """Fig.: residual contrast of a stopped target vs the law (experiments/e01_traces.py)."""
     meta = json.loads((RES / "e01_traces" / "meta.json").read_text())
     clean_rank = np.array(meta["clean_rank"])
-    fig, axes = plt.subplots(2, 2, figsize=(style.COLUMN, 1.9), sharex=True,
-                             gridspec_kw={"height_ratios": (2.4, 1.0), "hspace": 0.12, "wspace": 0.12})
-    span = 60
-    for col, side in enumerate((4, 32)):
-        a = np.loadtxt(RES / "e01_traces" / f"side{side}.csv", delimiter=",", skiprows=1)
-        k, zm, rank, zp = a[:span, 0], a[:span, 1], a[:span, 2], a[:span, 3]
-        top, bot = axes[0, col], axes[1, col]
-        top.axhline(meta["kappa_det"], color=style.GREY, lw=0.8, ls=":")
-        top.plot(k, zm, color=style.BLUE, label="measured")
-        top.plot(k, zp, color=style.ORANGE, ls="--", label="predicted (Lemma 2)")
-        cross = meta[f"side{side}_pred_crossing"]
-        if 0 <= cross < span:
-            top.axvline(cross, color=style.INK, lw=0.7, ls="-.")
-            top.text(cross + 1.5, 6.9, "predicted\ncrossing", fontsize=6.2, color=style.INK, va="top")
-        top.set_ylim(0, 11)
-        top.set_yticks([0, 5, 10])
-        top.set_title(rf"$|\Omega|={side * side}$", pad=2)
-        bot.step(k, clean_rank[:span], where="post", color=style.GREY, lw=0.9, label="no target")
-        bot.step(k, rank, where="post", color=style.BLUE, lw=0.9, label="with target")
-        bot.set_ylim(0.5, 4.5)
-        bot.set_yticks([1, 2, 3, 4])
-        bot.set_xlabel("frames since the stop")
-    axes[0, 0].text(span - 1, meta["kappa_det"] + 0.25, r"$\kappa_{\mathrm{det}}$", ha="right", fontsize=6.5,
-                    color=style.MUTED)
     for side, name in ((4, "Small"), (32, "Large")):
         a = np.loadtxt(RES / "e01_traces" / f"side{side}.csv", delimiter=",", skiprows=1)
         mac(f"Trace{name}Meas", str(int(np.argmax(a[:, 1] < meta["kappa_det"]))))
         mac(f"Trace{name}Pred", str(int(np.argmax(a[:, 3] < meta["kappa_det"]))))
         mac(f"Trace{name}Area", str(side * side))
     mac("TraceLargeCross", str(meta["side32_pred_crossing"]))
-    axes[0, 0].set_ylabel(r"residual contrast ($\sigma$)")
-    axes[1, 0].set_ylabel("counted rank")
-    axes[0, 1].tick_params(labelleft=False)
-    axes[1, 1].tick_params(labelleft=False)
-    axes[0, 1].legend(loc="center", bbox_to_anchor=(0.52, 0.2), handlelength=1.3, handletextpad=0.4,
-                      borderaxespad=0.1,
-                      fontsize=6.0)
-    axes[1, 0].legend(*axes[1, 1].get_legend_handles_labels(), loc="upper left", handlelength=1.2, ncol=2,
-                      columnspacing=0.8, borderaxespad=0.1)
-    style.save(fig, FIG / "fig_mechanism.pdf")
+    span = 60
+    text = {"en": ("measured", "predicted (Lemma 2)", "predicted\ncrossing", "no target", "with target",
+                   "frames since the stop", r"residual contrast ($\sigma$)", "counted rank", "fig_mechanism.pdf"),
+            "tr": ("ölçülen", "öngörülen (Önsav 2)", "öngörülen\ngeçiş", "hedefsiz", "hedefli",
+                   "duruştan beri kare", r"artık kontrast ($\sigma$)", "sayılan rank", "fig_mechanism_tr.pdf")}
+    for meas, pred, crossing, without, with_t, xlabel, ytop, ybot, out in text.values():
+        fig, axes = plt.subplots(2, 2, figsize=(style.COLUMN, 1.9), sharex=True,
+                                 gridspec_kw={"height_ratios": (2.4, 1.0), "hspace": 0.12, "wspace": 0.12})
+        for col, side in enumerate((4, 32)):
+            a = np.loadtxt(RES / "e01_traces" / f"side{side}.csv", delimiter=",", skiprows=1)
+            k, zm, rank, zp = a[:span, 0], a[:span, 1], a[:span, 2], a[:span, 3]
+            top, bot = axes[0, col], axes[1, col]
+            top.axhline(meta["kappa_det"], color=style.GREY, lw=0.8, ls=":")
+            top.plot(k, zm, color=style.BLUE, label=meas)
+            top.plot(k, zp, color=style.ORANGE, ls="--", label=pred)
+            cross = meta[f"side{side}_pred_crossing"]
+            if 0 <= cross < span:
+                top.axvline(cross, color=style.INK, lw=0.7, ls="-.")
+                top.text(cross + 1.5, 6.9, crossing, fontsize=6.2, color=style.INK, va="top")
+            top.set_ylim(0, 11)
+            top.set_yticks([0, 5, 10])
+            top.set_title(rf"$|\Omega|={side * side}$", pad=2)
+            bot.step(k, clean_rank[:span], where="post", color=style.GREY, lw=0.9, label=without)
+            bot.step(k, rank, where="post", color=style.BLUE, lw=0.9, label=with_t)
+            bot.set_ylim(0.5, 4.5)
+            bot.set_yticks([1, 2, 3, 4])
+            bot.set_xlabel(xlabel)
+        axes[0, 0].text(span - 1, meta["kappa_det"] + 0.25, r"$\kappa_{\mathrm{det}}$", ha="right", fontsize=6.5,
+                        color=style.MUTED)
+        axes[0, 0].set_ylabel(ytop)
+        axes[1, 0].set_ylabel(ybot)
+        axes[0, 1].tick_params(labelleft=False)
+        axes[1, 1].tick_params(labelleft=False)
+        axes[0, 1].legend(loc="center", bbox_to_anchor=(0.52, 0.2), handlelength=1.3, handletextpad=0.4,
+                          borderaxespad=0.1, fontsize=6.0)
+        axes[1, 0].legend(*axes[1, 1].get_legend_handles_labels(), loc="upper left", handlelength=1.2, ncol=2,
+                          columnspacing=0.8, borderaxespad=0.1)
+        style.save(fig, FIG / out)
 
 
 def fig_iom_bars() -> None:
@@ -1732,21 +1736,27 @@ def j12() -> None:
                "\\midrule"]
         cd = {"Off": ("OffIOM", "OffDev"), "Vzero": ("VzeroIOM", "VzeroDev"), "Vtwo": ("VtwoIOM", "VtwoDev"),
               "Donly": ("DonlyIOM", "DonlyDev")}
+        body: list[list[str]] = []
         for tr, en, k, _, _ in rows:
             line = [tr if lang == "tr" else en, cell(cd[k][0]), cell(cd[k][1]), cell(f"LasF{k}"), cell(f"LasSt{k}"),
                     cell(f"LasEv{k}")]
             if sbm_cols:
                 line.append(cell(f"SbmIm{k}"))
-            out.append(" & ".join(line) + " \\\\")
-        out.append("\\midrule")
+            body.append(line)
         for label, b in BASELINES:
             B = b.capitalize()
             line = [label + "$^\\dagger$", cell(f"Eq{B}EightyIOM"), cell(f"Eq{B}EightyDev"), cell(f"LasF{B}Eq"),
                     cell(f"LasSt{B}Eq"), cell(f"LasEv{B}Eq")]
             if sbm_cols:
                 line.append(cell(f"SbmIm{B}Eq"))
-            out.append(" & ".join(line) + " \\\\")
-        out += ["\\bottomrule", "\\end{tabular}"]
+            body.append(line)
+        for c in range(1, ncol):                                            # the best value of each column in bold
+            best = max(float(r[c]) for r in body if r[c] != "--")
+            for r in body:
+                if r[c] != "--" and float(r[c]) == best:
+                    r[c] = f"\\textbf{{{r[c]}}}"
+        lines = [" & ".join(r) + " \\\\" for r in body]
+        out += lines[:len(rows)] + ["\\midrule"] + lines[len(rows):] + ["\\bottomrule", "\\end{tabular}"]
         (GEN / ("tab_clean_tr.tex" if lang == "tr" else "tab_clean.tex")).write_text("\n".join(out) + "\n",
                                                                                   encoding="utf8")
 

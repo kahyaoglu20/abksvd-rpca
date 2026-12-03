@@ -1,18 +1,25 @@
 # The Leverage Law of Absorption in Streaming Subspace Background Models, with Design Rules for Feedback
 
-> **Preprint — work in progress.** The manuscripts in `paper/` are unpublished drafts
-> (a letter prepared for *IEEE Signal Processing Letters* and an extended version). They
-> have not yet been peer-reviewed or reviewed by my advisor, and their results and wording
-> may change. Please cite them as preprints.
-
-[Letter (PDF)](paper/short/main.pdf) · [Extended version (PDF)](paper/extended/main.pdf) · [Project page](https://kahyaoglu20.github.io/#abksvd-rpca) · [Portfolio](https://kahyaoglu20.github.io)
-
 Ömer Kahyaoğlu — Mathematical Engineering Department, Faculty of Science and Letters,
 İstanbul Teknik Üniversitesi (kahyaoglu20@itu.edu.tr)
 
-*Release 2.0.2 (2026-12-03). What changed since 1.0.0, and why: `CHANGELOG.md`,
+## Read the papers
+
+| [<img src="docs/cover_letter.png" width="330" alt="First page of the letter">](paper/short/main.pdf) | [<img src="docs/cover_extended.png" width="330" alt="First page of the extended version">](paper/extended/main.pdf) |
+|:---:|:---:|
+| **Letter** · 4 pages<br>The law, its tests and what it implies<br>[**Read**](paper/short/main.pdf) · [Download PDF](https://github.com/kahyaoglu20/abksvd-rpca/releases/latest/download/kahyaoglu-leverage-law-letter.pdf) | **Extended version** · 49 pages<br>Full proofs, feedback rules and every experiment<br>[**Read**](paper/extended/main.pdf) · [Download PDF](https://github.com/kahyaoglu20/abksvd-rpca/releases/latest/download/kahyaoglu-leverage-law-extended.pdf) |
+
+> **Preprints, work in progress.** Both papers are unpublished drafts (the letter is prepared for
+> *IEEE Signal Processing Letters*). They have not yet been peer-reviewed or reviewed by my advisor,
+> and their results and wording may change. Please cite them as preprints.
+
+[Project page](https://kahyaoglu20.github.io/#abksvd-rpca) · [Portfolio](https://kahyaoglu20.github.io)
+
+## What is in this repository
+
+*Release 2.1.0 (2026-12-03). What changed since 1.0.0, and why: `CHANGELOG.md`,
 `paper/steps/J11_v2_review_response.md`, `paper/steps/J12_v2_completion.md`, `DECISIONS.md`
-(D30–D52).*
+(D30–D53).*
 
 Streaming low-rank background models must forget, and forgetting absorbs targets that stop. This
 repository contains the analysis, the system, every experiment and the manuscripts. It is an
@@ -54,7 +61,7 @@ and we do not claim that it does.
 
 | Version | Format | Source | PDF |
 |---|---|---|---|
-| Letter (the law only) | IEEE Signal Processing Letters | `paper/short/main.tex` | `paper/short/main.pdf` |
+| Letter (the law and what it implies for protection) | IEEE Signal Processing Letters | `paper/short/main.tex` | `paper/short/main.pdf` |
 | Extended (manuscript of record) | Elsevier preprint (*Signal Processing*) | `paper/extended/main.tex` | `paper/extended/main.pdf` |
 
 The papers overlap: submit one at a time, and whichever goes second cites the first (D39; the
@@ -112,7 +119,7 @@ LICENSE              Apache-2.0 (this repository's code and text)
 THIRD_PARTY.md       data, model and baseline code from others, with versions and terms
 CITATION.cff         how to cite
 MANIFEST.sha256      SHA-256 of every file in the repository (sha256sum -c format)
-DECISIONS.md         every methodological decision (D1-D52), dated, with reasons
+DECISIONS.md         every methodological decision (D1-D53), dated, with reasons
 STATUS.md            what is established, what is uncertain, what comes next
 code/abksvd-rpca/    the system: Python package `abksvd`, tests, configs, docs, examples
 experiments/         experiment and probe scripts, MATLAB baseline harness, raw results,
