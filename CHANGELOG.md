@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.0.2 — 2026-12-03
+
+- The AI-use statements say who the author is and how the assistant was used (decision D52). No
+  result, number or claim changes.
+
+## 2.0.1 — 2026-12-03
+
+- The letter and the extended paper disclose the use of generative AI, in the form IEEE and Elsevier
+  ask for (decision D52). No result, number or claim changes.
+
 ## 2.0.0 — 2026-12-03
 
 Response to an external review of 1.0.0. Every statement of the review was checked against the

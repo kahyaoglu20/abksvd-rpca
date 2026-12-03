@@ -10,9 +10,9 @@
 Ömer Kahyaoğlu — Mathematical Engineering Department, Faculty of Science and Letters,
 İstanbul Teknik Üniversitesi (kahyaoglu20@itu.edu.tr)
 
-*Release 2.0.0 (2026-12-03). What changed since 1.0.0, and why: `CHANGELOG.md`,
+*Release 2.0.2 (2026-12-03). What changed since 1.0.0, and why: `CHANGELOG.md`,
 `paper/steps/J11_v2_review_response.md`, `paper/steps/J12_v2_completion.md`, `DECISIONS.md`
-(D30–D51).*
+(D30–D52).*
 
 Streaming low-rank background models must forget, and forgetting absorbs targets that stop. This
 repository contains the analysis, the system, every experiment and the manuscripts. It is an
@@ -112,7 +112,7 @@ LICENSE              Apache-2.0 (this repository's code and text)
 THIRD_PARTY.md       data, model and baseline code from others, with versions and terms
 CITATION.cff         how to cite
 MANIFEST.sha256      SHA-256 of every file in the repository (sha256sum -c format)
-DECISIONS.md         every methodological decision (D1-D51), dated, with reasons
+DECISIONS.md         every methodological decision (D1-D52), dated, with reasons
 STATUS.md            what is established, what is uncertain, what comes next
 code/abksvd-rpca/    the system: Python package `abksvd`, tests, configs, docs, examples
 experiments/         experiment and probe scripts, MATLAB baseline harness, raw results,
