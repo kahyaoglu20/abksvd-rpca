@@ -1,0 +1,222 @@
+{
+ "runs": 1280,
+ "scored": 953,
+ "not_absorbed": 1,
+ "by_tau": {
+  "slow": {
+   "vector": {
+    "n": 224,
+    "never": 0,
+    "within_x2": 0.9285714285714286,
+    "median_ratio": 1.125
+   },
+   "scalar": {
+    "n": 224,
+    "never": 0,
+    "within_x2": 0.9375,
+    "median_ratio": 1.2740447957839263
+   },
+   "const_r": {
+    "n": 224,
+    "never": 0,
+    "within_x2": 0.8616071428571429,
+    "median_ratio": 1.154431216931217
+   },
+   "const_1": {
+    "n": 224,
+    "never": 0,
+    "within_x2": 0.4642857142857143,
+    "median_ratio": 2.111111111111111
+   },
+   "median_rank": 2.0
+  },
+  "100": {
+   "vector": {
+    "n": 231,
+    "never": 0,
+    "within_x2": 0.8441558441558441,
+    "median_ratio": 1.0277777777777777
+   },
+   "scalar": {
+    "n": 231,
+    "never": 0,
+    "within_x2": 0.8787878787878788,
+    "median_ratio": 1.1111111111111112
+   },
+   "const_r": {
+    "n": 231,
+    "never": 0,
+    "within_x2": 0.7878787878787878,
+    "median_ratio": 0.9615384615384616
+   },
+   "const_1": {
+    "n": 231,
+    "never": 0,
+    "within_x2": 0.44155844155844154,
+    "median_ratio": 2.1120689655172415
+   },
+   "median_rank": 3.0
+  },
+  "10": {
+   "vector": {
+    "n": 259,
+    "never": 0,
+    "within_x2": 0.7837837837837838,
+    "median_ratio": 1.0
+   },
+   "scalar": {
+    "n": 259,
+    "never": 0,
+    "within_x2": 0.5212355212355212,
+    "median_ratio": 0.5083333333333333
+   },
+   "const_r": {
+    "n": 259,
+    "never": 0,
+    "within_x2": 0.42084942084942084,
+    "median_ratio": 0.4387755102040816
+   },
+   "const_1": {
+    "n": 259,
+    "never": 0,
+    "within_x2": 0.6756756756756757,
+    "median_ratio": 1.2827225130890052
+   },
+   "median_rank": 3.0
+  },
+  "0": {
+   "vector": {
+    "n": 239,
+    "never": 0,
+    "within_x2": 0.895397489539749,
+    "median_ratio": 1.0251968503937008
+   },
+   "scalar": {
+    "n": 239,
+    "never": 0,
+    "within_x2": 0.008368200836820083,
+    "median_ratio": 0.34615384615384615
+   },
+   "const_r": {
+    "n": 239,
+    "never": 0,
+    "within_x2": 0.0,
+    "median_ratio": 0.32669322709163345
+   },
+   "const_1": {
+    "n": 239,
+    "never": 0,
+    "within_x2": 0.8786610878661087,
+    "median_ratio": 0.9647058823529412
+   },
+   "median_rank": 3.0
+  }
+ },
+ "by_tau_r2": {
+  "slow": {
+   "vector": {
+    "n": 142,
+    "never": 0,
+    "within_x2": 0.9647887323943662,
+    "median_ratio": 1.1025641025641026
+   },
+   "scalar": {
+    "n": 142,
+    "never": 0,
+    "within_x2": 0.9084507042253521,
+    "median_ratio": 1.3903508771929824
+   },
+   "const_r": {
+    "n": 142,
+    "never": 0,
+    "within_x2": 0.8591549295774648,
+    "median_ratio": 1.1699534161490683
+   },
+   "const_1": {
+    "n": 142,
+    "never": 0,
+    "within_x2": 0.2323943661971831,
+    "median_ratio": 2.6115072535038113
+   }
+  },
+  "100": {
+   "vector": {
+    "n": 206,
+    "never": 0,
+    "within_x2": 0.8495145631067961,
+    "median_ratio": 1.0267094017094016
+   },
+   "scalar": {
+    "n": 206,
+    "never": 0,
+    "within_x2": 0.8737864077669902,
+    "median_ratio": 1.125
+   },
+   "const_r": {
+    "n": 206,
+    "never": 0,
+    "within_x2": 0.7864077669902912,
+    "median_ratio": 0.9242424242424242
+   },
+   "const_1": {
+    "n": 206,
+    "never": 0,
+    "within_x2": 0.39805825242718446,
+    "median_ratio": 2.291666666666667
+   }
+  },
+  "10": {
+   "vector": {
+    "n": 259,
+    "never": 0,
+    "within_x2": 0.7837837837837838,
+    "median_ratio": 1.0
+   },
+   "scalar": {
+    "n": 259,
+    "never": 0,
+    "within_x2": 0.5212355212355212,
+    "median_ratio": 0.5083333333333333
+   },
+   "const_r": {
+    "n": 259,
+    "never": 0,
+    "within_x2": 0.42084942084942084,
+    "median_ratio": 0.4387755102040816
+   },
+   "const_1": {
+    "n": 259,
+    "never": 0,
+    "within_x2": 0.6756756756756757,
+    "median_ratio": 1.2827225130890052
+   }
+  },
+  "0": {
+   "vector": {
+    "n": 239,
+    "never": 0,
+    "within_x2": 0.895397489539749,
+    "median_ratio": 1.0251968503937008
+   },
+   "scalar": {
+    "n": 239,
+    "never": 0,
+    "within_x2": 0.008368200836820083,
+    "median_ratio": 0.34615384615384615
+   },
+   "const_r": {
+    "n": 239,
+    "never": 0,
+    "within_x2": 0.0,
+    "median_ratio": 0.32669322709163345
+   },
+   "const_1": {
+    "n": 239,
+    "never": 0,
+    "within_x2": 0.8786610878661087,
+    "median_ratio": 0.9647058823529412
+   }
+  }
+ },
+ "elapsed_s": 145
+}

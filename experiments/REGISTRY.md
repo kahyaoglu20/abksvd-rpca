@@ -384,3 +384,61 @@ modified between the start of the runs and that commit, except where stated).
 - Diagnostic (post hoc, one video, patch chosen by eye): on Shelves the grey level of an unoccluded background patch moves between 71 and 119 as the camera's exposure follows the person; DONLY has 3 236 700 false-positive pixels there against 186 887 without feedback. Without Shelves the IntermittentMotion means are 0.282 (off), 0.375 (V2), 0.352 (DONLY): the exposure explains DONLY's loss against no feedback, not all of its loss against V2.
 - Conclusion: the detector-only gain of CDnet and LASIESTA does not recur on this stopped-object category; re-protecting a box at every sweep also stops adaptation beneath it. Baselines lead on this dataset.
 - Status: confirmatory (preregistered; the diagnostic is post hoc)
+
+## J13 (2.2.0): the gain between frames, early losses and a semantic baseline
+
+### E17 — Score dynamics (J13 §3)
+- Plan: J13 §3, committed in `1903b6c` before any run.
+- Command: `python experiments/e17_score_dynamics.py --workers 12` (1 280 runs; scored: 953 without a measured rank crossing, 846 of them with r₀ ≥ 2)
+- Code version: `7e194b4`   Date: 2026-12-05
+- Result (runs with r₀ ≥ 2; slow scores / correlation time 100 / 10 / 0 frames): full recursion within a factor of two on 93 / 84 / 78 / 90 % (median predicted/measured 1.10, 1.03, 1.00, 1.03); scalar gain r₀(1 − f) 1.17, 0.92, 0.44, 0.33; gain 1 − f 2.61, 2.29, 1.28, 0.96.
+- Predictions: (a) at least 80 % for every correlation time: fails at 10 frames (78 %), holds elsewhere. (b) for independent scores the leverage gains predict too early and 1 − f does not: holds. (c) for slow scores 1 − f is too late: holds.
+- Conclusion: an update reaches a later frame with z_tᵀR_s⁻¹z_s, not with the leverage. 2.1.0's a-priori gain r(1 − f) is right for slow scores only.
+- Status: confirmatory
+
+### E18 — Real video: recall until release (J13 §3)
+- Plan: J13 §3, committed in `1903b6c` before any run.
+- Command: `python experiments/e18_real_response.py --run --analyse --data <data>`
+- Code version: `7e194b4`   Date: 2026-12-05
+- Determinism check: all masks of the 26 runs equal the archived ones (`results/e18/reproduction.json`).
+- Result: of the pixel-runs of at least 3 s, 1 422 of 6 315 (23 %) on IOM and 20 of 8 330 (0.2 %) on LASIESTA are not missed for five consecutive frames before age 90. Measured recall of the intact runs at 3–5 s 0.43 (IOM) and 0.23 (LASIESTA), predicted 0.20 and 0.84.
+- Predictions: the declared reading (difference below 0.1) fails on both datasets. The agreement at 3–5 s that 2.1.0 reports over all pixel-runs came from pixels lost earlier.
+- Status: confirmatory
+
+### E20 — OR-PCA with the full recursion (J13 §3)
+- Plan: J13 §3, committed in `1903b6c` before any run.
+- Script: `experiments/baselines/e20_orpca_gain.m` (the authors' OR-PCA; same seeds as E10)
+- Code version: `ad81bf5`   Date: 2026-12-05
+- Determinism check: the absorption times of E10 are reproduced.
+- Result: median predicted/measured 0.48 with the full recursion, 0.70 with the scalar form.
+- Predictions: closer to 1 than the scalar form: fails. We do not know why.
+- Status: confirmatory
+
+### E21 — What loses a stopped pixel before its release (J13 §4)
+- Plan: J13 (declared in `7e194b4`, after E17 and E18 were scored and before this run). The split by cause of release was added after scoring.
+- Command: `python experiments/e21_early_losses.py --data <data>`
+- Code version: `ad81bf5`   Date: 2026-12-05
+- Result (IOM / LASIESTA, per cent of the early losses): already being learned 70 / 87 (of these, released by the front end's error screen 90 / 99), threshold raised by the noise map 16 / 6, majority filter 10 / 5, fitted by the model 4 / 1.
+- Predictions: the noise map is the largest cause: fails.
+- Status: diagnostic with a declared prediction
+
+### E22 — The clock from the actual start of learning (J13 §4)
+- Plan: J13 (declared in `4ec38f9`, after E21 and before this run).
+- Command: in `experiments/e21_early_losses.py`
+- Code version: `ad81bf5`   Date: 2026-12-05
+- Result (IOM / LASIESTA): 26 606 / 132 773 pixels; missed after a median of 3 / 5 frames of learning; response of the fit 2 / 3 frames, median ratio 1.00 / 1.00, rank correlation 0.47 / 0.45, within a factor of two 69 / 65 %; scalar gain 9 / 12 frames, ratio 1.9 / 2.0, correlation 0.22 / 0.20, 41 / 43 %.
+- Predictions: the declared reading holds, but a constant guess of three frames also reaches 75 / 64 %, and the response uses scores that the object influences. The papers describe the result and do not call it a prediction.
+- Status: diagnostic with a declared reading
+
+### E19 — SemanticBGS on the masks without feedback (J13 §3)
+- Plan: J13 §3, committed in `1903b6c`; amendment on the network's input size in `ad81bf5`, before any run.
+- Network: ResNet-50 dilated + PPM trained on ADE20K (THIRD_PARTY.md), every frame, short side 450 pixels.
+- Commands: `python experiments/e19_semantic_bgs.py off --data <data>`, then `select`, then `test`; `python experiments/j12_clean_analyse.py --root <lasiesta> --results experiments/results/e19/lasiesta --extra SEM SEMdef`; the same for SBM-RGBD with `--no-events --categories IntermittentMotion` (results in `e19/sbm_im`)
+- Code version: this release   Date: 2026-12-05
+- Determinism check: the development masks without feedback reproduce the archived confusion matrices; every older score of E15 and E16 is reproduced by the new analysis.
+- Selection: τ_BG = 0.00366, τ_FG = 0.7 of 30 pairs (development F 0.798; the authors' pair 0.785).
+- Result (selected pair / authors' pair): IOM F 0.644 / 0.585; LASIESTA F 0.846 / 0.843, stopped-object recall 0.85 / 0.84, event recall 0.83 / 0.74; SBM-RGBD IntermittentMotion F 0.613 / 0.546, recall 0.57 / 0.49. DONLY is below it on 19 of 20 LASIESTA sequences (p < 0.001) and on 6 of 6 SBM-RGBD videos (p = 0.031).
+- The abandoned bag of LASIESTA's I_MB_01: recall 0.04 (as without feedback) against 0.99 for DONLY. The network does not mark the bag, and the model beneath has absorbed it.
+- Predictions: none declared.
+- Conclusion: correcting the decisions with a segmentation network is better in F than protecting the learning with a detector, mostly through precision; it does not prevent absorption. The two have not been combined.
+- Status: confirmatory baseline

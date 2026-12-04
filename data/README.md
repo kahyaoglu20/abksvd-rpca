@@ -53,6 +53,7 @@ data/
     baselines/, baselines2/  the four baselines, as for LASIESTA
   models/yolov10s/           the verifier: onnx-community/yolov10s @ 7485ebdc9f6c (model.onnx,
                              config.json, expected.txt with the SHA-256), AGPL-3.0
+  models/csail_ppm/          release 2.2.0 (E19): the segmentation network of the semantic baseline (see THIRD_PARTY.md)
   baselines/                 not in the archive: fetch with  bash third_party/fetch_baselines.sh
 ```
 

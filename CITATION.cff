@@ -4,7 +4,7 @@ title: "The Leverage Law of Absorption in Streaming Subspace Background Models, 
 abstract: >-
   Code, experiments, data records and manuscripts for an analysis of absorption in forgetting
   subspace background models (the leverage law: a per-pixel recursive least-squares ramp whose
-  gain is the leverage, and a high-probability bracket for the competing rank crossing), of
+  gain follows from the leverage, and a high-probability bracket for the competing rank crossing), of
   design rules for feedback that protects stopped targets (retention-adaptation equivalence,
   persistence of protected errors, verify-once lock-in), and of their tests on synthetic scenes,
   across estimators and on CDnet 2014, LASIESTA and SBM-RGBD.
@@ -15,8 +15,8 @@ authors:
     email: "kahyaoglu20@itu.edu.tr"
     affiliation: "Mathematical Engineering Department, Faculty of Science and Letters, İstanbul Teknik Üniversitesi"
 repository-code: "https://github.com/kahyaoglu20/abksvd-rpca"
-version: "2.1.0"
-date-released: "2026-12-03"
+version: "2.2.0"
+date-released: "2026-12-05"
 license: Apache-2.0
 keywords:
   - background subtraction

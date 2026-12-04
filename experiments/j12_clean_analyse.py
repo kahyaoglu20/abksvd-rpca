@@ -51,10 +51,10 @@ CELLS_EQ = 80000
 MEDIAN = 5
 
 
-def methods(root: pathlib.Path) -> dict[str, str]:
+def methods(root: pathlib.Path, extra=()) -> dict[str, str]:
     """Method name -> mask folder relative to root (only folders that exist)."""
     out = {}
-    for v in OURS:
+    for v in (*OURS, *extra):
         out[v] = f"runs/j11_{v}"
     for m in BASE:
         out[f"{m}_auth"] = f"baselines/20000/{m}_native"
@@ -124,6 +124,7 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--no-events", action="store_true", help="ground truth is not complete (SBM-RGBD)")
     ap.add_argument("--categories", nargs="*", help="score only these categories (default: all)")
+    ap.add_argument("--extra", nargs="*", default=[], help="more runs/j11_<name> folders (E19: SEM SEMdef)")
     ap.add_argument("--skip", nargs="*", default=[], help="method:category pairs not run by design")
     args = ap.parse_args()
     root = pathlib.Path(args.root)
@@ -147,7 +148,7 @@ def main() -> None:
                  root / "baselines" / "80000post" / m / v.category / v.name) for m in BASE for v in videos]
         rt = pool.map(post_one, jobs)
         out["post_roundtrip_bad_frames"] = int(sum(b for _, b in rt if b is not None))
-        meth = methods(root)
+        meth = methods(root, args.extra)
         meth = {k: p for k, p in meth.items() if (root / p).is_dir()}
         rows = pool.map(score_one, [(v, str(root), p) for p in meth.values() for v in videos])
     by = {}
@@ -210,6 +211,7 @@ def main() -> None:
              ("V0", "OFFlog")]
     pairs += [("V2log", f"{b}_{s}") for b in BASE for s in ("auth", "eq")]
     pairs += [("DONLY", f"{b}_{s}") for b in BASE for s in ("auth", "eq")]
+    pairs += [("DONLY", e) for e in args.extra]
     out["paired_tests"] = {f"{a}_vs_{b}": j11_analyse.paired(F[a], F[b], [k for k in keys if k in F[a] and k in F[b]])
                            for a, b in pairs if a in F and b in F}
 

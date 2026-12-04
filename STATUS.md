@@ -1,13 +1,14 @@
 # Status
 
-*Release 2.1.0, 2026-12-03. Every result below has a card in `experiments/REGISTRY.md` and,
+*Release 2.2.0, 2026-12-05. Every result below has a card in `experiments/REGISTRY.md` and,
 where it appears in a paper, a generated macro in `paper/generated/numbers.tex`. What changed
 since 1.0.0: `CHANGELOG.md`.*
 
 ## Established
 
 - **The leverage law, proven parts.** Lemma 1 (per-pixel regression) is exact. Under A1
-  (projection approximation) and A2 (scores blind to the target), Lemma 2 (leverage recursion)
+  (projection approximation) and A2 (scores blind to the target), Lemma 2 (leverage recursion), the mean gain
+  of an update on later frames (between 1 − f and r(1 − f), E17)
   and Theorem 1(a) (ramp, generic gain, soft/two-phase/release forms) follow. Lemma 3 (noise
   edge of the weighted window) and Theorem 1(b) (secular bracket of the top uncounted
   eigenvalue, probability ≥ 1 − 4e^{−x}) are proven for the idealised exactly weighted window.
@@ -19,9 +20,10 @@ since 1.0.0: `CHANGELOG.md`.*
 - **Across estimators** (E10, authors' code). GRASTA's absorption time does not depend on the
   onset time; OR-PCA's grows with it (41 → 118 frames from t₀ = 200 to 800), but not in
   proportion, as declared acceptance required: the family claim is the direction only.
-- **Real video** (E11). The law predicts when the front end gives up on a stopped pixel (3–5 s:
-  measured 0.16, predicted 0.17), not its earlier losses (77 % of runs lost before release; upper
-  bound on flicker).
+- **Real video** (E18, E21, E22; they replace the reading of E11). A stopped pixel is missed a median of 3 (IOM) and
+  5 (LASIESTA) frames after its learning starts. Learning starts early: 70 % and 87 % of the pixels lost before the
+  release delay were already being learned, almost always because the front end's error screen had released them. The
+  agreement at 3–5 s in E11 came from pixels lost earlier.
 - **Design rules** (Propositions 1–3; P06, P07). Masked-fit expectation and coherence rule;
   retention–adaptation equivalence; persistence under resettable clocks; verify-once lock-in.
 - **Verifier as measured** (P10). Miss rate on stopped objects 0.62 (development) and 0.80 (IOM);
@@ -45,12 +47,15 @@ since 1.0.0: `CHANGELOG.md`.*
   setting.
 - **Clean test 1, LASIESTA** (E15, preregistered). Detector-only protection raises recall on stopped
   objects from 0.01 to 0.83 and F from 0.504 to 0.603 (p = 0.0012, 20 sequences); the verified loop
-  stays at no feedback (0.502); the law's release prediction holds. OR-PCA and incPCP lead in F
+  stays at no feedback (0.502). OR-PCA and incPCP lead in F
   (0.746, 0.734) while retaining 0.07 and 0.30 of the stopped pixels.
 - **Clean test 2, SBM-RGBD** (E16, preregistered). In the stopped-object category (six videos) the
   detector-only gain does not recur: no feedback 0.310, V2 0.410, detector-only 0.316, no significant
   difference, all three predictions fail. Over the five other categories every method runs on:
   0.469, 0.540, 0.567; NORST (0.673) and incPCP (0.624) lead.
+- **SemanticBGS** (E19) on our masks without feedback: F 0.644 (IOM), 0.798 (development), 0.846 (LASIESTA), 0.613 (SBM-RGBD);
+  above the detector-only variant on 19 of 20 LASIESTA sequences and all six SBM-RGBD videos. It loses the abandoned bag
+  (recall 0.04 against 0.99), because it corrects decisions and does not stop the learning.
 - **Held-out categories** (J7, once). Mean F 0.552 (V0 0.526, no feedback 0.546).
 - **Cost** (J6). One idle desktop core: 8.3 ms per frame without the verifier, 27.4 ms with it
   (95th percentile 231.9 ms, synchronous verifier); the verifier uses 1.15× its budget.
@@ -64,7 +69,7 @@ since 1.0.0: `CHANGELOG.md`.*
   policies and is a validation category.
 - Protecting a box also stops the background beneath it from adapting (shown on one video, post hoc);
   no rule of ours ends protection when the scene around the box changes.
-- On both clean sets some baselines lead in overall F: the front end selected on CDnet does not
+- On both clean sets SemanticBGS and some subspace baselines lead in overall F: the front end selected on CDnet does not
   transfer, and it was not retuned.
 - Theorem 1(b) is about the exactly weighted window; its transfer to the truncated estimator is
   empirical (75 % coverage). The release cluster of E1 is unexplained; the capture refinement
@@ -77,8 +82,8 @@ since 1.0.0: `CHANGELOG.md`.*
 
 ## Next
 
-1. Protection that ends when the scene around the box changes (exposure), and a front end that adapts
-   to the scene; both need a new development set, since the clean sets are now used.
+1. Protection that ends when the scene around the box changes (exposure), a front end that adapts
+   to the scene, and protection of the learning combined with semantic correction of the decisions; both need a new development set, since the clean sets are now used.
 2. A bound on the coupling of counted and uncounted blocks, to make Theorem 1(b) a statement
    about the estimator.
 3. Asynchronous detector; timing on an embedded board if the venue requires it.

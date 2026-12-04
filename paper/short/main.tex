@@ -67,17 +67,16 @@ Online low-rank background models forget in order to follow the scene,
 and so absorb any target that stops. Under the projection approximation, and
 with scores that ignore the target, each pixel of a forgetting subspace model
 is learned by recursive least squares on the model's own scores: a stopped
-target is absorbed by a ramp whose gain is the leverage of the current
-frame, independently of its size, unless its leak first lifts the top
-uncounted eigenvalue of the weighted window over the rank threshold, an
+target is absorbed by a ramp whose gain is the leverage of the frames if the scores
+change slowly and smaller if they change fast, independently of its size, unless its leak
+first lifts the top uncounted eigenvalue of the weighted window over the rank threshold, an
 event we bracket with high probability through a secular equation. With a
 generic gain, the law predicts that OR-PCA absorbs later the later a target
 stops and GRASTA does not; the authors' code confirms the direction, not the
 size. On the implemented estimator the law predicts \EoneWithinTwoPct\,\% of
-\EoneHead{} synthetic absorption times within a factor of two; on real video
-it predicts when a stopped pixel is given up, not its earlier losses, on
-CDnet~2014 and, under a test declared before the runs, on a dataset never
-used in the design. Masking a stopped target prevents its absorption, but
+\EoneHead{} synthetic absorption times within a factor of two. On real video a stopped
+object is gone a few frames after its learning starts, and what starts it is mostly the
+front end taking the object for an error. Masking the target prevents its absorption, but
 residuals alone cannot tell it from a permanent change of the background.
 \end{abstract}
 
@@ -101,7 +100,7 @@ window \cite{narayanamurthy2018norst}, so long stops lie outside their
 guarantees; for per-pixel mixture models the absorption time is a rule of
 thumb \cite{zivkovic2006efficient}. We give a law for absorption in
 streaming subspace models: a per-pixel recursive least-squares ramp whose
-gain is the leverage of the current frame (Section~\ref{sec:reg}), a
+gain follows from the leverage and the speed of the scores (Section~\ref{sec:reg}), a
 high-probability bracket for the competing rank-crossing event
 (Section~\ref{sec:law}), a generic-gain form that covers several trackers,
 tests on the implemented estimator, across estimators and on real video
@@ -117,18 +116,18 @@ after $\Trel$ frames. The model keeps the leading $k$ left singular vectors
 $U$ and singular values $s_i$ of $X_t=[c_t,\sqrt fc_{t-1},fc_{t-2},\dots]$,
 with forgetting factor $f$ and memory $\neff=1/(1-f)$, by a truncated
 incremental SVD \cite{brand2002incremental}; components with
-$s_i^2>\tau=(m\hat\sigma(\sqrt d+\sqrt\neff))^2$ are counted ($r$ of them),
-and a frame with scores $v$ is fitted by $U_rv$. Contrasts and thresholds
-are in noise units.
+$s_i^2>\tau=(m\hat\sigma(\sqrt d+\sqrt\neff))^2$ are counted ($r$ of them) and fit
+a frame with scores $v$ by $Uv$; from here on $U$ is this counted part. Contrasts and
+thresholds are in noise units.
 
 \begin{lemma}[Per-pixel regression]\label{lem:reg}
-Let $z_j=U^\top c_{t-j}$. For every pixel $p$,
+Let $z_j=U^\top c_{t-j}\in\R^r$. For every pixel $p$,
 \begin{equation}\label{eq:reg}
 \tcbhighmath{U_{p,:}=\Big(\sum_{j\ge0}f^jc_{t-j,p}\,z_j^\top\Big)\Big(\sum_{j\ge0}f^jz_jz_j^\top\Big)^{-1}.}
 \end{equation}
 \end{lemma}
 \begin{IEEEproof}
-For the rank-$k$ truncation $X_t=USV^\top+E$ with $U^\top E=0$ and $EV=0$,
+For the rank-$r$ truncation $X_t=USV^\top+E$ with $U^\top E=0$ and $EV=0$,
 $Z:=U^\top X_t=SV^\top$ has columns $\sqrt{f^j}z_j$, and $X_{p,:}V=U_{p,:}S$
 gives $U_{p,:}=X_{p,:}Z^\top(ZZ^\top)^{-1}$, since $ZZ^\top=S^2$.
 \end{IEEEproof}
@@ -143,23 +142,29 @@ not depend on the pixels of the target's support $\Omega$.
 Under (A1), the loading $w_{p,t}$ of pixel $p$ follows weighted recursive
 least squares, $R_t=fR_{t-1}+z_tz_t^\top$,
 $w_{p,t}=w_{p,t-1}+R_t^{-1}z_t\iota_{t,p}$, with innovation
-$\iota_{t,p}=c_{t,p}-w_{p,t-1}^\top z_t$, and the fit of frame $t$ moves by
-$h_t\iota_{t,p}$ with the leverage
+$\iota_{t,p}=c_{t,p}-w_{p,t-1}^\top z_t$. The innovation of frame $s$ moves the fit of
+frame $t\ge s$ by $a_{t,s}\iota_{s,p}$ with
 \begin{equation}\label{eq:lev}
-\tcbhighmath{h_t=z_t^\top R_t^{-1}z_t=\frac{\eta_t}{f+\eta_t},\quad\eta_t=z_t^\top R_{t-1}^{-1}z_t.}
+\tcbhighmath{a_{t,s}=z_t^\top R_s^{-1}z_s,\quad a_{t,t}=h_t=\frac{\eta_t}{f+\eta_t},}
 \end{equation}
-Under (A2), the leverages are those of the background without the target.
+where $\eta_t=z_t^\top R_{t-1}^{-1}z_t$ and $h_t$ is the leverage. Under (A2), these gains are those of the background without the target.
 \end{lemma}
 \begin{IEEEproof}
 With fixed regressors, the normal equations give
-$R_tw_{p,t}=(R_t-z_tz_t^\top)w_{p,t-1}+c_{t,p}z_t$; Sherman--Morrison gives
-$h_t$.
+$R_tw_{p,t}=(R_t-z_tz_t^\top)w_{p,t-1}+c_{t,p}z_t$, so frame $s$ adds
+$R_s^{-1}z_s\iota_{s,p}$ to the loading for good; Sherman--Morrison gives $h_t$.
 \end{IEEEproof}
 
 (A1) holds by construction for PAST and PETRELS \cite{chi2013petrels}. With
 $R_{t-1}$ replaced by $S_r^2$ (exact for current scores), $\eta_t=\sum_iv_i^2/s_i^2$;
 the $f$-weighted leverages of a window sum to $\mathrm{tr}(I_r)=r$, so
-$\E h_t\approx r(1-f)$ for stationary scores.
+$\E h_t\approx r(1-f)$ for stationary scores. A \emph{later} frame gains less. With
+$\Sigma=\E z_tz_t^\top$ and $R_s$ replaced by its mean $\Sigma/(1-f)$,
+\begin{equation}\label{eq:gain}
+\tcbhighmath{\E a_{t+l,t}=(1-f)\,q_l,\quad q_l=\mathrm{tr}(\Sigma^{-1}\E z_{t+l}z_t^\top),}
+\end{equation}
+with $|q_l|\le q_0=r$ (Cauchy--Schwarz on $\Sigma^{-1/2}z$): $q_l$ counts the components that keep their score over $l$ frames. It is
+about $r$ for slow scores and $1$ if all scores but a constant one are independent from frame to frame.
 
 \section{The Law}\label{sec:law}
 
@@ -167,13 +172,13 @@ A target of contrast $\gamma$ stops on $\Omega$ at $t_0$; $\delta_t$ is its
 share in the fit and $e_t=\gamma-\delta_t$ its residual; it is absorbed once
 $e_t<\kdet$. Soft cleaning lets through $\iota_t=\min(e_t,\kappa)$,
 impute-and-release $\iota_t=0$ for $\Trel$ frames and $e_t$ afterwards, and
-imputed or masked pixels $\iota_t=0$. For an estimator whose fit follows its
-innovation with gain $g_t$, $\delta_{t+1}=\delta_t+g_t\iota_t$; under
-Lemma~\ref{lem:rls} with frozen scores, $g_t=h_t$.
+imputed or masked pixels $\iota_t=0$. By Lemma~\ref{lem:rls},
+$\delta_t=\sum_{s<t}a_{t,s}\iota_s$. We state the law for a generic gain,
+$\delta_{t+1}=\delta_t+g_t\iota_t$; its size is $h_t$ for slow scores and $q_l(1-f)$ in general.
 
 For the rank crossing we use an idealised model (I): the background lies in
 the counted span, with projector $P$ of rank $d'=d-r$; the noise is i.i.d.\
-$\mathcal N(0,\sigma^2)$; the window is exactly weighted,
+$\mathcal N(0,\sigma^2)$; the innovations are fixed and equal on $\Omega$; the window is exactly weighted,
 $B=\mathrm{diag}(f^{j/2})$, $\neff=\mathrm{tr}B^2$. In noise units the
 uncounted window is $(G+\omega\iota^\top)B$ with $G$ standard Gaussian,
 $\omega$ the uncounted part of $\mathbf 1_\Omega$, $A=\lVert\omega\rVert^2$,
@@ -193,7 +198,8 @@ $\frac{\gamma-\kappa}{\kappa g}+\frac{\ln(\kappa/\kdet)}{-\ln(1-g)}$ frames.
 $\Dlev$ does not depend on $|\Omega|$.
 (b)~Without a target ($A=0$), with probability at least $1-2e^{-x}$,
 $d'-2\sqrt{d'x}\le T\le(\sqrt{d'}+\sqrt\neff+\sqrt{2x})^2$. With a target,
-let $b=B\iota$ and $\lambda^\star$ be the largest root of
+let $b=B\iota$ and $\lambda^\star$ be the top eigenvalue of $d'B^2+Abb^\top$, which, if
+above $d'$ (always if $b_0\ne0$), is the largest root of
 \begin{equation}\label{eq:secular}
 \tcbhighmath{1=A\sum_j\frac{b_j^2}{\lambda-d'f^j}.}
 \end{equation}
@@ -251,16 +257,16 @@ the target.}
 \end{figure}
 
 \begin{corollary}[Estimator family]\label{cor:family}
-(i)~Weighted RLS (forgetting iSVD under (A1)--(A2), PAST, PETRELS):
-$g_t=h_t\approx r(1-f)$, so $\Dlev\approx(\gamma-\kdet)/(\kappa r(1-f))$,
+(i)~Weighted RLS (forgetting iSVD under (A1)--(A2), PAST, PETRELS): the mean gain is
+$q(1-f)$, $q$ the mean of $q_l$ over the absorption, so $\Dlev\approx(\gamma-\kdet)/(\kappa q(1-f))$,
 independent of $|\Omega|$ and of $t_0$. (ii)~OR-PCA \cite{feng2013orpca}
 solves $L(A_t+\epsilon I)=B_t$ with accumulated statistics, i.e.\ RLS with
 $f=1$, and soft-thresholds at its own foreground threshold
-($\kappa=\kdet$): $g_t\approx r/t$ and
-$\Dlev\approx t_0(e^{(\gamma-\kappa)/(\kappa r)}-1)$, growing with $t_0$.
+($\kappa=\kdet$): $g_t\approx r/t$ for slow scores and
+$\Dlev\approx t_0(e^{(\gamma-\kdet)/(\kappa r)}-1)$, growing with $t_0$.
 (iii)~GROUSE/GRASTA \cite{balzano2010grouse,he2012grasta}: to first order a
 step $\eta$ moves the loading of $p$ by $\eta\iota_pw^\top$, so
-$g_t\approx\eta\lVert w_t\rVert^2$, and $\Dlev$ does not depend on $t_0$.
+$g_t\approx\eta\lVert w_t\rVert^2$, and $\Dlev$ does not depend on $t_0$ (GRASTA caps the innovation, GROUSE does not).
 \end{corollary}
 
 \section{Tests}\label{sec:tests}
@@ -280,7 +286,22 @@ time, and the bracket of Theorem~\ref{thm:law}(b) at $x=\ln60$ covers
 \EoneBracketPct\,\% of the runs: the estimator is truncated and sees the
 target. A refinement for partial capture at a crossing, derived before
 scoring, made predictions worse. Predictors that use only the background
-before onset reach \EonePriorHWithinTwoPct\,\% within a factor of two.
+before onset reach \EonePriorHWithinTwoPct\,\% within a factor of two; on the \EoneLowN{} runs at $5\sigma$, close
+to $\kdet$, the law reaches \EoneLowWithinTwoPct\,\%.
+
+\emph{Score dynamics.} The backgrounds above drift slowly. In \DynRuns{} further runs their coefficients follow an
+autoregressive process with a correlation time of 100, 10 or 0 frames (Fig.~\ref{fig:dyn}). The full recursion
+$\delta_t=\sum a_{t,s}\iota_s$ keeps a median ratio of predicted to measured time between \DynVecTenRatio{} and
+\DynVecSlowRatio; the gain $r(1-f)$ predicts absorption three times too early for independent scores, where
+$1-f$ is right, as \eqref{eq:gain} says.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../figures/fig_dynamics.pdf}
+\caption{Predicted over measured absorption time for scores of different speed (\DynTwo{} synthetic runs;
+medians and quartiles; grey: within a factor of two).}
+\label{fig:dyn}
+\end{figure}
 
 \begin{figure}[t]
 \centering
@@ -318,39 +339,16 @@ open: pathwise gain; dashed: a priori) and GRASTA (orange).}
 \label{fig:family}
 \end{figure}
 
-\emph{Real video.} We reran our front end without feedback on the six
-CDnet~2014 \cite{wang2014cdnet} videos with stopped objects (intermittent
-object motion), logging the leverage of every frame and the contrast
-$\gamma_p$ of every run of ground-truth foreground at a pixel lasting at
-least 3\,s. The front end imputes outliers and learns them raw after
-$\Trel=90$ frames, so Theorem~\ref{thm:law}(a) predicts detection until the
-age $\Trel+\ln(\gamma_p/\kdet)/(-\ln(1-\bar h))$, with $\bar h$ the video's
-mean leverage (\EelevenHbarLo--\EelevenHbarHi): a median of
-\EelevenApMed\,s. Over \EelevenUnits{} pixel-runs with $\gamma_p>\kdet$
-(Fig.~\ref{fig:e11}), the law gets the collapse after release right (at
-3--5\,s, measured recall \EelevenThreeMeas, predicted \EelevenThreePred) but
-not the earlier losses: at 1--3\,s the recall is already \EelevenOneMeas,
-and \EelevenEarlyPct\,\% of the runs are lost for at least 5 frames before
-release, through outlier flicker, spatial filtering or changes of the scores,
-which we did not separate. A residual recall of \EelevenTailLo--\EelevenTailHi{}
-beyond 5\,s is not predicted either. On the 20 static-camera sequences of
-LASIESTA \cite{cuevas2016lasiesta}, never used in our design, we declared
-the test and its reading (the release prediction holds if measured and
-predicted recall at 3--5\,s differ by less than 0.1) before any run: over
-\LasEelevenUnits{} pixel-runs the measured recall at 3--5\,s is
-\LasEthreeMeas{} and the predicted survival \LasEthreePred, and at 1--3\,s
-the recall is \LasEoneMeas{} where the law predicts \LasEonePred: both
-readings recur.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{../figures/fig_e11_both.pdf}
-\caption{No feedback: measured recall of stopped pixels by age, pooled, on
-the six CDnet videos with stopped objects (grey: per video) and on
-LASIESTA, and the survival predicted by Theorem~\ref{thm:law}(a) with
-release.}
-\label{fig:e11}
-\end{figure}
+\emph{Real video.} We reran our front end without feedback on the six CDnet~2014 \cite{wang2014cdnet} videos with
+stopped objects (IOM) and on the 20 static-camera sequences of LASIESTA \cite{cuevas2016lasiesta}, never used in our
+design. It imputes outliers and learns them raw after $\Trel=90$ frames. A detected pixel is missed a median of \LearnIomMeas{}
+(IOM) and \LearnLasMeas{} (LASIESTA) frames after its learning starts. The response of the fit, computed with the run's own scores, gives
+\LearnIomVec{} and \LearnLasVec{} frames and a rank correlation of \LearnIomVecRho{} and \LearnLasVecRho{}; a constant gain equal to the mean
+leverage gives \LearnIomScal{} and \LearnLasScal. Large objects influence the scores, against (A2), so this describes the
+absorption rather than predicting it from the background. What decides how long a stopped object is seen is when its learning starts, and
+that is rarely the end of the delay: only \RealIomIntactPct\,\% and \RealLasIntactPct\,\% of the pixels that stay foreground for 3\,s are not missed for five consecutive frames
+by then. Of those lost earlier, \EarlyIomReleasedPct\,\% and \EarlyLasReleasedPct\,\% were already being learned, almost always because the front end's
+error screen had taken the object for a ghost, a change of light or a change of scene.
 
 \section{What the Law Implies for Protection}\label{sec:protect}
 
@@ -377,7 +375,7 @@ randomness, so they have the same law in both cases.
 \centering
 \includegraphics[width=\columnwidth]{../figures/fig_lasiesta.pdf}
 \caption{LASIESTA: recall on the pixels of two stopped objects. NORST: the
-baseline that keeps stopped objects best.}
+subspace baseline that keeps stopped objects best.}
 \label{fig:las}
 \end{figure}
 
@@ -387,9 +385,9 @@ baseline that keeps stopped objects best.}
 \scriptsize
 \setlength{\tabcolsep}{3pt}
 \input{../generated/tab_clean.tex}\\[2pt]
-IOM, IM: categories with stopped objects. Dev.: development set. Stopped: recall on
+IOM, SBM-RGBD: six videos each, with stopped objects. Dev.: development set. Stopped: recall on
 stopped pixels. Events: mean recall per stop. $^\dagger$Our runs, authors' rule,
-same grid budget and filter.
+same grid budget and filter. $^\ddagger$On the masks without feedback; segmentation network on every frame.
 \end{table}
 
 Protection therefore needs evidence from outside the residuals. We compare three
@@ -413,18 +411,20 @@ then
 \end{equation}
 V2 takes the first line: one false confirmation in the $k_r$ looks at a track
 protects the error for the life of the track. DO takes the second with $k=1$: a
-confirmed error loses its protection at the next empty sweep.
+confirmed error loses its protection at the next empty sweep. An error that the detector repeats at every look is
+outside this count and stays protected in both.
 
-The gain is not general. OR-PCA and incremental PCP lead in overall F-measure, and in the
-stopped-object category of SBM-RGBD \cite{camplani2017sbm}, tested the same way,
-DO falls below V2 and no difference is significant: in the video we examined, the
-exposure of the camera changes while the masked background cannot follow.
+The gain is not general. In the stopped-object category of SBM-RGBD \cite{camplani2017sbm}, tested the same way,
+DO falls below V2 and no difference between our variants is significant: in the video we examined, the
+exposure of the camera changes while the masked background cannot follow. OR-PCA, incremental PCP and SemanticBGS lead in
+overall F-measure. SemanticBGS \cite{braham2017semantic} corrects the masks without feedback with a segmentation network on every frame and has the highest
+on both datasets. It leaves the learning alone, and the bag that its network misses is absorbed (recall \LasStSemMb; DO \LasStDonlyMb).
 
 \section{Conclusion}
 
 Under the projection approximation, a forgetting subspace model learns each
 pixel by recursive least squares on its scores, so a stopped target is
-absorbed by a ramp whose gain is the leverage, independently of its size,
+absorbed by a ramp whose gain is the leverage for slow scores and smaller for fast ones, independently of its size,
 unless its leak first lifts the top uncounted eigenvalue of the window over
 the rank threshold, which a secular equation brackets. The same reasoning
 with a generic gain separates estimators whose absorption slows as the

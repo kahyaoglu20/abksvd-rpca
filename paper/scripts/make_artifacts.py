@@ -271,9 +271,7 @@ def e10() -> None:
     mac("EtenOrpcaMedHi", f"{np.median(y[x == t0s[-1]]):.0f}")
 
     text = {"en": {"meas": "measured", "path": "pathwise gain", "apr": "a priori", "x": "onset time $t_0$ (frames)",
-                   "y": "absorption time (frames)", "out": "fig_family.pdf"},
-            "tr": {"meas": "ölçülen", "path": "yol boyu kazanç", "apr": "önsel", "x": "başlama anı $t_0$ (kare)",
-                   "y": "soğurma süresi (kare)", "out": "fig_family_tr.pdf"}}
+                   "y": "absorption time (frames)", "out": "fig_family.pdf"}}
     jit = {s: (i - (len(seeds) - 1) / 2) * 9 for i, s in enumerate(seeds)}
     for t in text.values():
         fig, ax = plt.subplots(figsize=(style.COLUMN, 1.55))
@@ -628,11 +626,12 @@ def fig_mechanism() -> None:
     mac("TraceLargeCross", str(meta["side32_pred_crossing"]))
     span = 60
     text = {"en": ("measured", "predicted (Lemma 2)", "predicted\ncrossing", "no target", "with target",
-                   "frames since the stop", r"residual contrast ($\sigma$)", "counted rank", "fig_mechanism.pdf"),
-            "tr": ("ölçülen", "öngörülen (Önsav 2)", "öngörülen\ngeçiş", "hedefsiz", "hedefli",
-                   "duruştan beri kare", r"artık kontrast ($\sigma$)", "sayılan rank", "fig_mechanism_tr.pdf")}
-    for meas, pred, crossing, without, with_t, xlabel, ytop, ybot, out in text.values():
-        fig, axes = plt.subplots(2, 2, figsize=(style.COLUMN, 1.9), sharex=True,
+                   "frames since the stop", r"residual contrast ($\sigma$)", "counted rank", r"\mathrm{det}",
+                   "fig_mechanism.pdf"),
+            "tr": ("ölçülen", "öngörülen", "öngörülen\nrank artışı", "nesnesiz", "nesneli",
+                   "duruştan sonraki kare", r"sapma ($\sigma$)", "rank", "0", "fig_mechanism_tr.pdf")}
+    for meas, pred, crossing, without, with_t, xlabel, ytop, ybot, sub, out in text.values():
+        fig, axes = plt.subplots(2, 2, figsize=(style.COLUMN, 1.5 if out.endswith("_tr.pdf") else 1.9), sharex=True,
                                  gridspec_kw={"height_ratios": (2.4, 1.0), "hspace": 0.12, "wspace": 0.12})
         for col, side in enumerate((4, 32)):
             a = np.loadtxt(RES / "e01_traces" / f"side{side}.csv", delimiter=",", skiprows=1)
@@ -653,7 +652,7 @@ def fig_mechanism() -> None:
             bot.set_ylim(0.5, 4.5)
             bot.set_yticks([1, 2, 3, 4])
             bot.set_xlabel(xlabel)
-        axes[0, 0].text(span - 1, meta["kappa_det"] + 0.25, r"$\kappa_{\mathrm{det}}$", ha="right", fontsize=6.5,
+        axes[0, 0].text(span - 1, meta["kappa_det"] + 0.25, rf"$\kappa_{{{sub}}}$", ha="right", fontsize=6.5,
                         color=style.MUTED)
         axes[0, 0].set_ylabel(ytop)
         axes[1, 0].set_ylabel(ybot)
@@ -1055,6 +1054,8 @@ def readme_results() -> None:
     for label, k in (("No feedback", "Off"), ("V0", "Vzero"), ("V2 (frozen)", "Vtwo"), ("Detector boxes only", "Donly")):
         lines.append(f"| {label} | {g(f'LasF{k}', '--')} | {g(f'LasSt{k}', '--')} | {g(f'LasEv{k}', '--')} | "
                      f"{g(f'SbmIm{k}', '--')} | {g(f'SbmFc{k}', '--')} |")
+    lines.append(f"| SemanticBGS on the masks without feedback (segmentation network on every frame) | {g('LasFSem', '--')} | "
+                 f"{g('LasStSem', '--')} | {g('LasEvSem', '--')} | {g('SbmImSem', '--')} | -- |")
     for label, key in BASELINES:
         k = key.capitalize()
         lines.append(f"| {label} (80k cells + filter) | {g(f'LasF{k}Eq', '--')} | {g(f'LasSt{k}Eq', '--')} | "
@@ -1290,22 +1291,6 @@ def j11_results(cdnet_root: pathlib.Path) -> dict:
         tail = [rec[j] for j, lo in enumerate(bins[:-1]) if lo >= 5.0 and math.isfinite(rec[j])]
         mac("EelevenTailLo", f"{min(tail):.2f}")
         mac("EelevenTailHi", f"{max(tail):.2f}")
-        fig, ax = plt.subplots(figsize=(style.COLUMN, 1.5))
-        labels = [f"{lo:g}–{hi:g}" if hi is not None else f"{lo:g}+" for lo, hi in zip(bins[:-1], bins[1:])]
-        xx = np.arange(len(labels))
-        for v, d in pv11.items():
-            r = [dd / n if n else np.nan for dd, n in zip(d["detected"], d["n"])]
-            ax.plot(xx, r, "-", color=style.GRID, lw=0.8, zorder=1)
-        ax.plot(xx, rec, "-o", color=style.INK, ms=3, label="measured recall (pooled)", zorder=3)
-        ax.plot(xx, prd, "--s", color=style.BLUE, ms=3, label="predicted survival", zorder=3)
-        ax.set_xticks(xx)
-        ax.set_xticklabels(labels)
-        ax.set_ylim(0, 1)
-        ax.set_xlabel("time since the pixel became foreground (s)")
-        ax.set_ylabel("share detected")
-        ax.legend(loc="upper right", fontsize=5.8)
-        fig.tight_layout(pad=0.3)
-        style.save(fig, FIG / "fig_e11.pdf")
     return a
 
 
@@ -1389,31 +1374,40 @@ def pfmt_exact(p: float) -> str:
 def fig_lasiesta(series: pathlib.Path, best: str | None) -> None:
     """E15: recall of the static-object pixels through the two long LASIESTA stops (both languages)."""
     rows = list(csv.DictReader(open(series)))
-    lines = [("OFFlog", style.GREY, ":", {"en": "no feedback", "tr": "geri beslemesiz"}),
-             ("V0", style.ORANGE, "--", {"en": "V0", "tr": "V0"}),
-             ("V2log", style.BLUE, "-", {"en": "V2", "tr": "V2"}),
-             ("DONLY", style.INK, "-", {"en": "DO", "tr": "DO"})]
+    sem = RES / "e19" / "lasiesta" / "static_series.csv"
+    if sem.exists():
+        rows += [r for r in csv.DictReader(open(sem)) if r["method"] == "SEM"]
+    lines = [("OFFlog", style.GREY, ":", {"en": "no feedback", "tr": "korumasız"}),
+             ("V0", style.ORANGE, "--", {"en": "V0", "tr": "takip"}),
+             ("V2log", style.BLUE, "-", {"en": "V2", "tr": "doğrulamalı takip"}),
+             ("DONLY", style.INK, "-", {"en": "DO", "tr": "tespit"})]
     if best:
         lab = dict((k, lb) for lb, k in BASELINES)[best]
         lines.append((f"{best}_eq", style.AQUA, "-.", {"en": lab, "tr": lab}))
-    panels = (("I_CA_02", {"en": "I_CA_02: a person stands", "tr": "I_CA_02: bir kişi duruyor"}),
-              ("I_MB_01", {"en": "I_MB_01: an abandoned bag", "tr": "I_MB_01: bırakılan çanta"}))
+    lines.append(("SEM", "#8a4fc4", (0, (4, 1.2)), {"en": "SemanticBGS", "tr": "SemanticBGS"}))
+    panels = (("I_CA_02", {"en": "I_CA_02: a person stands", "tr": "duran kişi"}),
+              ("I_MB_01", {"en": "I_MB_01: an abandoned bag", "tr": "bırakılan çanta"}))
     for lang in ("en", "tr"):
-        fig, axes = plt.subplots(1, 2, figsize=(style.COLUMN, 1.45), sharey=True)
+        fig, axes = plt.subplots(1, 2, figsize=(style.COLUMN, 1.45 if lang == "en" else 1.25), sharey=True)
         for ax, (vid, title) in zip(axes, panels):
             for key, color, ls, lab in lines:
                 pts = [(int(r["frames_since_start"]), int(r["hit"]) / int(r["static_px"])) for r in rows
                        if r["method"] == key and r["video"] == vid and int(r["static_px"]) > 0]
                 if pts:
                     x, y = zip(*sorted(pts))
-                    ax.plot(np.array(x) / 30.0, y, ls, color=color, lw=0.9, label=lab[lang])
+                    ax.plot(np.array(x) / 30.0, y, linestyle=ls, color=color, lw=0.9, label=lab[lang])
             ax.set_title(title[lang], fontsize=6.8)
-            ax.set_xlabel("time since the stop (s)" if lang == "en" else "duruştan beri süre (s)")
+            ax.set_xlabel("time since the stop (s)" if lang == "en" else "duruştan sonraki süre (s)")
             ax.set_ylim(-0.02, 1.02)
         axes[0].set_ylabel("recall of stopped pixels" if lang == "en" else "duyarlılık")
-        axes[0].legend(loc="center right", bbox_to_anchor=(1.0, 0.29), fontsize=5.6, handlelength=1.8,
-                       labelspacing=0.25)
-        fig.tight_layout(pad=0.3, w_pad=0.6)
+        if lang == "en":
+            fig.legend(*axes[0].get_legend_handles_labels(), loc="upper center", ncols=6, fontsize=5.4, handlelength=1.5,
+                       columnspacing=0.8, handletextpad=0.3, borderaxespad=0.0)
+            fig.tight_layout(pad=0.3, w_pad=0.6, rect=(0, 0, 1, 0.93))
+        else:
+            fig.legend(*axes[0].get_legend_handles_labels(), loc="upper center", ncols=6, fontsize=5.4, handlelength=1.5,
+                       columnspacing=0.6, handletextpad=0.3, borderaxespad=0.0)
+            fig.tight_layout(pad=0.3, w_pad=0.6, rect=(0, 0, 1, 0.93))
         style.save(fig, FIG / ("fig_lasiesta.pdf" if lang == "en" else "fig_lasiesta_tr.pdf"))
 
 
@@ -1473,93 +1467,177 @@ def fig_sbm_exposure(e: dict) -> None:
     style.save(fig, FIG / "fig_sbm_exposure.pdf")
 
 
+TAU_LABELS = (("slow", "slow", "yavaş"), ("100", "100", "100"), ("10", "10", "10"), ("0", "0", "0"))
+DYN_PRED = (("vector", style.INK, "o", "full recursion", "$a_{t,s}$"), ("const_r", style.ORANGE, "s", "$r(1-f)$", "$r(1-f)$"),
+            ("const_1", style.AQUA, "^", "$1-f$", "$1-f$"))
+
+
+def e17_rows() -> list[dict]:
+    """E17: runs without a rank crossing before absorption, at least two counted components at the onset."""
+    rows = list(csv.DictReader(open(RES / "e17" / "raw.csv")))
+    for r in rows:
+        for k, v in r.items():
+            if k not in ("op", "tau"):
+                r[k] = float(v)
+    return [r for r in rows if r["measured"] >= 0 and not 0 <= r["measured_cross"] <= r["measured"] + 1]
+
+
+def e17_ratio(rows, key) -> np.ndarray:
+    return np.array([max(r[key] - r["release"], 1) / max(r["measured"] - r["release"], 1) for r in rows])
+
+
+def dynamics_panel(ax, lang: str) -> None:
+    """Predicted over measured absorption time against the correlation time of the scores (median, quartiles)."""
+    rows = [r for r in e17_rows() if r["onset_rank"] >= 2]
+    ax.axhspan(0.5, 2, color=style.GRID, lw=0, zorder=0)
+    ax.axhline(1, color=style.INK, lw=0.6)
+    for j, (key, color, marker, en, tr) in enumerate(DYN_PRED):
+        x = np.arange(len(TAU_LABELS)) + 0.22 * (j - 1)
+        q = np.array([np.percentile(e17_ratio([r for r in rows if r["tau"] == tau], key), (25, 50, 75))
+                      for tau, _, _ in TAU_LABELS])
+        ax.errorbar(x, q[:, 1], yerr=[q[:, 1] - q[:, 0], q[:, 2] - q[:, 1]], fmt=marker, color=color, ms=3, lw=0.8,
+                    mec="white", mew=0.3, label=en if lang == "en" else tr, zorder=3)
+    ax.set_yscale("log")
+    ax.set_ylim(0.2, 14)
+    ax.set_yticks([0.25, 0.5, 1, 2, 4])
+    ax.set_yticklabels(["1/4", "1/2", "1", "2", "4"])
+    ax.minorticks_off()
+    ax.set_xticks(range(len(TAU_LABELS)))
+    ax.set_xticklabels([t[1 if lang == "en" else 2] for t in TAU_LABELS])
+
+
+def fig_dynamics() -> None:
+    fig, ax = plt.subplots(figsize=(style.COLUMN, 1.5))
+    dynamics_panel(ax, "en")
+    ax.set_xlabel("correlation time of the scores (frames)")
+    ax.set_ylabel("predicted / measured")
+    ax.legend(loc="upper right", ncols=3, fontsize=6, handletextpad=0.1, columnspacing=0.8, borderaxespad=0.1)
+    fig.tight_layout(pad=0.3)
+    style.save(fig, FIG / "fig_dynamics.pdf")
+
+
+def j13() -> None:
+    """J13: score dynamics (E17), real video (E18, E21, E22), OR-PCA's gain (E20), semantic baseline (E19)."""
+    a = json.loads((RES / "e17" / "analysis.json").read_text())
+    rows = e17_rows()
+    two = [r for r in rows if r["onset_rank"] >= 2]
+    mac("DynRuns", f"{a['runs']:,}".replace(",", "{,}"))
+    mac("DynScored", f"{len(rows):,}".replace(",", "{,}"))
+    mac("DynTwo", f"{len(two):,}".replace(",", "{,}"))
+
+    def within(sel, key):
+        q = e17_ratio(sel, key)
+        return 100 * float(np.mean((q <= 2) & (q >= 0.5)))
+    for tau, name in (("slow", "Slow"), ("100", "Hundred"), ("10", "Ten"), ("0", "Indep")):
+        mac(f"DynVec{name}Pct", f"{within([r for r in rows if r['tau'] == tau], 'vector'):.0f}")
+        sel = [r for r in two if r["tau"] == tau]
+        for key, tag in (("vector", "Vec"), ("scalar", "Lev"), ("const_r", "RankGain"), ("const_1", "OneGain")):
+            mac(f"Dyn{tag}{name}Ratio", f"{np.median(e17_ratio(sel, key)):.2f}")
+            if key != "vector":
+                mac(f"Dyn{tag}{name}Pct", f"{within(sel, key):.0f}")
+    lo = [r for r in csv.DictReader(open(RES / "e01" / "raw.csv")) if float(r["contrast"]) < 10]
+    q = np.array([max(float(r["pred"]) - float(r["release"]), 1) / max(float(r["measured"]) - float(r["release"]), 1) for r in lo])
+    mac("EoneLowN", f"{len(lo):,}".replace(",", "{,}"))
+    mac("EoneLowWithinTwoPct", f"{100 * np.mean((q <= 2) & (q >= 0.5)):.0f}")
+
+    e18 = json.loads((RES / "e18" / "analysis.json").read_text())
+    e21 = json.loads((RES / "e21" / "analysis.json").read_text())
+    from scipy.stats import spearmanr
+    for tag, name in (("iom", "Iom"), ("las", "Las")):
+        d = e18[tag]
+        mac(f"Real{name}Units", f"{d['units']:,}".replace(",", "{,}"))
+        mac(f"Real{name}Intact", f"{d['intact_units']:,}".replace(",", "{,}"))
+        mac(f"Real{name}IntactPct", f"{100 * d['intact_units'] / d['units']:.1f}" if d["intact_units"] / d["units"] < 0.1
+            else f"{100 * d['intact_units'] / d['units']:.0f}")
+        mac(f"Real{name}AllVec", f"{d['all']['vector'][1]:.2f}")
+        mac(f"Real{name}IntactMeas", f"{d['intact']['detected'][1]:.2f}")
+        mac(f"Real{name}IntactVec", f"{d['intact']['vector'][1]:.2f}")
+        c = e21[tag]
+        for k, cname in enumerate(("Released", "Threshold", "Filter", "Fit")):
+            mac(f"Early{name}{cname}Pct", f"{100 * c['share'][k]:.0f}")
+        scr = sum(v for k, v in c["causes"].items() if k != "clock")
+        mac(f"Early{name}ScreenPct", f"{100 * scr / sum(c['causes'].values()):.0f}")
+        r = e21[f"e22_{tag}"]
+        z = np.load(RES / "e21" / f"e22_{tag}.npz")["d"]
+        mac(f"Learn{name}Units", f"{r['units']:,}".replace(",", "{,}"))
+        mac(f"Learn{name}Meas", f"{r['measured_median']:.0f}")
+        mac(f"Learn{name}Vec", f"{r['vector']['median']:.0f}")
+        mac(f"Learn{name}VecRatio", f"{r['vector']['median_ratio']:.2f}")
+        mac(f"Learn{name}Scal", f"{r['scalar']['median']:.0f}")
+        mac(f"Learn{name}ScalRatio", f"{r['scalar']['median_ratio']:.1f}")
+        mac(f"Learn{name}VecPct", f"{100 * r['vector']['within_x2']:.0f}")
+        mac(f"Learn{name}ScalPct", f"{100 * r['scalar']['within_x2']:.0f}")
+        k3 = 4.0 / (z[:, 1] + 1)
+        mac(f"Learn{name}ThreePct", f"{100 * np.mean((k3 <= 2) & (k3 >= 0.5)):.0f}")
+        mac(f"Learn{name}VecRho", f"{spearmanr(z[:, 1], z[:, 2])[0]:.2f}")
+        mac(f"Learn{name}ScalRho", f"{spearmanr(z[:, 1], z[:, 3])[0]:.2f}")
+    b = list(csv.DictReader(open(RES / "e20" / "raw.csv")))
+    mac("OrpcaVecFactor", f"{np.median([float(r['vector']) / float(r['measured']) for r in b]):.2f}")
+
+
 def fig_law() -> None:
-    """The law in one figure (English and Turkish labels): synthetic absorption times (E1) and, on real
-    video without feedback, the share of stopped pixels still detected by age (E11 on CDnet IOM and
-    E15 on LASIESTA), measured against predicted. Both languages; data as in fig_absorption/fig_e11."""
+    """The law on synthetic scenes: predicted and measured absorption times (E1) and the effect of the scores' speed (E17)."""
     rows = list(csv.DictReader(open(RES / "e01" / "raw.csv")))
     for r in rows:
         for k, v in r.items():
             if k != "op":
                 r[k] = float(v)
     absorbed = [r for r in rows if r["contrast"] >= 10 and r["measured"] >= 0]
-    cd = json.loads((RES / "j11" / "analysis.json").read_text()).get("e11") or {}
-    lp = J12 / "lasiesta" / "analysis.json"
-    las = json.loads(lp.read_text()).get("e11") if lp.exists() else None
-    if not cd:
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(style.COLUMN, 1.3), gridspec_kw={"width_ratios": [1, 1.25]})
+    for op, color, marker, lab in (("soft", style.BLUE, "o", "sınırlı"), ("release", style.GREY, "s", "gecikmeli")):
+        sel = [r for r in absorbed if r["op"] == op]
+        m = np.array([r["measured"] - r["release"] + 1 for r in sel])
+        p = np.array([r["pred"] - r["release"] + 1 for r in sel])
+        ok = np.isfinite(p) & (p > 0)
+        ax.scatter(p[ok], m[ok], s=2.5, alpha=0.35, color=color, marker=marker, linewidths=0, label=lab)
+    g = np.array([0.5, 4000])
+    ax.plot(g, g, color=style.INK, lw=0.6)
+    ax.fill_between(g, g / 2, g * 2, color=style.GRID, zorder=0, lw=0)
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+    ax.set_xlim(0.8, 3000)
+    ax.set_ylim(0.8, 1500)
+    ax.set_xlabel("öngörülen süre (kare)")
+    ax.set_ylabel("ölçülen süre (kare)")
+    leg = ax.legend(loc="upper left", handletextpad=0.2, markerscale=3, borderaxespad=0.1, fontsize=5.8)
+    for h in leg.legend_handles:
+        h.set_alpha(1.0)
+    dynamics_panel(bx, "tr")
+    bx.set_xlabel("ilinti süresi (kare)")
+    bx.set_ylabel("öngörülen / ölçülen")
+    bx.legend(loc="upper right", ncols=3, fontsize=5.4, handletextpad=0.05, columnspacing=0.5, borderaxespad=0.0)
+    fig.tight_layout(pad=0.3, w_pad=0.5)
+    style.save(fig, FIG / "fig_law_tr.pdf")
+
+
+def e19() -> None:
+    """E19: SemanticBGS on the masks of the model without feedback (thresholds selected on the development videos)."""
+    root = RES / "e19"
+    if not (root / "sbm_im" / "analysis.json").exists():
         return
-    P = cd["pooled"]
-    bins = cd["bins_s"]
-    labels = [f"{lo:g}–{hi:g}" if hi is not None else f"{lo:g}+" for lo, hi in zip(bins[:-1], bins[1:])]
-    curves = [("cd", [d / n if n else np.nan for d, n in zip(P["detected"], P["n"])],
-               [p / n if n else np.nan for p, n in zip(P["predicted"], P["n"])])]
-    if las:
-        assert las["bins_s"] == bins, (las["bins_s"], bins)
-        curves.append(("las", [np.nan if v is None else v for v in las["measured"]],
-                       [np.nan if v is None else v for v in las["predicted"]]))
-    text = {"en": {"ta": "synthetic (Theorem 1)", "tb": "real video, no feedback", "xa": "predicted (frames)",
-                   "ya": "measured (frames)", "xb": "age of the foreground pixel (s)", "yb": "share detected",
-                   "soft": "soft cleaning", "release": "impute + release", "meas": "measured", "pred": "predicted",
-                   "cd": "CDnet IOM", "las": "LASIESTA"},
-            "tr": {"ta": "sentetik (Teorem 1)", "tb": "gerçek video, geri beslemesiz", "xa": "öngörülen (kare)",
-                   "ya": "ölçülen (kare)", "xb": "ön plan pikselinin yaşı (s)", "yb": "sezilen pay",
-                   "soft": "yumuşak temizleme", "release": "doldur ve bırak", "meas": "ölçülen", "pred": "öngörülen",
-                   "cd": "CDnet IOM", "las": "LASIESTA"}}
-    colors = {"cd": style.INK, "las": style.AQUA}
-    for lang, t in text.items():
-        fig, (ax, bx) = plt.subplots(1, 2, figsize=(style.COLUMN, 1.55), gridspec_kw={"width_ratios": [1, 1.15]})
-        for op, color, marker in (("soft", style.BLUE, "o"), ("release", style.ORANGE, "s")):
-            sel = [r for r in absorbed if r["op"] == op]
-            m = np.array([r["measured"] - r["release"] + 1 for r in sel])
-            p = np.array([r["pred"] - r["release"] + 1 for r in sel])
-            ok = np.isfinite(p) & (p > 0)
-            ax.scatter(p[ok], m[ok], s=2.5, alpha=0.35, color=color, marker=marker, linewidths=0, label=t[op])
-        g = np.array([0.5, 4000])
-        ax.plot(g, g, color=style.INK, lw=0.6)
-        ax.fill_between(g, g / 2, g * 2, color=style.GRID, zorder=0, lw=0)
-        ax.set_xscale("log")
-        ax.set_yscale("log")
-        ax.set_xlim(0.8, 3000)
-        ax.set_ylim(0.8, 1500)
-        ax.set_title(t["ta"], pad=3)
-        ax.set_xlabel(t["xa"])
-        ax.set_ylabel(t["ya"])
-        leg = ax.legend(loc="upper left", handletextpad=0.2, markerscale=3, borderaxespad=0.1, fontsize=5.6)
-        for h in leg.legend_handles:
-            h.set_alpha(1.0)
-        xx = np.arange(len(labels))
-        for key, meas, pred in curves:
-            bx.plot(xx, meas, "-o", color=colors[key], ms=2.6, lw=1.0, label=f"{t[key]}, {t['meas']}")
-            bx.plot(xx, pred, "--s", color=colors[key], ms=2.2, lw=0.8, mfc="none",
-                    label=f"{t[key]}, {t['pred']}")
-        bx.set_xticks(xx)
-        bx.set_xticklabels(labels, fontsize=5.4)
-        bx.set_ylim(0, 1.02)
-        bx.set_title(t["tb"], pad=3)
-        bx.set_xlabel(t["xb"])
-        bx.set_ylabel(t["yb"])
-        bx.legend(loc="upper right", fontsize=5.2, handlelength=1.6, borderaxespad=0.1)
-        fig.tight_layout(pad=0.3, w_pad=0.5)
-        style.save(fig, FIG / ("fig_law.pdf" if lang == "en" else "fig_law_tr.pdf"))
-    # the letter: real video only, both datasets, per-video CDnet curves in grey
-    t = text["en"]
-    fig, bx = plt.subplots(figsize=(style.COLUMN, 1.5))
-    xx = np.arange(len(labels))
-    for d in cd["per_video"].values():
-        bx.plot(xx, [dd / n if n else np.nan for dd, n in zip(d["detected"], d["n"])], "-", color=style.GRID,
-                lw=0.8, zorder=1)
-    for key, meas, pred in curves:
-        bx.plot(xx, meas, "-o", color=colors[key], ms=3, lw=1.0, label=f"{t[key]}, measured recall", zorder=3)
-        bx.plot(xx, pred, "--s", color=colors[key], ms=2.6, lw=0.8, mfc="none", label=f"{t[key]}, predicted survival",
-                zorder=3)
-    bx.set_xticks(xx)
-    bx.set_xticklabels(labels)
-    bx.set_ylim(0, 1.02)
-    bx.set_xlabel("time since the pixel became foreground (s)")
-    bx.set_ylabel("share detected")
-    bx.legend(loc="upper right", fontsize=5.6)
-    fig.tight_layout(pad=0.3)
-    style.save(fig, FIG / "fig_e11_both.pdf")
+    sel = json.loads((root / "selection.json").read_text())
+    mac("SemDev", f3(sel["selected_F"]))
+    mac("SemDefDev", f3(sel["default_F"]))
+    mac("SemTauBg", f"{sel['selected'][0]:g}")
+    mac("SemTauFg", f"{sel['selected'][1]:g}")
+    rows = list(csv.DictReader(open(root / "test.csv")))
+    las = json.loads((root / "lasiesta" / "analysis.json").read_text())
+    sbm = json.loads((root / "sbm_im" / "analysis.json").read_text())
+    mac("LasPrecDonly", f"{las['P_mean']['DONLY']:.2f}")
+    for key, pair, n in (("SEM", "selected", "Sem"), ("SEMdef", "default", "SemDef")):
+        mac(f"{n}IOM", f3(float(np.mean([float(r["F"]) for r in rows if r["set"] == "iom" and r["pair"] == pair]))))
+        mac(f"LasF{n}", f3(las["F_mean"][key]))
+        mac(f"LasSt{n}", f"{las['static_recall'][key]['pooled']['all']:.2f}")
+        mac(f"LasEv{n}", f"{las['events']['recall'][key]:.2f}")
+        mac(f"LasPrec{n}", f"{las['P_mean'][key]:.2f}")
+        for seq, where in (("I_MB_01#2", "Mb"), ("I_CA_02#1", "CaTwo"), ("I_CA_01#1", "CaOne")):
+            mac(f"LasSt{n}{where}", f"{las['static_recall'][key]['per_period'][seq]['all']:.2f}")
+        mac(f"SbmIm{n}", f3(sbm["F_mean"][key]))
+        mac(f"SbmImRec{n}", f"{sbm['R_mean'][key]:.2f}")
+        for tag, a in (("Las", las), ("SbmIm", sbm)):
+            t = a["paired_tests"][f"DONLY_vs_{key}"]
+            mac(f"{tag}DonlyVs{n}P", pfmt_exact(t["p_two_sided"]))
+            mac(f"{tag}DonlyVs{n}Wins", str(t["wins"]))
 
 
 def j12() -> None:
@@ -1643,6 +1721,10 @@ def j12() -> None:
         for key, m in (("OFFlog", "Off"), ("V0", "Vzero"), ("V2log", "Vtwo"), ("DONLY", "Donly")):
             if key in st and seq in st[key]["per_period"]:
                 mac(f"LasSt{m}{name}", f"{st[key]['per_period'][seq]['all']:.2f}")
+    for key, m in (("V0", "Vzero"), ("V2log", "Vtwo")):
+        for seq, name in (("I_CA_02#1", "CaTwo"), ("I_MB_01#2", "Mb")):
+            diff = st[key]["per_period"][seq]["all"] - st["OFFlog"]["per_period"][seq]["all"]
+            mac(f"LasGain{m}{name}", f"{diff:.3f}")
     for seq, name in (("I_CA_02", "Ca"), ("I_MB_01", "Mb")):
         lk = J12 / "lasiesta" / "lockin" / f"V2log_{seq}.json"
         if lk.exists():
@@ -1718,37 +1800,39 @@ def j12() -> None:
     # the table of the clean tests, with English and with Turkish labels
     def cell(name: str) -> str:
         return macros.get(name, "--")
-    rows = [("Geri beslemesiz", "No feedback", "Off", "Off", "Off"),
-            ("V0 (izleyici)", "V0 (tracker)", "Vzero", "Vzero", "Vzero"),
-            ("V2 (izleyici + doğrulayıcı)", "V2 (tracker + verifier)", "Vtwo", "Vtwo", "Vtwo"),
-            ("DO (yalnız sezici)", "DO (detector only)", "Donly", "Donly", "Donly")]
+    rows = [("Korumasız", "No feedback", "Off", "Off", "Off"),
+            ("Takip", "V0 (tracker)", "Vzero", "Vzero", "Vzero"),
+            ("Doğrulamalı takip", "V2 (tracker + verifier)", "Vtwo", "Vtwo", "Vtwo"),
+            ("Tespit", "DO (detector only)", "Donly", "Donly", "Donly")]
     sbm_cols = "SbmImOff" in macros
     for lang in ("tr", "en"):
-        head_tr = ("Yöntem", "CDnet F", "LASIESTA", "IOM", "Gel.", "F", "Duran", "Olay", "IM F")
-        head_en = ("Method", "CDnet F", "LASIESTA", "IOM", "Dev.", "F", "Stopped", "Events", "IM F")
-        h = head_tr if lang == "tr" else head_en
-        ncol = 6 + int(sbm_cols)
+        h = (("Yöntem", "IOM", "Gel.", "F", "Duran", "Olay", "F", "Duy.") if lang == "tr"
+             else ("Method", "IOM", "Dev.", "F", "Stopped", "Events", "F", "Rec."))
+        ncol = 6 + 2 * int(sbm_cols)
         out = ["\\begin{tabular}{@{}l" + "r" * (ncol - 1) + "@{}}", "\\toprule",
-               f" & \\multicolumn{{2}}{{c}}{{{h[1]}}} & \\multicolumn{{3}}{{c}}{{{h[2]}}}"
-               + (" & SBM" if sbm_cols else "") + " \\\\",
-               "\\cmidrule(lr){2-3}\\cmidrule(lr){4-6}" + ("\\cmidrule(l){7-7}" if sbm_cols else ""),
-               f"{h[0]} & {h[3]} & {h[4]} & {h[5]} & {h[6]} & {h[7]}" + (f" & {h[8]}" if sbm_cols else "") + " \\\\",
-               "\\midrule"]
+               " & \\multicolumn{2}{c}{CDnet F} & \\multicolumn{3}{c}{LASIESTA}"
+               + (" & \\multicolumn{2}{c@{}}{SBM-RGBD}" if sbm_cols else "") + " \\\\",
+               "\\cmidrule(lr){2-3}\\cmidrule(lr){4-6}" + ("\\cmidrule(l){7-8}" if sbm_cols else ""),
+               " & ".join(h[:ncol]) + " \\\\", "\\midrule"]
         cd = {"Off": ("OffIOM", "OffDev"), "Vzero": ("VzeroIOM", "VzeroDev"), "Vtwo": ("VtwoIOM", "VtwoDev"),
               "Donly": ("DonlyIOM", "DonlyDev")}
         body: list[list[str]] = []
+        if "SemIOM" in macros:
+            body.append(["SemanticBGS$^\\ddagger$", *map(cell, ("SemIOM", "SemDev", "LasFSem", "LasStSem", "LasEvSem", "SbmImSem", "SbmImRecSem"))])
+        top = len(body) + len(rows)
         for tr, en, k, _, _ in rows:
             line = [tr if lang == "tr" else en, cell(cd[k][0]), cell(cd[k][1]), cell(f"LasF{k}"), cell(f"LasSt{k}"),
                     cell(f"LasEv{k}")]
             if sbm_cols:
-                line.append(cell(f"SbmIm{k}"))
+                line += [cell(f"SbmIm{k}"), cell(f"SbmImRec{k}")]
             body.append(line)
+        
         for label, b in BASELINES:
             B = b.capitalize()
             line = [label + "$^\\dagger$", cell(f"Eq{B}EightyIOM"), cell(f"Eq{B}EightyDev"), cell(f"LasF{B}Eq"),
                     cell(f"LasSt{B}Eq"), cell(f"LasEv{B}Eq")]
             if sbm_cols:
-                line.append(cell(f"SbmIm{B}Eq"))
+                line += [cell(f"SbmIm{B}Eq"), cell(f"SbmImRec{B}Eq")]
             body.append(line)
         for c in range(1, ncol):                                            # the best value of each column in bold
             best = max(float(r[c]) for r in body if r[c] != "--")
@@ -1756,7 +1840,7 @@ def j12() -> None:
                 if r[c] != "--" and float(r[c]) == best:
                     r[c] = f"\\textbf{{{r[c]}}}"
         lines = [" & ".join(r) + " \\\\" for r in body]
-        out += lines[:len(rows)] + ["\\midrule"] + lines[len(rows):] + ["\\bottomrule", "\\end{tabular}"]
+        out += lines[:top] + ["\\midrule"] + lines[top:] + ["\\bottomrule", "\\end{tabular}"]
         (GEN / ("tab_clean_tr.tex" if lang == "tr" else "tab_clean.tex")).write_text("\n".join(out) + "\n",
                                                                                   encoding="utf8")
 
@@ -1800,8 +1884,12 @@ def main() -> None:
     j11_results(root)
     events()
     e14(root)
+    j13()
+    e19()
     j12()
+    fig_dynamics()
     fig_law()
+
     retention_per_video()
     fig_iom_bars()
     root = pathlib.Path(args.cdnet)

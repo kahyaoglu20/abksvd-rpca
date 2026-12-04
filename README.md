@@ -7,7 +7,7 @@
 
 | [<img src="docs/cover_letter.png" width="330" alt="First page of the letter">](paper/short/main.pdf) | [<img src="docs/cover_extended.png" width="330" alt="First page of the extended version">](paper/extended/main.pdf) |
 |:---:|:---:|
-| **Letter** · 4 pages<br>The law, its tests and what it implies<br>[**Read**](paper/short/main.pdf) · [Download PDF](https://github.com/kahyaoglu20/abksvd-rpca/releases/latest/download/kahyaoglu-leverage-law-letter.pdf) | **Extended version** · 49 pages<br>Full proofs, feedback rules and every experiment<br>[**Read**](paper/extended/main.pdf) · [Download PDF](https://github.com/kahyaoglu20/abksvd-rpca/releases/latest/download/kahyaoglu-leverage-law-extended.pdf) |
+| **Letter** · 4 pages + references<br>The law, its tests and what it implies<br>[**Read**](paper/short/main.pdf) · [Download PDF](https://github.com/kahyaoglu20/abksvd-rpca/releases/latest/download/kahyaoglu-leverage-law-letter.pdf) | **Extended version** · 53 pages<br>Full proofs, feedback rules and every experiment<br>[**Read**](paper/extended/main.pdf) · [Download PDF](https://github.com/kahyaoglu20/abksvd-rpca/releases/latest/download/kahyaoglu-leverage-law-extended.pdf) |
 
 > **Preprints, work in progress.** Both papers are unpublished drafts (the letter is prepared for
 > *IEEE Signal Processing Letters*). They have not yet been peer-reviewed or reviewed by my advisor,
@@ -17,9 +17,9 @@
 
 ## What is in this repository
 
-*Release 2.1.0 (2026-12-03). What changed since 1.0.0, and why: `CHANGELOG.md`,
-`paper/steps/J11_v2_review_response.md`, `paper/steps/J12_v2_completion.md`, `DECISIONS.md`
-(D30–D53).*
+*Release 2.2.0 (2026-12-05). What changed since 1.0.0, and why: `CHANGELOG.md`,
+`paper/steps/J11_v2_review_response.md`, `paper/steps/J12_v2_completion.md`,
+`paper/steps/J13_gain_and_semantics.md`, `DECISIONS.md` (D30–D55).*
 
 Streaming low-rank background models must forget, and forgetting absorbs targets that stop. This
 repository contains the analysis, the system, every experiment and the manuscripts. It is an
@@ -29,7 +29,8 @@ and we do not claim that it does.
 * **The leverage law of absorption.** Under the projection approximation, and with scores that
   ignore the target, each pixel of a forgetting subspace model is learned by recursive least
   squares on the model's own scores. A stopped target is absorbed by a ramp whose gain is the
-  leverage of the current frame, independently of its size, unless its leak first lifts the top
+  leverage of the frames if the scores change slowly and smaller if they change fast,
+  independently of its size, unless its leak first lifts the top
   uncounted eigenvalue of the weighted window over the rank threshold; we bracket that eigenvalue
   with high probability through a secular equation and a noise-edge lemma. Stated with a generic
   gain, the law predicts that OR-PCA absorbs later the later a target stops and GRASTA does not;
@@ -39,19 +40,23 @@ and we do not claim that it does.
   causal protection policy is a randomised horizon; a protection clock that the protected error
   can reset makes its persistence exponential in the horizon; verifying a track once makes each
   false confirmation permanent.
-* **Tests.** On the implemented estimator (synthetic, including a refinement that failed), across
-  estimators (authors' code), on real video, and on CDnet 2014 with intermittent object motion
+* **Tests.** On the implemented estimator (synthetic, including scores of different speed and a
+  refinement that failed), across estimators (authors' code), on real video (a stopped object is gone
+  a few frames after its learning starts, and what starts it is mostly the front end taking the object
+  for a model error), and on CDnet 2014 with intermittent object motion
   (IOM) as a validation category: exact paired tests, event-level confidence intervals, measured
   verifier error rates, baselines equalised in grid size and post-processing, and a
   detector-only ablation, which shows that the pretrained detector, not the tracker loop, carries
   the gain on stopped objects.
 * **Clean tests** on two datasets never used in the design, each with its protocol committed
-  before the runs: on LASIESTA the law's release prediction holds again and detector-only
+  before the runs: on LASIESTA detector-only
   protection retains stopped objects (recall 0.83 against 0.01 without feedback), while two
   baselines lead in overall F-measure; in the stopped-object category of SBM-RGBD that gain
   does not recur (0.316 against 0.310 without feedback and 0.410 for the verified loop, six videos,
   no significant difference), all three declared predictions fail, and NORST and incremental PCP
-  lead.
+  lead among the subspace baselines. SemanticBGS, which corrects our masks without feedback with a segmentation
+  network on every frame, has the highest F-measure on both datasets (0.846 and 0.613), but it does not
+  stop the learning and loses the object its network does not recognise (recall 0.04 against 0.99).
 
 ![The operator console of the abksvd system: synthetic street scene, tracks, pipeline timing and service levels](docs/console.png)
 
@@ -97,6 +102,7 @@ Clean tests on data never used in the design (protocols committed before the run
 | V0 | 0.475 | 0.04 | 0.30 | 0.301 | 0.490 |
 | V2 (frozen) | 0.502 | 0.19 | 0.51 | 0.410 | 0.540 |
 | Detector boxes only | 0.603 | 0.83 | 0.75 | 0.316 | 0.567 |
+| SemanticBGS on the masks without feedback (segmentation network on every frame) | 0.846 | 0.85 | 0.83 | 0.613 | -- |
 | GRASTA (80k cells + filter) | 0.579 | 0.02 | 0.02 | 0.362 | 0.398 |
 | NORST (80k cells + filter) | 0.526 | 0.67 | 0.77 | 0.532 | 0.673 |
 | OR-PCA (80k cells + filter) | 0.746 | 0.07 | 0.30 | 0.440 | 0.552 |
@@ -119,7 +125,7 @@ LICENSE              Apache-2.0 (this repository's code and text)
 THIRD_PARTY.md       data, model and baseline code from others, with versions and terms
 CITATION.cff         how to cite
 MANIFEST.sha256      SHA-256 of every file in the repository (sha256sum -c format)
-DECISIONS.md         every methodological decision (D1-D53), dated, with reasons
+DECISIONS.md         every methodological decision (D1-D55), dated, with reasons
 STATUS.md            what is established, what is uncertain, what comes next
 code/abksvd-rpca/    the system: Python package `abksvd`, tests, configs, docs, examples
 experiments/         experiment and probe scripts, MATLAB baseline harness, raw results,
@@ -198,6 +204,8 @@ To rerun an experiment, take its command from `experiments/REGISTRY.md` (placeho
 | NORST at 80 000 cells (operator-form CGLS) | `bash experiments/baselines/j12_norst_queue.sh <N> 80000 <out root> <category/video> ...` |
 | Clean datasets into the CDnet layout | `python experiments/j12_prepare.py lasiesta --raw data/lasiesta/raw --out data/lasiesta/dataset --first 51` (or `sbmrgbd --raw ... --out ...`) |
 | Our variants on a clean dataset | `python experiments/j12_clean_runs.py --dataset data/lasiesta/dataset --model data/models/yolov10s/model.onnx --out data/lasiesta/runs --results experiments/results/j12/lasiesta --variants OFFlog V0 V2log DONLY V5` |
+| Speed of the scores, causes of early losses (2.2.0) | `python experiments/e17_score_dynamics.py --workers 12`; `python experiments/e18_real_response.py --run --analyse --data data`; `python experiments/e21_early_losses.py --data data` |
+| SemanticBGS on our masks (2.2.0; needs a GPU) | `python experiments/e19_semantic_bgs.py <off, select, test> --data data` |
 | Baselines on a clean dataset | `bash experiments/baselines/j12_clean_queue.sh <N> data/lasiesta/dataset data/lasiesta/baselines <method>:<λ>:<cells> ...` |
 | Their analysis | `python experiments/j12_clean_analyse.py --root data/lasiesta --results experiments/results/j12/lasiesta` (`--no-events` for SBM-RGBD) |
 

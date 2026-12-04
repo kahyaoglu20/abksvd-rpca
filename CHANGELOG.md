@@ -1,5 +1,33 @@
 # Changelog
 
+## 2.2.0 — 2026-12-05
+
+Corrections to the theory and the evaluation after an external review. Every point of the review was
+checked against the proofs, the code and the raw results; the repaired statement and the runs E17–E20
+were committed before any run, E21 and E22 before theirs (`paper/steps/J13_gain_and_semantics.md`,
+decisions D54–D55).
+
+Corrected:
+
+- **The gain of the law.** An update moves the fit of a later frame by z_tᵀR_s⁻¹z_s, not by the leverage. The mean gain lies
+  between 1 − f (fast scores) and r(1 − f) (slow scores); earlier versions always used r(1 − f). Absorption still does not depend on the size
+  of the target. New proposition, and a synthetic test with scores of different speed (E17).
+- **Real video.** The agreement of the law with the recall at 3–5 s, reported since 1.0.0, came from pixels lost much earlier (E18). A stopped
+  pixel is gone a few frames after its learning starts (E22), and the learning usually starts because the front end's error screen takes the
+  object for a model error (E21).
+- Lemmas 1 and 2 are stated for the counted components, the assumptions of Theorem 1(b) are spelled out, and GROUSE is no longer said to cap its
+  innovations.
+- LASIESTA, prediction (b): it holds as worded; earlier versions reported it as failed for two variants.
+
+Added:
+
+- SemanticBGS on the masks without feedback (E19). It has the highest F-measure on the development videos, LASIESTA and SBM-RGBD, and loses the
+  stopped object that its network does not recognise.
+- The accuracy of the law on the 1 440 low-contrast runs, and the recall on SBM-RGBD in the main table.
+
+Removed: the figures of recall by age, which carried the misleading agreement.
+
+
 ## 2.1.0 — 2026-12-03
 
 No result or number changes.
