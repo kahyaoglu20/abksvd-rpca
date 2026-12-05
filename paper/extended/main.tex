@@ -1739,7 +1739,8 @@ videos (\SemDev), LASIESTA (\LasFSem) and SBM-RGBD (\SbmImSem). DO is below it o
 On the stopped objects the two differ as the law suggests (Fig.~\ref{fig:lasiesta}). SemanticBGS keeps the standing persons (\LasStSemCaOne{} and \LasStSemCaTwo{} of their pixels;
 DO \LasStDonlyCaOne{} and \LasStDonlyCaTwo) and loses the abandoned bag (\LasStSemMb, as without feedback; DO \LasStDonlyMb): its network does not mark the bag, and the model beneath has absorbed
 it. Correcting decisions does not prevent absorption; it hides it where the network recognises the object. Protecting the learning and correcting the decisions are therefore complementary. We have not combined them, because the
-clean datasets are no longer clean for a new design. The price also differs: the segmentation network needs a GPU on every frame, the detector of DO one processor core on every ninth.
+clean datasets are no longer clean for a new design. The price also differs. On one processor core, with the protocol of the other timings, the segmentation network alone takes
+\TimeSemNetMean\,s per frame and runs on every frame; DO, whose detector runs on every ninth frame, takes \TimeDonlyMean\,ms per frame in all.
 
 \section{Discussion and limitations}\label{sec:discussion}
 

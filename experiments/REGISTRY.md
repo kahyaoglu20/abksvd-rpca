@@ -442,3 +442,12 @@ modified between the start of the runs and that commit, except where stated).
 - Predictions: none declared.
 - Conclusion: correcting the decisions with a segmentation network is better in F than protecting the learning with a detector, mostly through precision; it does not prevent absorption. The two have not been combined.
 - Status: confirmatory baseline
+
+### E23 — Per-frame cost of the detector-only variant and of the semantic network (J6 protocol)
+- Command: `python experiments/timing_idle.py --donly --dataset <cdnet>/dataset --model <data>/models/yolov10s/model.onnx --semantic <data>/models/csail_ppm` → `experiments/results/timing_idle/python_donly.json`, keys added to `summary.json`
+- Code version: this commit   Date: 2026-12-05
+- Setup: as J6 (IOM parking, sofa, streetLight at 320×240, one thread, `Pipeline.process` only, first 100 frames excluded, 8150 frames). DONLY as in J11/J12: full-frame YOLOv10s sweeps (ONNX Runtime 1.20.1, one thread) every ninth frame, no tracker. Semantic network of E19 on the same core in float32 at 448×600 (E19's input size), including resizing and the class sum, 36 frames after two warm-up frames per video (torch 2.15.0+cu132).
+- Check: V0 re-run now takes 7.7 ms (J6: 8.3 ms), so the machine is at least as fast as for J6; the J6 values are kept.
+- Result (ms/frame): DONLY mean 32.0 (median 7.7, p95 227.3: a sweep stalls its frame); semantic network 3.07 s per frame (p95 3.17 s).
+- Conclusion: the detector-only variant costs about as much as the verified tracker (27.4 ms) and stays below the 33 ms frame period on average; the semantic baseline's network alone costs about a hundred times more per frame on the same core, because it runs on every frame. E19 ran it on a GPU.
+- Status: measurement

@@ -14,7 +14,7 @@
 \newcommand{\BudgetGrant}{16.7}
 \newcommand{\BudgetRatio}{1.15}
 \newcommand{\BudgetUse}{19.1}
-\newcommand{\CostText}{\emph{Cost.} On one idle desktop core (one thread), on three IOM videos at their full $320\times240$ resolution, the pipeline takes \TimeVzeroMean\,ms per frame on average (95th percentile \TimeVzeroPninetyfive\,ms) without the verifier and \TimeVtwoMean\,ms (\TimeVtwoPninetyfive\,ms) with it; on the same videos at $160\times120$, the baselines take \TimeGrastaMean\,ms (GRASTA), \TimeNorstMean\,ms (NORST), \TimeOrpcaMean\,ms (OR-PCA) and \TimeIncpcpMean\,ms (incPCP) in MATLAB.}
+\newcommand{\CostText}{\emph{Cost.} On one idle desktop core (one thread), on three IOM videos at their full $320\times240$ resolution, the pipeline takes \TimeVzeroMean\,ms per frame on average (95th percentile \TimeVzeroPninetyfive\,ms) without the verifier and \TimeVtwoMean\,ms (\TimeVtwoPninetyfive\,ms) with it; the detector-only variant DO takes \TimeDonlyMean\,ms (\TimeDonlyPninetyfive\,ms); on the same videos at $160\times120$, the baselines take \TimeGrastaMean\,ms (GRASTA), \TimeNorstMean\,ms (NORST), \TimeOrpcaMean\,ms (OR-PCA) and \TimeIncpcpMean\,ms (incPCP) in MATLAB.}
 \newcommand{\DonlyDev}{0.706}
 \newcommand{\DonlyExpSec}{12}
 \newcommand{\DonlyExpSweeps}{42}
@@ -235,7 +235,7 @@
 \newcommand{\HeldNorst}{0.284}
 \newcommand{\HeldOff}{0.546}
 \newcommand{\HeldOrpca}{0.417}
-\newcommand{\HeldOutParagraph}{\emph{Held-out categories.} On the 22 videos of the five categories added in 2014, evaluated once, the mean F-measure is \HeldVtwo{} with the verified loop, \HeldVzero{} for V0 and \HeldOff{} without feedback: there the verified loop is on a par with no feedback, whereas the unverified loop loses. Over all 11 categories the verified loop reaches \OverallVtwo{} (V0: \OverallVzero; no feedback: \OverallOff). On the held-out categories the baselines reach \HeldGrasta{} (GRASTA), \HeldNorst{} (NORST), \HeldOrpca{} (OR-PCA) and \HeldIncpcp{} (incPCP), and over all 11 categories \OverallGrasta{} (GRASTA), \OverallNorst{} (NORST), \OverallOrpca{} (OR-PCA) and \OverallIncpcp{} (incPCP). \emph{Cost.} On one idle desktop core (one thread), on three IOM videos at their full $320\times240$ resolution, the pipeline takes \TimeVzeroMean\,ms per frame on average (95th percentile \TimeVzeroPninetyfive\,ms) without the verifier and \TimeVtwoMean\,ms (\TimeVtwoPninetyfive\,ms) with it; on the same videos at $160\times120$, the baselines take \TimeGrastaMean\,ms (GRASTA), \TimeNorstMean\,ms (NORST), \TimeOrpcaMean\,ms (OR-PCA) and \TimeIncpcpMean\,ms (incPCP) in MATLAB.}
+\newcommand{\HeldOutParagraph}{\emph{Held-out categories.} On the 22 videos of the five categories added in 2014, evaluated once, the mean F-measure is \HeldVtwo{} with the verified loop, \HeldVzero{} for V0 and \HeldOff{} without feedback: there the verified loop is on a par with no feedback, whereas the unverified loop loses. Over all 11 categories the verified loop reaches \OverallVtwo{} (V0: \OverallVzero; no feedback: \OverallOff). On the held-out categories the baselines reach \HeldGrasta{} (GRASTA), \HeldNorst{} (NORST), \HeldOrpca{} (OR-PCA) and \HeldIncpcp{} (incPCP), and over all 11 categories \OverallGrasta{} (GRASTA), \OverallNorst{} (NORST), \OverallOrpca{} (OR-PCA) and \OverallIncpcp{} (incPCP). \emph{Cost.} On one idle desktop core (one thread), on three IOM videos at their full $320\times240$ resolution, the pipeline takes \TimeVzeroMean\,ms per frame on average (95th percentile \TimeVzeroPninetyfive\,ms) without the verifier and \TimeVtwoMean\,ms (\TimeVtwoPninetyfive\,ms) with it; the detector-only variant DO takes \TimeDonlyMean\,ms (\TimeDonlyPninetyfive\,ms); on the same videos at $160\times120$, the baselines take \TimeGrastaMean\,ms (GRASTA), \TimeNorstMean\,ms (NORST), \TimeOrpcaMean\,ms (OR-PCA) and \TimeIncpcpMean\,ms (incPCP) in MATLAB.}
 \newcommand{\HeldOutText}{\emph{Held-out categories.} On the 22 videos of the five categories added in 2014, evaluated once, the mean F-measure is \HeldVtwo{} with the verified loop, \HeldVzero{} for V0 and \HeldOff{} without feedback: there the verified loop is on a par with no feedback, whereas the unverified loop loses. Over all 11 categories the verified loop reaches \OverallVtwo{} (V0: \OverallVzero; no feedback: \OverallOff).}
 \newcommand{\HeldVtwo}{0.552}
 \newcommand{\HeldVzero}{0.526}
@@ -618,12 +618,16 @@
 \newcommand{\StopDurMed}{3.4}
 \newcommand{\StopDurPninety}{14.4}
 \newcommand{\StopDurQthree}{4.6}
+\newcommand{\TimeDonlyMean}{32.0}
+\newcommand{\TimeDonlyPninetyfive}{227.3}
 \newcommand{\TimeGrastaMean}{3.0}
 \newcommand{\TimeIncpcpMean}{0.3}
 \newcommand{\TimeNorstMean}{79}
 \newcommand{\TimeOrpcaMean}{2.6}
+\newcommand{\TimeSemNetMean}{3.1}
 \newcommand{\TimeVtwoMean}{27.4}
 \newcommand{\TimeVtwoPninetyfive}{231.9}
+\newcommand{\TimeVzeroCheckMean}{7.7}
 \newcommand{\TimeVzeroMean}{8.3}
 \newcommand{\TimeVzeroPninetyfive}{10.0}
 \newcommand{\TpDevBest}{2}

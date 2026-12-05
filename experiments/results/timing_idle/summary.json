@@ -6,5 +6,9 @@
  "TimeGrastaMean": "3.0",
  "TimeNorstMean": "79",
  "TimeOrpcaMean": "2.6",
- "TimeIncpcpMean": "0.3"
+ "TimeIncpcpMean": "0.3",
+ "TimeDonlyMean": "32.0",
+ "TimeDonlyPninetyfive": "227.3",
+ "TimeVzeroCheckMean": "7.7",
+ "TimeSemNetMean": "3.1"
 }

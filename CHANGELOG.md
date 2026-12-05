@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.2.2 — 2026-12-05
+
+- The per-frame cost of the detector-only variant and of the segmentation network of SemanticBGS is measured on one core (E23):
+  32.0 ms against 3.1 s. The extended paper reports both, in its cost paragraph and in the section on the semantic baseline,
+  where it had only said that the network needs a GPU. No other result, number or claim changes.
+
 ## 2.2.1 — 2026-12-05
 
 - The letter and the extended paper carry the same AI-use statement: the period (last quarter of 2026), the sections, what the

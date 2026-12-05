@@ -988,7 +988,10 @@ def timing_and_heldout_paragraph() -> None:
         cost = ("\\emph{Cost.} On one idle desktop core (one thread), on three IOM videos at their full "
                 "$320\\times240$ resolution, the pipeline takes \\TimeVzeroMean\\,ms per frame on average "
                 "(95th percentile \\TimeVzeroPninetyfive\\,ms) without the verifier and \\TimeVtwoMean\\,ms "
-                "(\\TimeVtwoPninetyfive\\,ms) with it; on the same videos at $160\\times120$, the baselines take "
+                                "(\\TimeVtwoPninetyfive\\,ms) with it"
+                + ("; the detector-only variant DO takes \\TimeDonlyMean\\,ms (\\TimeDonlyPninetyfive\\,ms)"
+                   if "TimeDonlyMean" in tm else "")
+                + "; on the same videos at $160\\times120$, the baselines take "
                 + baseline_times() + " in MATLAB.")
     if macros.get("HeldAvailable") == "1":
         held = ("\\emph{Held-out categories.} On the 22 videos of the five categories added in 2014, evaluated "

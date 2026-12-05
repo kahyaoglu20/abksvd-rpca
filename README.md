@@ -17,7 +17,7 @@
 
 ## What is in this repository
 
-*Release 2.2.1 (2026-12-05). What changed since 1.0.0, and why: `CHANGELOG.md`,
+*Release 2.2.2 (2026-12-05). What changed since 1.0.0, and why: `CHANGELOG.md`,
 `paper/steps/J11_v2_review_response.md`, `paper/steps/J12_v2_completion.md`,
 `paper/steps/J13_gain_and_semantics.md`, `DECISIONS.md` (D30–D56).*
 
