@@ -1,6 +1,6 @@
 # Status
 
-*Release 2.2.0, 2026-12-05. Every result below has a card in `experiments/REGISTRY.md` and,
+*Release 2.2.1, 2026-12-05. Every result below has a card in `experiments/REGISTRY.md` and,
 where it appears in a paper, a generated macro in `paper/generated/numbers.tex`. What changed
 since 1.0.0: `CHANGELOG.md`.*
 

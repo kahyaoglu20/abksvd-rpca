@@ -17,9 +17,9 @@
 
 ## What is in this repository
 
-*Release 2.2.0 (2026-12-05). What changed since 1.0.0, and why: `CHANGELOG.md`,
+*Release 2.2.1 (2026-12-05). What changed since 1.0.0, and why: `CHANGELOG.md`,
 `paper/steps/J11_v2_review_response.md`, `paper/steps/J12_v2_completion.md`,
-`paper/steps/J13_gain_and_semantics.md`, `DECISIONS.md` (D30–D55).*
+`paper/steps/J13_gain_and_semantics.md`, `DECISIONS.md` (D30–D56).*
 
 Streaming low-rank background models must forget, and forgetting absorbs targets that stop. This
 repository contains the analysis, the system, every experiment and the manuscripts. It is an

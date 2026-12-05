@@ -393,7 +393,7 @@ same grid budget and filter. $^\ddagger$On the masks without feedback; segmentat
 Protection therefore needs evidence from outside the residuals. We compare three
 sources on a front end fixed on 25 CDnet videos (Table~\ref{tab:clean}): V0 masks
 the tracks that have moved, for at most 15\,s; V2 also lets an object detector
-\cite{wang2024yolov10} confirm each track, once; DO drops the tracker, runs the
+(YOLOv10s trained on COCO \cite{wang2024yolov10,lin2014coco}) confirm each track, once; DO drops the tracker, runs the
 detector on every ninth frame and masks its boxes until the next sweep. On
 LASIESTA, with the protocol and the predictions declared before any run, recall on
 stopped objects is \LasStOff{} without feedback, \LasStVtwo{} with V2 and
@@ -417,7 +417,8 @@ outside this count and stays protected in both.
 The gain is not general. In the stopped-object category of SBM-RGBD \cite{camplani2017sbm}, tested the same way,
 DO falls below V2 and no difference between our variants is significant: in the video we examined, the
 exposure of the camera changes while the masked background cannot follow. OR-PCA, incremental PCP and SemanticBGS lead in
-overall F-measure. SemanticBGS \cite{braham2017semantic} corrects the masks without feedback with a segmentation network on every frame and has the highest
+overall F-measure. SemanticBGS \cite{braham2017semantic} corrects the masks without feedback with a segmentation network (ResNet-50 with pyramid pooling,
+trained on ADE20K \cite{zhou2017ade}) on every frame and has the highest
 on both datasets. It leaves the learning alone, and the bag that its network misses is absorbed (recall \LasStSemMb; DO \LasStDonlyMb).
 
 \section{Conclusion}
@@ -436,9 +437,12 @@ our synthetic runs.
 
 \section*{Acknowledgment}
 
-The author used Claude Opus~5.5 (Anthropic) as an AI assistant where needed, in
-all sections, for help with the text, the proofs, the experiment code and the
-figures. The author directed the work and takes full responsibility for it.
+During the preparation of this work, in the last quarter of 2026, the author used
+Claude Opus~5.5 (Anthropic) as an AI assistant in all sections. Under the author's
+direction, it helped draft and revise the text, the proofs and the code, and supported
+the literature search, the experiments, their analysis and the figures. After using
+this tool, the author reviewed and edited the content as needed and takes full
+responsibility for the content of the publication.
 
 \bibliographystyle{IEEEtran}
 \bibliography{../refs}

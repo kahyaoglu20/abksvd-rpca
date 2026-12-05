@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.2.1 — 2026-12-05
+
+- The letter and the extended paper carry the same AI-use statement: the period (last quarter of 2026), the sections, what the
+  assistant helped with, and that the author reviewed and edited the content and is responsible for it (decision D56).
+- The letter names the detector (YOLOv10s, trained on COCO) and the segmentation network of SemanticBGS (trained on ADE20K).
+  No result, number or claim changes.
+
 ## 2.2.0 — 2026-12-05
 
 Corrections to the theory and the evaluation after an external review. Every point of the review was
